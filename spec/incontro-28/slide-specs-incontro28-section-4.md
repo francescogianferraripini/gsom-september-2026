@@ -5,7 +5,7 @@
 **Obiettivo di apprendimento**: il partecipante sa dove sta il non strutturato e che cosa gli manca (schema, ETL, proprietario, ciclo di vita), sa perché un fatto dentro un testo non si interroga ma si cerca, conosce i due modi di cercare (per parole, BM25; per significato, chunk embedding e indice vettoriale) con i loro punti ciechi e i loro rimedi, sa estendere l'embedding del 26 dal token al chunk, e sa che il problema vero non è trovare ma ordinare (hybrid, segnali di rilevanza, reranking a due stadi).
 **Messaggio chiave (takeaway)**: Trovare è facile; decidere che cosa conta è il lavoro. E il testo resta senza relazioni esplicite.
 **Budget**: ~20 min, 9 slide + separatore. Ripartizione: dove sta e che cosa cambia 3, i due modi di cercare 3, ordinare 2, pagella 1.
-**Stato**: allineata al deck `presentation-28/` (15 set 2026)
+**Stato**: allineata al deck `presentation-28/` (15 set 2026); **caso unico in spina dorsale** deciso il 15 set 2026 dopo la lezione, da costruire nel deck (vedi *Impianto*, sez. 1)
 
 ### Tabella file → slide
 
@@ -24,7 +24,7 @@
 
 ---
 
-> **Filo della sezione (la traiettoria, concordata in intervista).** Dove sta il non strutturato e che cosa gli manca (28); che cosa cambia nel fatto: da deciso prima a estratto ogni volta, con il rischio dell'informazione spuria (29); che cosa cambia nell'operazione: non si somma, si trova, l'unità è il chunk, lo strumento un indice (30); il primo modo di cercare, per parole, BM25: efficace, efficiente, con limiti in buona parte risolvibili (31); il ponte dal 26, dal token al chunk (32); il secondo modo, per significato, chunking e indice vettoriale, cieco a codici e nomi (33); il vero problema, ordinare: hybrid, segnali oltre la somiglianza, PageRank (34); il secondo passaggio, cross-encoder e ColBERT (35); pagella e cerniera verso i grafi (36). In una riga: *dal documento al fatto non si passa interrogando ma cercando; cercare ha due modi, ognuno cieco a qualcosa; trovare è facile, ordinare è il lavoro; e alla fine il testo resta senza relazioni esplicite.* La mini-mappa dei separatori accende la colonna del documento.
+> **Filo della sezione (la traiettoria, concordata in intervista).** Dove sta il non strutturato e che cosa gli manca (28); che cosa cambia nel fatto: da deciso prima a estratto ogni volta, con il rischio dell'informazione spuria (29); che cosa cambia nell'operazione: non si somma, si trova, l'unità è il chunk, lo strumento un indice (30); il primo modo di cercare, per parole, BM25: efficace, efficiente, con limiti in buona parte risolvibili (31); il ponte dal 26, dal token al chunk (32); il secondo modo, per significato, chunking e indice vettoriale, cieco a codici e nomi (33); il vero problema, ordinare: hybrid, segnali oltre la somiglianza, PageRank (34); il secondo passaggio, cross-encoder e ColBERT (35); pagella e cerniera verso i grafi (36). In una riga: *dal documento al fatto non si passa interrogando ma cercando; cercare ha due modi, ognuno cieco a qualcosa; trovare è facile, ordinare è il lavoro; e alla fine il testo resta senza relazioni esplicite.* Il separatore porta la traccia della Slide 1b con la riga del contratto accesa: `contratto_SpedFast_v3_FINALE.docx · art. 6 · 1,5%`, il 2023. La sezione spiega perché la search ha trovato quello: tre copie e nessun ciclo di vita (28), un indice che trova ma non decide (34–36).
 >
 > **Il termine "chunk"** è introdotto nella Slide 32 e usato da lì in avanti come unità della search; il modello si chiama sempre *modello di chunk embedding*.
 >
@@ -38,7 +38,7 @@
 
 ## Slide 28 — Dove sta il non strutturato
 
-**Messaggio**: la maggior parte della conoscenza aziendale non sta in un database: sta in documenti, sparsi su condivisioni e caselle di posta, senza schema, senza ETL, senza proprietario, senza ciclo di vita. Prima ancora di cercare, il non strutturato parte con due requisiti in rosso.
+**Messaggio**: la maggior parte della conoscenza aziendale non sta in un database: sta in documenti, sparsi su condivisioni e caselle di posta, senza schema, senza ETL, senza proprietario, senza ciclo di vita. Prima ancora di cercare, il non strutturato parte con due requisiti in rosso. Il file `contratto_SpedFast_v3_FINALE.docx` è quello su cui è atterrata la `cerca_documenti` della Slide 1b.
 
 **Layout**: titolo in alto; i tre punti di testo a sinistra (~40%); visual al centro-destra (~55%); nota in basso.
 

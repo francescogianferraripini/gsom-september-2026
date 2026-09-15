@@ -2,10 +2,10 @@
 ## Francesco Gianferrari Pini — Corso PC AI
 
 **Sezione 1 — La conoscenza**
-**Obiettivo di apprendimento**: il partecipante sa dire che cosa un agente trova dietro i tool, sa leggere la piramide dati → informazione → conoscenza → intelligenza e che cosa si aggiunge a ogni gradino, sa elencare i quattro requisiti di una conoscenza utile (e sa che sono quattro modi di dire "di qualità"), distingue know-what e know-how, e sa leggere lo spettro strutturato ↔ non strutturato come indice della lezione.
+**Obiettivo di apprendimento**: il partecipante sa dire che cosa un agente trova dietro i tool, sa leggere la piramide dati → informazione → conoscenza → intelligenza e che cosa si aggiunge a ogni gradino, sa elencare i quattro requisiti di una conoscenza utile (e sa che sono quattro modi di dire "di qualità"), distingue know-what e know-how, e sa leggere lo spettro strutturato ↔ non strutturato come indice della lezione; ha visto un agente rispondere con sicurezza e male alla domanda che attraversa la lezione (Slide 1b) e sa che ogni sezione spiega una riga di quella traccia.
 **Messaggio chiave (takeaway)**: La conoscenza c'è quasi sempre. Il problema è la forma in cui sta.
-**Budget**: ~15 min, 7 slide + separatore. Copertina fuori sezione.
-**Stato**: allineata al deck `presentation-28/` (15 set 2026)
+**Budget**: ~18 min, 8 slide (con la 1b) + separatore. Copertina fuori sezione.
+**Stato**: allineata al deck `presentation-28/` (15 set 2026); **caso unico in spina dorsale** deciso il 15 set 2026 dopo la lezione, da costruire nel deck (vedi *Impianto*, sez. 1)
 
 ### Tabella file → slide
 
@@ -13,6 +13,7 @@
 |------|-------|
 | `slides/slide-div-sec1.html` | Separatore — Sezione 1: La conoscenza |
 | `slides/slide1-ieri-oggi.html` | Slide 1 — Ieri chi esegue, oggi che cosa sa |
+| `slides/slide1b-traccia-sbagliata.html` | Slide 1b — La stessa domanda, con una conoscenza tenuta male |
 | `slides/slide2-formula-kb.html` | Slide 2 — La formula: oggi la KB |
 | `slides/slide3-piramide.html` | Slide 3 — Dalla piramide: dati, informazione, conoscenza, intelligenza |
 | `slides/slide4-requisiti.html` | Slide 4 — I quattro requisiti di una conoscenza utile |
@@ -26,17 +27,19 @@
 >
 > **Titolo di copertina**: *Agentic AI: dietro i tool, la conoscenza* (in rima con il 27, *Agentic AI: dentro l'harness*).
 >
-> **Sette sezioni, lungo lo spettro**: 1 La conoscenza · 2 Il dato strutturato, 1/2: dove nasce (relazionale e transazionale) · 3 Il dato strutturato, 2/2: dove si interroga (l'analitico) · 4 Il dato non strutturato: da analisi a search · 5 In mezzo allo spettro: i grafi · 6 Pattern agentici di accesso al dato · 7 Superare i limiti, e il know-how. Budget definitivo (8 set 2026): 7 / 6 / 14 / 9 / 6 / 10 / 8 = **60 slide**, più copertina e sette separatori; ~140 min come il 27. (La slide "Da Excel al data warehouse" è passata dalla sezione 2 alla 3; la sezione 4 ha guadagnato la slide "Dove sta il non strutturato".)
+> **Sette sezioni, lungo lo spettro**: 1 La conoscenza · 2 Il dato strutturato, 1/2: dove nasce (relazionale e transazionale) · 3 Il dato strutturato, 2/2: dove si interroga (l'analitico) · 4 Il dato non strutturato: da analisi a search · 5 In mezzo allo spettro: i grafi · 6 Pattern agentici di accesso al dato · 7 Superare i limiti, e il know-how. Budget definitivo (8 set 2026): 7 / 6 / 14 / 9 / 6 / 10 / 8 = **60 slide**, più copertina e sette separatori; ~140 min come il 27. (La slide "Da Excel al data warehouse" è passata dalla sezione 2 alla 3; la sezione 4 ha guadagnato la slide "Dove sta il non strutturato".) Con la 25b (8 set) e la 1b (15 set): 8 / 6 / 15 / 9 / 6 / 10 / 8 = **62 slide**.
+>
+> **Il caso unico come spina dorsale (deciso il 15 set 2026, dopo la lezione)**: la lezione tenuta l'8 set spiegava come si struttura la conoscenza prima di far vedere come un agente la usa, e la spiegazione è risultata astratta: il primo agente che legge un dato compariva alla slide 43, dopo circa 95 minuti. Il rimedio è **una traccia sola, sbagliata, in apertura** (Slide 1b): un operatore del servizio clienti chiede all'assistente *«Il cliente Rossi chiede cosa gli spetta per il ritardo dell'ordine 4471. E quanti casi così abbiamo avuto ad agosto, per corriere?»*, e l'agente, con gli stessi tool e lo stesso modello della Slide 48 ma con una conoscenza tenuta male, risponde con sicurezza e sbaglia. È la stessa `[user]` della 48 (parla già un operatore, non Rossi), allungata di una clausola perché la sezione 3 abbia la sua riga. La traccia ha **una riga che funziona e tre errori**, ognuno con la sua sezione: `cerca_ordine("4471")` torna giusto perché davanti al transazionale c'è un tool (sezione 2); `cerca_documenti` atterra sul contratto 2023 (art. 6, 1,5%), perché sulla condivisione ci sono tre copie e nessuno sa quale vale (sezione 4) e nulla lega la 4471 al contratto in vigore (sezione 5); il conteggio di agosto, fatto con una query sul transazionale che unisce `righe_ordine` per avere il valore, gonfia per fanout, 407 invece di 121 (sezione 3); la policy rimborsi non viene cercata, perché la descrizione del tool non dice che esiste, e la penale dovuta ad Acme viene data per ciò che spetta al cliente (sezione 6). Nessun errore a schermo: tre numeri plausibili e un riferimento preciso. Le regole: (1) **la risoluzione non si anticipa**: la Slide 48 resta com'è e diventa la risoluzione della prima metà della domanda; il conteggio si risolve nella Slide 25b, che diventa la seconda metà rifatta bene; la risoluzione segue l'ordine delle forme, non delle domande, e lo si dice a voce al separatore della 3; (2) **i separatori delle sezioni 2–7 portano la traccia in miniatura al posto dello spettro** (`traccia-mini-secN.svg` al posto di `minimap-secN.svg`): le righe della 1b come sagome, la riga corrente accesa, la didascalia *sei qui · …* che dice quale (2 la `cerca_ordine`, in verde, l'unica giusta; 3 il conteggio `407`; 4 e 5 il contratto 2023, letto dai due lati; 6 la risposta finale con la policy mancante; 7 la parola «ritardo», che nessuna sezione ha definito); lo spettro in miniatura resta nella Slide 7, nelle pagelle (`slideNN-spettro-mini.svg`) e nella chiusura; (3) **la pagella della Slide 4 si legge sulla traccia**: ogni requisito ha il suo errore nella 1b, in una nota in basso; (4) la terza domanda, quella che nessuna search risolve, resta in sezione 6 (Slide 49) e non entra nella 1b; (5) la traccia è costruita, non registrata, e lo si dice: un composto di errori visti nei progetti, ognuno vero.
 >
 > **La 3 è un approfondimento della 2**, ed è dichiarato nei titoli (1/2 · 2/2) e in una slide-cerniera in chiusura della 2: il transazionale è dove il dato nasce e l'agente lo raggiunge attraverso i tool (il 27: dietro `cerca_ordine` c'è un DB transazionale, ma l'agente parla con l'API); l'analitico è dove il dato si interroga, ed è lì che l'agente entra da solo (Text2SQL funziona su uno star schema con nomi di business e metriche definite, non su duecento tabelle normalizzate). La struttura dell'analitico deriva sempre dal transazionale, soprattutto sulla granularità: la 2 è la premessa obbligata della 3.
 >
-> **La figura madre è la formula con `KB` esploso verso l'alto nello spettro** (Slide 7): i sei blocchi restano alle coordinate del 26 (contratto scritto nella spec del 26: nient'altro si muove); sopra `KB` si apre una callout con tre fasce (oggetti: tabella · grafo · documento; accesso: si interroga · si percorre · si cerca; pattern agentici: Text2SQL · GraphRAG · RAG/agentic search) e, sopra le fasce, la banda dell'ontologia. Nella Slide 2 la callout c'è già, con i tre blocchi in grigio e senza etichette; nella Slide 7 si accende. Ogni separatore delle sezioni 2–7 la ripropone in miniatura con la zona corrente accesa (2–3 la tabella, 4 il documento, 5 il grafo, 6 la fascia dei pattern, 7 la banda dell'ontologia). Gli estremi dello spettro si chiamano `strutturato` e `non strutturato`: le parole "dato" e "informazione" non si usano per gli estremi, perché la piramide (Slide 3) dà loro un altro significato.
+> **La figura madre è la formula con `KB` esploso verso l'alto nello spettro** (Slide 7): i sei blocchi restano alle coordinate del 26 (contratto scritto nella spec del 26: nient'altro si muove); sopra `KB` si apre una callout con tre fasce (oggetti: tabella · grafo · documento; accesso: si interroga · si percorre · si cerca; pattern agentici: Text2SQL · GraphRAG · RAG/agentic search) e, sopra le fasce, la banda dell'ontologia. Nella Slide 2 la callout c'è già, con i tre blocchi in grigio e senza etichette; nella Slide 7 si accende. Fino al 15 set 2026 ogni separatore delle sezioni 2–7 la riproponeva in miniatura con la zona corrente accesa (2–3 la tabella, 4 il documento, 5 il grafo, 6 la fascia dei pattern, 7 la banda dell'ontologia); dal 15 set i separatori portano la traccia della Slide 1b (vedi *Il caso unico*), e lo spettro in miniatura resta nella Slide 7, nelle pagelle e nella chiusura. Gli estremi dello spettro si chiamano `strutturato` e `non strutturato`: le parole "dato" e "informazione" non si usano per gli estremi, perché la piramide (Slide 3) dà loro un altro significato.
 >
 > **Il grafo ha due ruoli**, e la lezione li tiene separati: (a) un modo di tenere i dati, il knowledge graph di istanze (Rossi, 4471, SpedFast), che sta **in mezzo** allo spettro ed è la sezione 5; (b) l'ontologia, un grafo di classi e relazioni che non contiene i dati ma ne documenta e arricchisce la semantica, per il dato strutturato come per il non strutturato: è la sezione 7 e nella figura madre sta **sopra** lo spettro, come strato che lo attraversa tutto. Stesso disegno, due livelli: uno parla delle cose, l'altro dei tipi di cose. **Tesi della sezione 5** (perché il grafo sta in mezzo): la struttura non va decisa tutta prima, si crea e si evolve nel tempo, un tipo di nodo o di relazione alla volta; ma ciò che c'è si percorre e si interpreta in modo deterministico e rigoroso, come una tabella.
 >
 > **La pagella dei requisiti** (Slide 4) è il dispositivo ricorrente: un componente HTML (`.pagella`) a quattro righe — *ricercabile in modo progressivo · non ridondante · veritiera · compounding* — con tre valori (✓ · ~ · ✗), nella stessa posizione in slide, che torna alla fine di ogni blocco: transazionale (sez. 2), analitico Kimball (sez. 3), search sul non strutturato (sez. 4), grafi (sez. 5), pattern agentici (sez. 6), ontologie e data as a product (sez. 7). La pagella della sezione 7 è la prima con quattro spunte. Equivalente della pipeline in miniatura della sezione 5 del 27. I quattro requisiti sono **quattro modi di dire "di qualità"**: il terzo è la qualità del dato in senso stretto, gli altri tre non si misurano sul singolo fatto ma contano altrettanto.
 >
-> **L'esempio che attraversa la lezione: Acme**, che cresce dal 26 e dal 27 (l'assistente clienti, `cerca_ordine`, l'ordine 4471, i corrieri SpedFast / Corriere Nord / PostaPro, `ordini_08.json`, la domanda della slide 20 del 27 "quanti ordini di agosto sono in ritardo, e per quale corriere?"). Sez. 2: il DB transazionale degli ordini (`clienti`, `ordini`, `righe_ordine`, `prodotti`, `spedizioni`), quello che sta dietro `cerca_ordine`. Sez. 3: il DWH vendite, con il fatto `spedizioni` a granularità spedizione e le dimensioni corriere, cliente, tempo (niente prodotto: una spedizione ne contiene più d'uno). Sez. 4: i documenti: contratti con i corrieri, reclami, policy rimborsi. Sez. 5: il grafo cliente – ordine – spedizione – corriere – contratto – penale. Sez. 6: la stessa domanda della slide 20 del 27 rifatta via Text2SQL; "che cosa prevede il contratto con SpedFast sui ritardi?" via RAG; le due insieme (ritardi di SpedFast + penali del contratto) come caso che chiede grafo o agentic search.
+> **L'esempio che attraversa la lezione: Acme**, che cresce dal 26 e dal 27 (l'assistente clienti, `cerca_ordine`, l'ordine 4471, i corrieri SpedFast / Corriere Nord / PostaPro, `ordini_08.json`, la domanda della slide 20 del 27 "quanti ordini di agosto sono in ritardo, e per quale corriere?"). Sez. 2: il DB transazionale degli ordini (`clienti`, `ordini`, `righe_ordine`, `prodotti`, `spedizioni`), quello che sta dietro `cerca_ordine`. Sez. 3: il DWH vendite, con il fatto `spedizioni` a granularità spedizione e le dimensioni corriere, cliente, tempo (niente prodotto: una spedizione ne contiene più d'uno). Sez. 4: i documenti: contratti con i corrieri, reclami, policy rimborsi. Sez. 5: il grafo cliente – ordine – spedizione – corriere – contratto – penale. Sez. 6: la stessa domanda della slide 20 del 27 rifatta via Text2SQL; "che cosa prevede il contratto con SpedFast sui ritardi?" via RAG; le due insieme (ritardi di SpedFast + penali del contratto) come caso che chiede grafo o agentic search. Dal 15 set 2026 la domanda che attraversa tutto è quella della Slide 1b (Rossi, la 4471, e i casi di agosto per corriere): le domande delle sezioni sono le sue righe.
 >
 > **Riprese dal 26 e dal 27**: stessa regola del 27 — citazione letterale della figura (stesso SVG o sua evoluzione con gli stessi elementi nella stessa posizione), eyebrow *dall'incontro 26* / *dall'incontro 27*, la slide dice solo che cosa cambia oggi, mai una rispiegazione. Le riprese decise: (1) formula, 26 slide 3 → Slide 2 (quarto stato) e chiusura; (2) i quattro requisiti, 27 slide 63 → Slide 4; (3) embeddings e prodotto scalare, 26 slide 13 e 16 → semantic search in sez. 4, **estendendo da token embedding a sentence/passage embedding** (simile ma non identico: un modello addestrato apposta a mettere vicine frasi che si rispondono, un vettore per chunk e non per token, la ricerca come prodotto scalare contro milioni di vettori); (4) tool ≠ API e "salva e cerca", 27 slide 18 → Text2SQL e RAG come tool, sez. 6; (5) RAG in due stadi, 27 slide 48 → sez. 6; (6) bash universale con lo script su `ordini_08.json`, 27 slide 20 → DuckDB nel sandbox, sez. 3 o 6; (7) context rot e tool a scalini, 26 slide 44–45 → "dieci chunk nella finestra", sez. 6; (8) la skill `rimborsi-acme` e "know-how, non know-what", 27 slide 26 → Slide 6 e sez. 7; (9) **in sospeso**: le tre domande della memoria più "chi la ripulisce", 27 slide 39 → memoria dell'agente e KB come stesso problema a scale diverse (era la slide-ponte tolta dal 27): entra solo se la formulazione è pulita.
 >
@@ -79,6 +82,47 @@
 - Blocco nero centrato: *L'agente legge tutto ciò che trova. Oggi: che cosa trova, e come dovrebbe essere strutturato l'insieme dei dati perché gli serva davvero.*
 
 **Visual**: nessuno. La sequenza "tre righe chiuse, una domanda aperta" è la struttura visiva, come nella slide 1 del 27.
+
+## Slide 1b — La stessa domanda, con una conoscenza tenuta male
+
+> Slide nuova (15 set 2026): apre il caso unico che attraversa la lezione (vedi *Impianto*). Numerata con il suffisso per non spostare i riferimenti. Il riquadro-payload è nell'idioma del 26/27, come la Slide 48, che è la sua risoluzione: stesso `[user]` (allungato), stesso modello, stessi tool.
+
+**Messaggio**: un agente con i tool giusti e la conoscenza tenuta male risponde con sicurezza e sbaglia in tre punti, e nessuno dei tre produce un errore a schermo: produce una risposta plausibile. La lezione è la distanza fra questa traccia e quella della Slide 48; ogni sezione spiega una riga.
+
+**Layout**: titolo in alto; il riquadro-payload protagonista al centro-sinistra (~72% della larghezza, corpo `micro`); a destra, fuori dal riquadro, quattro marcature allineate alle righe (una verde, tre burgundy), ognuna con la sezione che la spiega; sotto, una riga staccata; blocco nero centrato in basso (classe `.nota.dark.center`). Nessuna ripresa: è la prima slide del 28 senza eyebrow di incontro.
+
+**Testo**:
+- Eyebrow: *SEZIONE 1*
+- Titolo: *La stessa domanda, con una conoscenza tenuta male*
+- Riquadro-payload (HTML, idioma del 26/27; le righe `[tool]` in teal, le pill del modello in burgundy):
+  ```
+  [user]      Il cliente Rossi chiede cosa gli spetta per il ritardo dell'ordine 4471.
+              E quanti casi così abbiamo avuto ad agosto, per corriere?
+  [assistant] → cerca_ordine("4471")
+  [tool]      {corriere: "SpedFast", prevista: "08-12", consegna: "08-19"}
+  [assistant] → cerca_documenti("penale ritardo SpedFast")
+  [tool]      contratto_SpedFast_v3_FINALE.docx · art. 6: "…una penale pari all'1,5% del valore…"
+  [assistant] → esegui_sql("SELECT s.corriere, COUNT(*) AS n, SUM(r.importo) AS valore
+                FROM spedizioni s JOIN ordini o USING (id_ordine)
+                JOIN righe_ordine r USING (id_ordine)
+                WHERE o.data_ordine BETWEEN '2026-08-01' AND '2026-08-31'
+                AND s.data_consegna > s.data_prevista GROUP BY s.corriere")
+  [tool]      SpedFast 407 · Corriere Nord 150 · PostaPro 68
+  [assistant] Ordine 4471, 7 giorni di ritardo con SpedFast: al cliente spetta una penale
+              dell'1,5% del valore (contratto SpedFast, art. 6). Ad agosto: 407 ritardi
+              SpedFast, 150 Corriere Nord, 68 PostaPro.
+  ```
+- Marcature a lato, allineate alle righe:
+  1. alla riga `cerca_ordine` → `[tool]`: **✓ giusto** · *dietro c'è un tool, non il database (sezione 2)*
+  2. alla riga del contratto: **✗ è il 2023** · *tre copie sulla condivisione, nessuno sa quale vale (sezione 4); nulla lega la 4471 al contratto in vigore (sezione 5)*
+  3. alla riga `SpedFast 407`: **✗ sono 121** · *la join su `righe_ordine` moltiplica le righe: fanout (sezione 3)*
+  4. alla risposta: **✗ manca la policy** · *la penale è di Acme; al cliente spetta un buono, ma il tool non dice che le policy esistono (sezione 6)*
+- Riga staccata: *Nessun errore a schermo, nessuna eccezione: tre numeri plausibili e un riferimento preciso. L'operatore risponde a Rossi con questo.*
+- Blocco nero centrato: *Il modello è lo stesso della slide 48. I tool sono gli stessi. Ciò che cambia è come è tenuta la conoscenza dietro. Ogni sezione di oggi spiega una riga di questa traccia.*
+
+**Visual**: il riquadro-payload in HTML; nessun SVG in slide. La traccia torna in miniatura sui separatori delle sezioni 2–7 (`traccia-mini-secN.svg`): le stesse righe come sagome, senza testo o con il solo nome del tool, la riga corrente accesa; stesso viewBox per le sei varianti, come per `minimap-secN.svg`.
+
+**Note del relatore**: la traccia è costruita, non registrata: dirlo, e dire che ogni errore è uno visto nei progetti. Non risolverla qui: la promessa è «torna alla slide 48», e il conteggio alla 25b. I numeri: 121 è il totale della slide 10 e della 25b; 407 è 121 moltiplicato per le righe d'ordine (in media tre o quattro prodotti per ordine); 1,5% e art. 6 sono del contratto 2023, contro il 2% e l'art. 7 del 2026 (slide 29, 48); 7 giorni sono 5 lavorativi, e «ritardo» nessuno l'ha definito: torna al separatore della 7.
 
 ## Slide 2 — La formula: oggi la KB
 
@@ -142,7 +186,7 @@
 
 **Messaggio**: una conoscenza serve, a una persona come a un agente, se ha quattro proprietà, e sono quattro modi di dire "di qualità"; sono i criteri con cui giudicheremo ogni modo di tenere i dati, da qui alla fine.
 
-**Layout**: titolo in alto; sottotitolo sotto il titolo; le quattro righe a sinistra (~60%); a destra (~35%) la pagella in HTML, vuota; nessuna nota in basso. Eyebrow *dall'incontro 27*.
+**Layout**: titolo in alto; sottotitolo sotto il titolo; le quattro righe a sinistra (~60%); a destra (~35%) la pagella in HTML, vuota; nota in basso (dal 15 set 2026). Eyebrow *dall'incontro 27*.
 
 **Testo**:
 - Titolo: *I quattro requisiti di una conoscenza utile*
@@ -152,6 +196,7 @@
   2. **Non ridondante**: *qualità della struttura: un fatto sta in un posto solo. Se il ritardo di una spedizione è calcolato in tre report con tre regole, un agente ne trova tre valori diversi e non sa quale sia vero.*
   3. **Veritiera**: *la qualità del dato in senso stretto: accurata, completa, aggiornata, con un responsabile. Un listino del 2024 senza data è una risposta sbagliata pronta per essere data.*
   4. **Compounding**: *qualità nel tempo: ogni aggiunta rende più utile ciò che c'era già, perché si aggancia a ciò che esiste invece di rifarlo. Il contrario: un'altra pipeline, un altro report, un'altra copia.*
+- Nota in basso: *Sulla traccia della slide 1b: ricercabile in modo progressivo, la search ha trovato un contratto SpedFast e non c'era un passo successivo da fare per arrivare a quello giusto; non ridondante, tre copie dello stesso contratto; veritiera, il 2023 in vigore per nessuno; compounding, nulla che leghi la 4471 al suo contratto e alla sua policy, e ogni tool cerca da capo.*
 - Pagella (HTML, classe `.pagella`), con sopra l'etichetta *la pagella · torna alla fine di ogni blocco*: quattro righe con l'etichetta breve — *ricercabile in modo progressivo* · *non ridondante* · *veritiera* · *compounding* — e una casella vuota ciascuna. Legenda in piccolo sotto: `✓ sì · ~ in parte · ✗ no`.
 
 **Visual**: nessun SVG. La pagella in HTML è il componente che torna alla fine di ogni blocco (sez. 2, 3, 4, 5, 6, 7) con le caselle riempite; qui è vuota.

@@ -5,7 +5,7 @@
 **Obiettivo di apprendimento**: il partecipante sa leggere uno star schema (fatti, dimensioni, granularità, metriche), sa perché l'analitico denormalizza e storicizza di proposito, riconosce il fanout e sa come si evita, sa che la sicurezza analitica sta nel database e che l'agente deve interrogare con l'identità dell'utente, sa che cosa fa il data management (cambia forma e arricchisce) e qual è il suo antipattern, sa dove Kimball regge e dove no (e che cos'è un data vault), sa collocare gli strumenti su tre scale, e sa quali punti aperti sono il mandato della Data Governance.
 **Messaggio chiave (takeaway)**: L'analitico è il dato riscritto per chi fa domande. È il posto dove entra l'agente.
 **Budget**: ~32 min, 15 slide (con la 25b) + separatore. Ripartizione: ingresso e nascita 2, star e sue regole 4 (fatti/dimensioni, denormalizzazione, granularità, fanout), sicurezza 1, data management 2, Kimball pregi e limiti 2, tool 2, pagella 1, governance e cerniera 1.
-**Stato**: allineata al deck `presentation-28/` (15 set 2026)
+**Stato**: allineata al deck `presentation-28/` (15 set 2026); **caso unico in spina dorsale** deciso il 15 set 2026 dopo la lezione, da costruire nel deck (vedi *Impianto*, sez. 1)
 
 ### Tabella file → slide
 
@@ -30,7 +30,7 @@
 
 ---
 
-> **Filo della sezione.** È l'approfondimento della sezione 2, dichiarato nel titolo (2/2) e nella cerniera della Slide 13. Si entra dal foglio Excel (Slide 14), si vede da dove viene il data warehouse (Slide 15, l'ETL), poi il modello di Kimball con le sue quattro regole (fatti e dimensioni, denormalizzazione di proposito, granularità, fanout: 16–19), la sicurezza a tre livelli (20), il data management come trasformazione di forma che arricchisce (21) e il suo antipattern (22), pregi e limiti di Kimball con il data vault (23–24), gli strumenti (25) e il motore piccolo nel sandbox dell'agente (25b), la pagella dell'analitico (26), e infine i punti aperti che sono il mandato della Data Governance, con la cerniera al non strutturato (27). La mini-mappa dei separatori accende la colonna della tabella, con uno zoom.
+> **Filo della sezione.** È l'approfondimento della sezione 2, dichiarato nel titolo (2/2) e nella cerniera della Slide 13. Si entra dal foglio Excel (Slide 14), si vede da dove viene il data warehouse (Slide 15, l'ETL), poi il modello di Kimball con le sue quattro regole (fatti e dimensioni, denormalizzazione di proposito, granularità, fanout: 16–19), la sicurezza a tre livelli (20), il data management come trasformazione di forma che arricchisce (21) e il suo antipattern (22), pregi e limiti di Kimball con il data vault (23–24), gli strumenti (25) e il motore piccolo nel sandbox dell'agente (25b), la pagella dell'analitico (26), e infine i punti aperti che sono il mandato della Data Governance, con la cerniera al non strutturato (27). Il separatore porta la traccia della Slide 1b con la riga del conteggio accesa (`SpedFast 407`): la seconda metà della domanda, fatta con una query sul transazionale, è sbagliata per fanout, e si risolve nella 25b. A voce: la risoluzione segue l'ordine delle forme, non delle domande; la prima metà (contratto e policy) torna alla slide 48.
 >
 > **Slide 14** è quella tolta dalla sezione 2 ("Da Excel al data warehouse"): qui è l'ingresso motivazionale a Kimball.
 >
@@ -377,21 +377,22 @@
 
 ## Slide 25b — Il motore piccolo entra nel sandbox
 
-> Ripresa della slide 20 del 27 (il riquadro-payload su `ordini_08.json`), eyebrow *dall'incontro 27*. Nata dallo sdoppiamento della Slide 25, numerata con il suffisso per non spostare i riferimenti.
+> Ripresa della slide 20 del 27 (il riquadro-payload su `ordini_08.json`), eyebrow *dall'incontro 27*. Nata dallo sdoppiamento della Slide 25, numerata con il suffisso per non spostare i riferimenti. Dal 15 set 2026 è anche la **risoluzione della seconda metà della domanda della Slide 1b**: la riga `[user]` è quella clausola, e il conto giusto (121) sta accanto a quello sbagliato (407).
 
-**Messaggio**: nel 27 il modello aveva risposto con quattro righe di Python su un file salvato nel sandbox; con DuckDB nel sandbox scrive SQL sullo stesso file. La lingua del data warehouse, senza il data warehouse, sui dati che l'agente ha davanti.
+**Messaggio**: nel 27 il modello aveva risposto con quattro righe di Python su un file salvato nel sandbox; con DuckDB nel sandbox scrive SQL sullo stesso file. La lingua del data warehouse, senza il data warehouse, sui dati che l'agente ha davanti. Ed è la seconda metà della domanda della Slide 1b rifatta bene: su un file con una riga per ordine il conto è 121, non 407.
 
-**Layout**: titolo in alto; i due punti a sinistra (~45%, corpo pieno); il riquadro-payload a destra (~50%, corpo pieno); nessuna nota in basso.
+**Layout**: titolo in alto; i tre punti a sinistra (~45%, corpo pieno); il riquadro-payload a destra (~50%, corpo pieno); nessuna nota in basso.
 
 **Testo**:
-- Eyebrow: *SEZIONE 3 · DALL'INCONTRO 27*
+- Eyebrow: *SEZIONE 3 · DALL'INCONTRO 27 · DALLA SLIDE 1B*
 - Titolo: *Il motore piccolo entra nel sandbox*
 - Punti:
   1. **Nel 27 era Python**: *alla slide 20 il modello aveva scritto quattro righe di Python su `ordini_08.json`, il file che un tool gli aveva salvato nel sandbox.*
   2. **Con DuckDB è SQL**: *lo stesso file, la stessa domanda, scritta nella lingua del data warehouse. Senza il data warehouse: il motore sta dentro il processo che l'agente sta già usando.*
-- Riquadro-payload (HTML, idioma del 26/27; le righe `[tool]` in teal, le pill del modello in burgundy):
+  3. **Nella slide 1b era 407**: *stessa domanda, sul transazionale, con `righe_ordine` nella join: ogni ordine contava quante righe aveva. Qui una riga è un ordine, e il conto è 121: la granularità della slide 18, il fanout della 19. È la seconda metà della domanda della 1b, rifatta bene; la prima torna alla 48.*
+- Riquadro-payload (HTML, idioma del 26/27; le righe `[tool]` in teal, le pill del modello in burgundy; la riga `[user]` è la seconda clausola della Slide 1b):
   ```
-  [user]      Quanti ordini di agosto sono in ritardo, e per quale corriere?
+  [user]      … E quanti casi così abbiamo avuto ad agosto, per corriere?
   [assistant] → esporta_ordini(mese="2026-08")
   [tool]      salvato in ordini_08.json (12.480 righe): cerca o elabora con bash
   [assistant] → bash("duckdb -c \"SELECT corriere, COUNT(*) AS n

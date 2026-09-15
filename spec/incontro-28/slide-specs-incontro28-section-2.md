@@ -5,7 +5,7 @@
 **Obiettivo di apprendimento**: il partecipante sa collocare un dato strutturato su due assi (forma: relazionale o document; fine: transazionale o analitico), sa leggere una tabella relazionale (colonne, tipi, chiave primaria, chiave esterna) e una query nei suoi quattro verbi, sa che il transazionale è normalizzato per ottimizzare le scritture a scapito dell'accessibilità analitica, e sa perché non è opportuno che un agente lo raggiunga se non attraverso i tool.
 **Messaggio chiave (takeaway)**: Il transazionale è fatto per scrivere bene, non per rispondere a domande. Sta dietro i tool; davanti all'agente serve un'altra forma dello stesso dato.
 **Budget**: ~15 min, 6 slide + separatore. Ripartizione: assi 1, relazionale e SQL 2, transazionale e normalizzazione 2, pagella e cerniera 1.
-**Stato**: allineata al deck `presentation-28/` (15 set 2026)
+**Stato**: allineata al deck `presentation-28/` (15 set 2026); **caso unico in spina dorsale** deciso il 15 set 2026 dopo la lezione, da costruire nel deck (vedi *Impianto*, sez. 1)
 
 ### Tabella file → slide
 
@@ -21,7 +21,7 @@
 
 ---
 
-> **Filo della sezione.** Due assi per orientarsi (Slide 8), poi il relazionale con il suo alfabeto (tabelle, tipi, chiavi: Slide 9) e la sua grammatica (i quattro verbi del SQL: Slide 10); poi per chi è fatto il transazionale (Slide 11) e la regola che ne deriva, la normalizzazione, dichiarata come ottimizzazione prestazionale *a scapito* dell'accessibilità analitica (Slide 12); infine la pagella e la cerniera verso la sezione 3 (Slide 13). La mini-mappa dei separatori accende la colonna della tabella.
+> **Filo della sezione.** Due assi per orientarsi (Slide 8), poi il relazionale con il suo alfabeto (tabelle, tipi, chiavi: Slide 9) e la sua grammatica (i quattro verbi del SQL: Slide 10); poi per chi è fatto il transazionale (Slide 11) e la regola che ne deriva, la normalizzazione, dichiarata come ottimizzazione prestazionale *a scapito* dell'accessibilità analitica (Slide 12); infine la pagella e la cerniera verso la sezione 3 (Slide 13). Il separatore porta la traccia della Slide 1b con la riga `cerca_ordine("4471")` accesa, in verde: l'unica riga giusta, perché davanti al transazionale c'è un tool. A voce: «questa riga funziona; vediamo che cosa c'è dietro, e perché l'agente non deve entrarci da solo»: il conteggio sbagliato della 1b è stato fatto proprio qui dentro, e si risolve nella sezione 3.
 >
 > **La 3 è un approfondimento della 2** (vedi *Impianto*, sezione 1): la cerniera della Slide 13 lo dichiara. La granularità nasce nel transazionale: "nessuna trasformazione a valle inventa un dettaglio che a monte non c'è".
 >
@@ -225,7 +225,7 @@
 
 > Prima apparizione della **pagella** con i voti. Sotto la pagella, la regola fissa del punto di vista.
 
-**Messaggio**: giudicato con i quattro requisiti, il transazionale è veritiero e non ridondante per costruzione, ma non è fatto per essere cercato da chi fa domande e non accumula conoscenza oltre la propria applicazione. Sta dietro i tool; davanti all'agente serve un'altra forma.
+**Messaggio**: giudicato con i quattro requisiti, il transazionale è veritiero e non ridondante per costruzione, ma non è fatto per essere cercato da chi fa domande e non accumula conoscenza oltre la propria applicazione. Sta dietro i tool; davanti all'agente serve un'altra forma. Nella traccia della Slide 1b la `cerca_ordine` è l'unica riga giusta; la `esegui_sql` con tre join sul transazionale è la riga da 407.
 
 **Layout**: titolo in alto; la pagella a sinistra (~45%) con i voti e i perché; a destra (~50%) la matrice della Slide 8 con dentro le quattro forme del dato disegnate in grande, la cella transazionale spuntata e la cella analitica accesa; blocco nero centrato in basso (la cerniera).
 

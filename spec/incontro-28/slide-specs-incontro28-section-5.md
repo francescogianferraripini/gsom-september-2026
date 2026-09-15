@@ -5,7 +5,7 @@
 **Obiettivo di apprendimento**: il partecipante sa che cos'è un property graph (nodi con etichette e proprietà, archi diretti e tipizzati con proprietà), sa leggere una query Cypher come un pattern disegnato, sa perché un database relazionale soffre sui percorsi a profondità variabile, sa che il grafo è un modello di dati che vive su motori diversi, sa perché sta in mezzo allo spettro (la struttura si evolve nel tempo, la navigazione resta deterministica e rigorosa), sa che qui è un knowledge graph di istanze e non l'ontologia, e sa che nessun modello è un silver bullet: ogni forma ha le sue domande.
 **Messaggio chiave (takeaway)**: Le relazioni scritte una per una si percorrono come una tabella e si aggiungono come un documento. Ma ogni forma serve le sue domande.
 **Budget**: ~14 min, 6 slide + separatore. Ripartizione: nodi e archi 2, Cypher 1, perché non relazionale 1, modello vs motore 1, pagella 1.
-**Stato**: allineata al deck `presentation-28/` (15 set 2026)
+**Stato**: allineata al deck `presentation-28/` (15 set 2026); **caso unico in spina dorsale** deciso il 15 set 2026 dopo la lezione, da costruire nel deck (vedi *Impianto*, sez. 1)
 
 ### Tabella file → slide
 
@@ -21,7 +21,7 @@
 
 ---
 
-> **Filo della sezione.** I tre fatti lasciati scollegati dalla cerniera della sezione 4 diventano un grafo (37); il modello vero dei motori a grafo, il property graph, con la coerenza delle proprietà per etichetta (38); Cypher come pattern disegnato, in una slide a cinque tempi in cui il grafo si accende segmento per segmento, come la slide 10 per il SQL (39); perché il relazionale rappresenta bene ma percorre male (40); il grafo come modello che vive su motori diversi, con la tesi del "perché sta in mezzo" e l'avvertenza che non è un silver bullet (41); pagella e cerniera verso i pattern agentici (42). La mini-mappa dei separatori accende la colonna del grafo.
+> **Filo della sezione.** I tre fatti lasciati scollegati dalla cerniera della sezione 4 diventano un grafo (37); il modello vero dei motori a grafo, il property graph, con la coerenza delle proprietà per etichetta (38); Cypher come pattern disegnato, in una slide a cinque tempi in cui il grafo si accende segmento per segmento, come la slide 10 per il SQL (39); perché il relazionale rappresenta bene ma percorre male (40); il grafo come modello che vive su motori diversi, con la tesi del "perché sta in mezzo" e l'avvertenza che non è un silver bullet (41); pagella e cerniera verso i pattern agentici (42). Il separatore porta la traccia della Slide 1b con la stessa riga del contratto accesa, letta dall'altro lato: la search ha trovato *un* contratto SpedFast perché nulla lega l'ordine 4471 al contratto in vigore. Il grafo della Slide 38 (`Ordine 4471 –SPEDITO_DA→ SpedFast ←VINCOLA– Contratto C-2026-07`) è quel legame.
 >
 > **Tesi della sezione** (dall'*Impianto*): il grafo sta in mezzo allo spettro perché la struttura non va decisa tutta prima, si crea e si evolve nel tempo, un tipo di nodo o di relazione alla volta; ma ciò che c'è si percorre e si interpreta in modo deterministico e rigoroso, come una tabella.
 >

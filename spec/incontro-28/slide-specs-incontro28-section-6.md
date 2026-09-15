@@ -5,7 +5,7 @@
 **Obiettivo di apprendimento**: il partecipante sa come un agente entra in ciascuna forma dello spettro (Text2SQL sulle tabelle, search sui documenti, traversal sui grafi) e che ogni pattern è un tool nel senso del 27; sa che cosa deve stare nella finestra perché il Text2SQL esca giusto e in quali quattro modi sbaglia; distingue la naive RAG (un colpo, una fonte) dal modo agentico (iterare, incrociare le fonti); sa quale classe di domande nessuna search risolve e che cosa aggiunge GraphRAG (lexical graph, entità estratte, comunità e riassunti); e sa che i pattern ereditano la pagella della forma che leggono.
 **Messaggio chiave (takeaway)**: L'agente non aggiunge conoscenza: aggiunge un lettore che sbaglia con sicurezza dove la conoscenza è tenuta male.
 **Budget**: ~24 min, 10 slide + separatore. Ripartizione: i pattern come tool 1, Text2SQL 3, naive RAG e modo agentico 2, il limite e GraphRAG 3, pagella 1.
-**Stato**: allineata al deck `presentation-28/` (15 set 2026)
+**Stato**: allineata al deck `presentation-28/` (15 set 2026); **caso unico in spina dorsale** deciso il 15 set 2026 dopo la lezione, da costruire nel deck (vedi *Impianto*, sez. 1)
 
 ### Tabella file → slide
 
@@ -25,7 +25,7 @@
 
 ---
 
-> **Filo della sezione.** La fascia dei pattern dello spettro si accende: ogni pattern è un tool (43). Text2SQL in tre slide: com'è fatto, con lo schema nel system prompt e il modello che scrive il SQL da solo (44); i sei requisiti informativi (45); i quattro modi in cui sbaglia, quasi tutti con un numero plausibile (46). Poi la naive RAG (47) e il modo agentico come risposta ai suoi errori e a quelli del Text2SQL, su due assi: iterare e incrociare le fonti (48). Il limite che nessuna search supera, la sintesi oltre il chunk (49), e GraphRAG in due slide: il lexical graph con le entità estratte, percorso da un agente (50), e le comunità con i riassunti per le domande globali (51). Pagella ereditata e cerniera verso il significato condiviso (52). La mini-mappa dei separatori accende la fascia dei pattern agentici.
+> **Filo della sezione.** La fascia dei pattern dello spettro si accende: ogni pattern è un tool (43). Text2SQL in tre slide: com'è fatto, con lo schema nel system prompt e il modello che scrive il SQL da solo (44); i sei requisiti informativi (45); i quattro modi in cui sbaglia, quasi tutti con un numero plausibile (46). Poi la naive RAG (47) e il modo agentico come risposta ai suoi errori e a quelli del Text2SQL, su due assi: iterare e incrociare le fonti (48). Il limite che nessuna search supera, la sintesi oltre il chunk (49), e GraphRAG in due slide: il lexical graph con le entità estratte, percorso da un agente (50), e le comunità con i riassunti per le domande globali (51). Pagella ereditata e cerniera verso il significato condiviso (52). Il separatore porta la traccia della Slide 1b con la risposta finale accesa: la policy mai cercata, la penale di Acme data per ciò che spetta al cliente. La Slide 43 dice perché (le descrizioni dei tool decidono il pattern); la 48 è la stessa domanda rifatta bene, e chiude il caso aperto alla 1b.
 >
 > **Nomi**: la RAG a un colpo si chiama **naive RAG** (il nome delle fonti: "retrieve once, generate once"); il modo agentico non si chiama "RAG 2.0" né "agentic RAG" in slide. Il tool Text2SQL si chiama `esegui_sql(query)`: lo schema sta nel system prompt e il SQL lo scrive il modello; la variante con un modello dentro il tool non è in slide. Sulla figura madre la colonna del grafo porta l'etichetta `GraphRAG`, e resta così: la Slide 43 dice che sul grafo il pattern è il traversal (il modello scrive il pattern, `percorri_grafo` lo esegue) e che GraphRAG (Slide 50–51) è il caso in cui il grafo da percorrere è stato estratto dal testo.
 >
@@ -179,7 +179,7 @@
 
 ## Slide 48 — Il modo agentico: iterare, e incrociare le fonti
 
-> Risposta agentica agli errori delle Slide 46 e 47, su due assi. Due tracce affiancate: l'incrocio di fonti a sinistra, l'iterazione pura (solo bash, poi il data warehouse) a destra.
+> Risposta agentica agli errori delle Slide 46 e 47, su due assi. Due tracce affiancate: l'incrocio di fonti a sinistra, l'iterazione pura (solo bash, poi il data warehouse) a destra. Dal 15 set 2026 la traccia di sinistra è anche la **risoluzione della Slide 1b** (prima metà della domanda): stessa `[user]`, stesso modello, stessi tool; la slide non cambia, cambia il suo ruolo. A voce, riga per riga, che cosa è diverso dietro: il contratto 2026 trovato con i filtri `{tipo, corriere}` (sezioni 4 e 7), la policy cercata perché la descrizione del tool la nomina (43), il `grep` dopo il chunk tagliato (iterare). Il conteggio, seconda metà, si è risolto nella 25b.
 
 **Messaggio**: gli errori di Text2SQL e naive RAG nascono da un colpo solo su una fonte sola. Con la search e il SQL come tool nel loop del 27, il modello può iterare (l'errore rientra e si corregge) e incrociare le fonti (il data warehouse per i numeri, i documenti per le regole, il grafo per i collegamenti) dentro lo stesso turno.
 
