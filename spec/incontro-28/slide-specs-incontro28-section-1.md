@@ -89,7 +89,7 @@
 
 **Messaggio**: un agente con i tool giusti e la conoscenza tenuta male risponde con sicurezza e sbaglia in tre punti, e nessuno dei tre produce un errore a schermo: produce una risposta plausibile. La lezione è la distanza fra questa traccia e quella della Slide 48; ogni sezione spiega una riga.
 
-**Layout**: titolo in alto; griglia a due colonne (`.trace-grid`): a sinistra il riquadro-payload (corpo `micro`), a destra (324 px) l'etichetta *dove sbaglia · una riga per sezione* e quattro **cartellini** (`.card`) numerati 1–4, uno per riga giudicata: pallino con il numero, verdetto in grassetto (✓ verde per la riga giusta, ✗ burgundy per le tre sbagliate), una riga di perché, la sezione in maiuscoletto. Sulla riga corrispondente della traccia compare lo stesso numero in un pallino sul bordo sinistro (`.badge`), e la riga si tinge (gialla con bordo burgundy per le `[tool]` sbagliate, contorno giallo per la risposta). **Un click per riga**: fragment 1–4 accendono insieme pallino e cartellino, così il docente può chiedere all'aula «dov'è l'errore?» prima di ogni click; il quinto porta la riga staccata e il blocco nero centrato (`.nota.dark.center`, a corpo ridotto per stare in slide). Nessuna ripresa: è la prima slide del 28 senza eyebrow di incontro.
+**Layout**: titolo in alto; griglia a due colonne (`.trace-grid`): a sinistra il riquadro-payload (corpo `micro`), a destra (324 px) l'etichetta *dove sbaglia · una riga per sezione* e quattro **cartellini** (`.card`) numerati 1–4, uno per riga giudicata: pallino con il numero, verdetto in grassetto (✓ verde per la riga giusta, ✗ burgundy per le tre sbagliate), una riga di perché, la sezione in maiuscoletto. Sulla riga corrispondente della traccia compare lo stesso numero in un pallino sul bordo sinistro (`.badge`), e la riga si tinge (gialla con bordo burgundy per le `[tool]` sbagliate, contorno giallo per la risposta). **Un click per riga**: fragment 1–4 accendono insieme pallino e cartellino, così il docente può chiedere all'aula «dov'è l'errore?» prima di ogni click; il quinto porta il blocco nero centrato (`.nota.dark.center`, a corpo ridotto per stare in slide). Nessuna ripresa: è la prima slide del 28 senza eyebrow di incontro.
 
 **Testo**:
 - Eyebrow: *SEZIONE 1*
@@ -115,10 +115,10 @@
 - Etichetta della colonna destra: *dove sbaglia · una riga per sezione*
 - I quattro cartellini (numero · verdetto · perché · sezione):
   1. sulla riga `[tool]` di `cerca_ordine`: **✓ Giusto** · *Dietro `cerca_ordine` c'è un tool, non il database.* · SEZIONE 2
-  2. sulla riga del contratto: **✗ È il contratto 2023** · *Tre copie sulla condivisione, nessuno sa quale vale; e nulla lega la 4471 al contratto in vigore.* · SEZIONI 4 · 5
+  2. sulla riga del contratto: **✗ È il contratto 2023** · *Tre copie, nessuno sa quale vale; nulla lega la 4471 al contratto in vigore.* · SEZIONI 4 · 5
   3. sulla riga `SpedFast 407`: **✗ Sono 121, non 407** · *La join su `righe_ordine` moltiplica le righe: fanout.* · SEZIONE 3
-  4. sulla risposta: **✗ Manca la policy** · *La penale è di Acme; al cliente spetta un buono. Il tool non dice che le policy esistono.* · SEZIONE 6
-- Riga staccata (`caption small`, una riga): *Nessun errore a schermo: tre numeri plausibili e un riferimento preciso. L'operatore risponde a Rossi con questo.*
+  4. sulla risposta: **✗ La penale non è per Rossi** · *Il 2% lo paga SpedFast ad Acme. Ciò che spetta a Rossi è nella policy rimborsi, mai cercata: il tool non dice che esiste.* · SEZIONE 6
+- Riga staccata: tolta dalla slide per spazio (i cartellini la coprivano); si dice a voce prima del blocco nero: *Nessun errore a schermo: tre numeri plausibili e un riferimento preciso. L'operatore risponde a Rossi con questo.*
 - Blocco nero centrato: *Il modello è lo stesso della slide 48. I tool sono gli stessi. Ciò che cambia è come è tenuta la conoscenza dietro. Ogni sezione di oggi spiega una riga di questa traccia.*
 
 **Visual**: il riquadro-payload in HTML; nessun SVG in slide. La traccia torna in miniatura sui separatori delle sezioni 2–7 (`traccia-mini-secN.svg`): le stesse righe come sagome, senza testo o con il solo nome del tool, la riga corrente accesa; stesso viewBox per le sei varianti, come per `minimap-secN.svg`.
