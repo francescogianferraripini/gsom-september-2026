@@ -178,6 +178,10 @@
     .payload.trace1b .row.tool:has(.badge.visible:not(.ok)) { border-color: var(--q-burgundy); background: var(--q-yellow-tint); }
     .payload.trace1b .row.pill:has(.badge.visible) { box-shadow: 0 0 0 2px var(--q-yellow); }
     .cards { display: flex; flex-direction: column; gap: 6px; }
+    /* slide 1c: dietro i tool, figura inline con fragment */
+    .dietro { flex: 1; min-height: 0; display: flex; align-items: center; }
+    .dietro svg { width: 100%; height: auto; max-height: 100%; display: block; font-family: var(--body-font); }
+    .dietro .mono { font-family: 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; }
     .card {
       display: grid; grid-template-columns: 26px 1fr; column-gap: 8px; align-items: start;
       border: 1px solid var(--q-line); border-left: 4px solid var(--q-burgundy); border-radius: var(--box-radius);
@@ -447,7 +451,7 @@
                 <div class="card ok fragment" data-fragment-index="1"><div class="num">1</div><div><p class="v">✓ Giusto</p><p>Dietro <code>cerca_ordine</code> c'è un tool, non il database.</p><p class="s">sezione 2</p></div></div>
                 <div class="card fragment" data-fragment-index="2"><div class="num">2</div><div><p class="v">✗ È il contratto 2023</p><p>Tre copie, nessuno sa quale vale; nulla lega la 4471 al contratto in vigore.</p><p class="s">sezioni 4 · 5</p></div></div>
                 <div class="card fragment" data-fragment-index="3"><div class="num">3</div><div><p class="v">✗ Sono 121, non 407</p><p>La join su <code>righe_ordine</code> moltiplica le righe: fanout.</p><p class="s">sezione 3</p></div></div>
-                <div class="card fragment" data-fragment-index="4"><div class="num">4</div><div><p class="v">✗ La penale non è per Rossi</p><p>Il 2% lo paga SpedFast ad Acme. Ciò che spetta a Rossi è nella policy rimborsi, mai cercata: il tool non dice che esiste.</p><p class="s">sezione 6</p></div></div>
+                <div class="card fragment" data-fragment-index="4"><div class="num">4</div><div><p class="v">✗ La penale non è per Rossi</p><p>Il 2% lo paga SpedFast ad Acme. Ciò che spetta a Rossi è nella policy rimborsi, che il tool non può trovare: sta fuori dall'indice.</p><p class="s">sezione 6</p></div></div>
               </div>
             </div>
           </div>
@@ -455,6 +459,95 @@
         </div>
         <div class="footnote">1b / Sezione 1 · <span class="sid">#slide-1b</span></div>
         <aside class="notes">Slide nuova (15 set 2026): apre il caso unico. Prima si legge la traccia nuda e si chiede all'aula se è una buona risposta e dove sbaglia; poi un click per riga: il numero si accende sulla riga e il cartellino compare a destra (1 la riga giusta, 2 il contratto, 3 il conteggio, 4 la policy); l'ultimo click porta il blocco nero. Da dire a voce prima del blocco: nessun errore a schermo, tre numeri plausibili e un riferimento preciso; l'operatore risponde a Rossi con questo. La traccia è costruita, non registrata: dirlo, e dire che ogni errore è uno visto nei progetti. Non risolverla qui: torna alla 48; il conteggio alla 25b. Numeri: 121 è il totale della slide 10 e della 25b; 407 è 121 per le righe d'ordine (tre o quattro prodotti per ordine); 1,5% e art. 6 sono del contratto 2023, contro 2% e art. 7 del 2026 (slide 29, 48); 7 giorni sono 5 lavorativi, e «ritardo» nessuno l'ha definito: torna al separatore della 7.</aside>
+      </section>
+      <section id="slide-1c">
+        <p class="eyebrow">SEZIONE 1</p>
+        <h2>Dietro i tool: che cosa c'è davvero</h2>
+        <div class="content">
+          <div class="dietro">
+            <svg viewBox="0 0 1320 520" role="img" aria-label="Dietro i tool della slide 1b: a sinistra il DB operativo con cinque tabelle normalizzate, a destra la condivisione dei documenti dove l'indice copre solo i contratti con i corrieri">
+              <!-- ===== pannello A: il DB operativo ===== -->
+              <rect x="1" y="1" width="640" height="518" rx="12" fill="#f6f6f6" stroke="#dcdcdc" stroke-width="2"/>
+              <text x="22" y="40" font-size="24" font-weight="700" fill="#161719">DB operativo</text>
+              <text x="190" y="40" font-size="17" fill="#838383">cinque tabelle normalizzate, fatte per scrivere</text>
+              <g font-size="17" class="mono" text-anchor="middle" fill="#161719">
+                <rect x="330" y="90" width="136" height="40" rx="6" fill="#fff" stroke="#a1245a" stroke-width="1.5"/><text x="398" y="116">ordini</text>
+                <rect x="490" y="90" width="136" height="40" rx="6" fill="#fff" stroke="#a1245a" stroke-width="1.5"/><text x="558" y="116">spedizioni</text>
+                <rect x="330" y="190" width="136" height="40" rx="6" fill="#fff" stroke="#a1245a" stroke-width="1.5"/><text x="398" y="216">righe_ordine</text>
+                <rect x="490" y="190" width="136" height="40" rx="6" fill="#fff" stroke="#a1245a" stroke-width="1.5"/><text x="558" y="216">clienti</text>
+                <rect x="410" y="290" width="136" height="40" rx="6" fill="#fff" stroke="#a1245a" stroke-width="1.5"/><text x="478" y="316">prodotti</text>
+              </g>
+              <g stroke="#a1245a" stroke-width="1.5" fill="none">
+                <path d="M466 110 H490"/><path d="M398 130 V190"/><path d="M466 110 L490 210"/><path d="M398 230 L410 300"/>
+              </g>
+              <!-- 1: cerca_ordine, il tool davanti -->
+              <g class="fragment" data-fragment-index="1">
+                <rect x="22" y="92" width="236" height="38" rx="19" fill="#d1efea" stroke="#1ab197" stroke-width="1.5"/>
+                <circle cx="44" cy="111" r="15" fill="#0e7c6a"/><text x="44" y="117" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+                <text x="68" y="117" font-size="17" class="mono" fill="#0e7c6a">cerca_ordine</text>
+                <path d="M258 111 H320" stroke="#0e7c6a" stroke-width="2.5" fill="none"/><path d="M311 104 L322 111 L311 118" stroke="#0e7c6a" stroke-width="2.5" fill="none"/>
+                <text x="22" y="158" font-size="17" fill="#0e7c6a" font-weight="700">✓ un tool davanti al database</text>
+                <text x="22" y="180" font-size="15" fill="#5c5c5c">l'adattatore sa quali tabelle unire</text>
+              </g>
+              <!-- 3: esegui_sql, dentro da solo -->
+              <g class="fragment" data-fragment-index="2">
+                <rect x="22" y="250" width="236" height="38" rx="19" fill="#a1245a"/>
+                <circle cx="44" cy="269" r="15" fill="#fff"/><text x="44" y="275" font-size="16" font-weight="700" fill="#a1245a" text-anchor="middle">3</text>
+                <text x="68" y="275" font-size="17" class="mono" fill="#fff">esegui_sql</text>
+                <path d="M258 269 C 290 269, 300 230, 322 212" stroke="#a1245a" stroke-width="2.5" fill="none" stroke-dasharray="7 5"/>
+                <rect x="318" y="76" width="322" height="168" rx="10" fill="none" stroke="#ffbe0b" stroke-width="3.5"/>
+                <text x="22" y="320" font-size="17" fill="#a1245a" font-weight="700">✗ il modello entra da solo, con tre join</text>
+                <text x="22" y="342" font-size="15" fill="#5c5c5c">righe_ordine moltiplica ogni ordine per i suoi prodotti:</text>
+                <text x="22" y="362" font-size="15" fill="#5c5c5c">407 invece di 121, e nessun errore a schermo</text>
+              </g>
+              <text x="22" y="490" font-size="15" fill="#838383">sezioni 2 e 3: dove il dato nasce, e la forma per chi fa domande</text>
+              <!-- ===== pannello B: la condivisione dei documenti ===== -->
+              <rect x="679" y="1" width="640" height="518" rx="12" fill="#f6f6f6" stroke="#dcdcdc" stroke-width="2"/>
+              <text x="700" y="40" font-size="24" font-weight="700" fill="#161719">Condivisione documenti</text>
+              <text x="700" y="64" font-size="17" fill="#838383">l'indice copre una cartella sola</text>
+              <!-- cartella contratti corrieri -->
+              <path d="M990 80 h70 l12 12 h222 a8 8 0 0 1 8 8 v152 a8 8 0 0 1 -8 8 h-304 a8 8 0 0 1 -8 -8 v-164 a8 8 0 0 1 8 -8 z" fill="#fff" stroke="#a1245a" stroke-width="1.5"/>
+              <text x="1004" y="120" font-size="17" font-weight="700" fill="#161719">contratti corrieri</text>
+              <g font-size="14" class="mono" fill="#5c5c5c">
+                <text x="1004" y="150">contratto_SpedFast_v2.docx</text>
+                <text x="1004" y="176">contratto_SpedFast_v3_FINALE.docx</text>
+                <text x="1004" y="202">contratto_SpedFast_v3_FINALE (1).docx</text>
+                <text x="1004" y="228">contratto_CorriereNord_2025.docx …</text>
+              </g>
+              <!-- cartella policy clienti, fuori dall'indice -->
+              <path d="M990 300 h70 l12 12 h222 a8 8 0 0 1 8 8 v100 a8 8 0 0 1 -8 8 h-304 a8 8 0 0 1 -8 -8 v-112 a8 8 0 0 1 8 -8 z" fill="none" stroke="#838383" stroke-width="1.5" stroke-dasharray="7 5"/>
+              <text x="1004" y="340" font-size="17" font-weight="700" fill="#838383">policy clienti</text>
+              <text x="1004" y="368" font-size="14" class="mono" fill="#838383">policy_rimborsi_2026.md</text>
+              <text x="1004" y="394" font-size="14" fill="#838383">sull'intranet, in un'altra cartella:</text>
+              <text x="1004" y="414" font-size="14" fill="#838383">l'indice non la vede</text>
+              <!-- 2: cerca_documenti trova il 2023 -->
+              <g class="fragment" data-fragment-index="3">
+                <rect x="700" y="92" width="256" height="38" rx="19" fill="#a1245a"/>
+                <circle cx="722" cy="111" r="15" fill="#fff"/><text x="722" y="117" font-size="16" font-weight="700" fill="#a1245a" text-anchor="middle">2</text>
+                <text x="746" y="117" font-size="17" class="mono" fill="#fff">cerca_documenti</text>
+                <path d="M956 111 H978" stroke="#a1245a" stroke-width="2.5" fill="none"/><path d="M970 104 L981 111 L970 118" stroke="#a1245a" stroke-width="2.5" fill="none"/>
+                <rect x="998" y="160" width="300" height="22" rx="4" fill="#ffbe0b" fill-opacity="0.55"/>
+                <text x="700" y="158" font-size="17" fill="#a1245a" font-weight="700">✗ tre copie, nessuna data</text>
+                <text x="700" y="180" font-size="15" fill="#5c5c5c">quale vale? la search torna</text>
+                <text x="700" y="200" font-size="15" fill="#5c5c5c">il 2023: art. 6, penale dell'1,5%</text>
+              </g>
+              <!-- 4: la policy non c'è -->
+              <g class="fragment" data-fragment-index="4">
+                <circle cx="722" cy="330" r="15" fill="#a1245a"/><text x="722" y="336" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+                <text x="742" y="336" font-size="16" fill="#a1245a" font-weight="700">✗ la penale non è per Rossi</text>
+                <text x="700" y="364" font-size="15" fill="#5c5c5c">il 2% lo paga SpedFast ad Acme;</text>
+                <text x="700" y="384" font-size="15" fill="#5c5c5c">ciò che spetta a Rossi è nella</text>
+                <text x="700" y="404" font-size="15" fill="#5c5c5c">policy rimborsi, fuori dall'indice</text>
+                <path d="M930 372 H968" stroke="#a1245a" stroke-width="2.5" fill="none" stroke-dasharray="7 5"/>
+                <text x="978" y="380" font-size="24" font-weight="700" fill="#a1245a">×</text>
+              </g>
+              <text x="700" y="490" font-size="15" fill="#838383">sezioni 4, 5 e 6: i documenti, i legami che mancano, i tool e le fonti</text>
+            </svg>
+          </div>
+          <div class="nota dark center fragment" data-fragment-index="4" style="margin-top: 10px; padding: 10px 22px; font-size: 13.5pt;">Stessi tool, stesso modello: la differenza sta qui dietro. <strong>La lezione è come si tiene questo, perché la traccia esca come nella slide 48.</strong></div>
+        </div>
+        <div class="footnote">1c / Sezione 1 · <span class="sid">#slide-1c</span></div>
+        <aside class="notes">Slide nuova (15 set 2026): che cosa c'è dietro i tool della 1b, con gli stessi numeri. Sequenza per luogo, non per riga: prima il DB operativo (1: cerca_ordine funziona perché davanti c'è un tool che sa quali tabelle unire; 3: esegui_sql entra da solo e le join gonfiano), poi la condivisione dei documenti (2: tre copie del contratto, la search torna il 2023; 4: la policy clienti sta in un'altra cartella, fuori dall'indice, e il tool non può trovarla: la penale del contratto viene data per ciò che spetta a Rossi). Non risolvere qui: le sezioni 2-6 sono i pannelli, uno alla volta.</aside>
       </section>
 
       <section id="slide-2">
