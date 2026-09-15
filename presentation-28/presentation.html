@@ -859,7 +859,7 @@ PostaPro · 22 · 1,2</span></div>
           <div class="tv tv-35">
             <div class="col-text">
               <ul class="pts micro">
-                <li><strong>La domanda</strong>"per corriere: importo spedito e numero di reclami". Due fatti, <code>fatto_spedizioni</code> e <code>fatto_reclami</code>, con grani diversi: una riga per spedizione, una riga per reclamo.</li>
+                <li><strong>La domanda</strong>"per corriere: importo spedito e numero di reclami". Due fatti, <code>fatto_spedizioni</code> e <code>fatto_reclami</code>, con granularità diverse: una riga per spedizione, una riga per reclamo.</li>
                 <li><strong>Il fanout</strong>se li unisco per corriere prima di aggregare, ogni spedizione si accoppia con ogni reclamo dello stesso corriere: 121 spedizioni × 9 reclami = 1.089 righe, e l'importo di SpedFast esce nove volte più grande. Nessun errore, nessun avviso: un numero sbagliato con l'aria di un numero giusto.</li>
                 <li><strong>La forma giusta</strong>aggrega ciascun fatto alla granularità della domanda (per corriere), e unisci i due totali: una subquery per fatto, poi una join fra risultati di una riga per corriere. È la regola: mai una join fra fatti, sempre fra aggregati.</li>
               </ul>

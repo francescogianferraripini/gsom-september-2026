@@ -5,7 +5,7 @@
 **Obiettivo di apprendimento**: il partecipante sa che cos'è un property graph (nodi con etichette e proprietà, archi diretti e tipizzati con proprietà), sa leggere una query Cypher come un pattern disegnato, sa perché un database relazionale soffre sui percorsi a profondità variabile, sa che il grafo è un modello di dati che vive su motori diversi, sa perché sta in mezzo allo spettro (la struttura si evolve nel tempo, la navigazione resta deterministica e rigorosa), sa che qui è un knowledge graph di istanze e non l'ontologia, e sa che nessun modello è un silver bullet: ogni forma ha le sue domande.
 **Messaggio chiave (takeaway)**: Le relazioni scritte una per una si percorrono come una tabella e si aggiungono come un documento. Ma ogni forma serve le sue domande.
 **Budget**: ~14 min, 6 slide + separatore. Ripartizione: nodi e archi 2, Cypher 1, perché non relazionale 1, modello vs motore 1, pagella 1.
-**Stato**: bozza
+**Stato**: allineata al deck `presentation-28/` (15 set 2026)
 
 ### Tabella file → slide
 
@@ -31,7 +31,7 @@
 >
 > **Storia**: solo una riga di apertura nella Slide 37 (Eulero 1736, Berners-Lee 1989), con i fatti verificati in `docs/ricerche-28/research-storia-classificazione.md`.
 >
-> **Esempio Acme in questa sezione**: i nodi `Rossi`, `ordine 4471`, `SpedFast`, `contratto SpedFast 2026`, `reclamo #88`, `Bianchi`, `PostaPro` (contratto senza penale); gli archi `ORDINA`, `SPEDITO_DA` (con `prevista` e `consegna`), `VINCOLA`, `APRE`, `RIGUARDA`, `CONTIENE`; la domanda della Slide 39: "i clienti che hanno fatto un reclamo su un ordine spedito da un corriere il cui contratto prevede una penale" → Rossi, Bianchi.
+> **Esempio Acme in questa sezione**: i nodi `Rossi`, `ordine 4471`, `SpedFast`, `contratto SpedFast 2026`, `reclamo #88`, `Bianchi`, `PostaPro` (contratto senza penale); gli archi `ORDINA`, `SPEDITO_DA` (con `prevista` e `consegna`), `VINCOLA`, `APRE`, `RIGUARDA`, `CONTIENE`; il nodo `Contratto` con `testo` ed `embedding` (Slide 38); la domanda della Slide 39: "i clienti che hanno fatto un reclamo su un ordine spedito da un corriere il cui contratto prevede una penale" → Rossi, Bianchi.
 >
 > **Codice in questa sezione**: la query SQL a quattro join e la query Cypher (Slide 39), con la lettura in italiano a fianco.
 
@@ -63,16 +63,17 @@
 
 ## Slide 38 — Il property graph
 
-**Messaggio**: il modello che i database a grafo usano davvero è il property graph: nodi con un'etichetta e delle proprietà, archi diretti con un tipo e, anche loro, delle proprietà. Le proprietà stanno dove appartengono: la data di un ordine sul nodo, la data di consegna sull'arco.
+**Messaggio**: il modello che i database a grafo usano davvero è il property graph: nodi con un'etichetta e delle proprietà, archi diretti con un tipo e, anche loro, delle proprietà. Le proprietà stanno dove appartengono: la data di un ordine sul nodo, la data di consegna sull'arco. E una proprietà può tenere anche il significato: un embedding, con cui i nodi si cercano per somiglianza prima di percorrerli (chiesto dal docente).
 
-**Layout**: titolo in alto; i tre punti di testo a sinistra (~35%); visual al centro-destra (~60%): il grafo Acme completo con le proprietà; nota in basso.
+**Layout**: titolo in alto; i quattro punti di testo a sinistra (~30%, `micro nano xs`); visual al centro-destra (~65%): il grafo Acme completo con le proprietà; nota in basso.
 
 **Testo**:
 - Titolo: *Il property graph*
 - Punti:
-  1. **I nodi**: *ogni nodo ha una o più etichette, che dicono che tipo di cosa è (`Cliente`, `Ordine`, `Corriere`), e delle proprietà chiave-valore (`nome: "Rossi"`, `importo: 184.30`). Il motore non impone uno schema: due nodi `Cliente` possono avere proprietà diverse. Ma è meglio che non lo facciano: la stessa etichetta, le stesse proprietà, altrimenti chi percorre il grafo, persona o modello, non sa che cosa aspettarsi. La libertà serve per aggiungere un tipo nuovo, non per tenere in disordine quelli che ci sono.*
+  1. **I nodi**: *ogni nodo ha una o più etichette, che dicono che tipo di cosa è (`Cliente`, `Ordine`, `Corriere`), e delle proprietà chiave-valore (`nome: "Rossi"`, `importo: 184.30`). Il motore non impone uno schema: due nodi `Cliente` possono avere proprietà diverse. Ma è meglio che non lo facciano: la stessa etichetta, le stesse proprietà, altrimenti chi percorre il grafo, persona o modello, non sa che cosa aspettarsi.*
   2. **Gli archi**: *ogni arco ha una direzione, un tipo (`ORDINA`, `SPEDITO_DA`, `VINCOLA`) e, se serve, proprietà sue: su `SPEDITO_DA` stanno `data_prevista` e `data_consegna`, perché appartengono alla relazione fra quell'ordine e quel corriere, non a uno dei due.*
-  3. **L'altra forma: le triple**: *il web semantico scrive lo stesso grafo come triple soggetto–predicato–oggetto (`4471 spedito_da SpedFast`), con nomi globali (URI) e senza proprietà sugli archi. Stessa idea, più rigida e più interoperabile: è la forma delle ontologie, sezione 7.*
+  3. **Anche il significato, dentro il nodo**: *una proprietà può contenere un embedding: il `Contratto` porta il testo della clausola e il vettore del suo significato. Con un indice vettoriale i nodi si trovano anche per significato, poi si percorre il grafo.*
+  4. **L'altra forma: le triple**: *il web semantico scrive lo stesso grafo come triple soggetto–predicato–oggetto (`4471 spedito_da SpedFast`), con nomi globali (URI) e senza proprietà sugli archi. Stessa idea, più rigida e più interoperabile: è la forma delle ontologie, sezione 7.*
 - Nota in basso: *Nel data warehouse il ritardo era una colonna del fatto; qui è una proprietà dell'arco `SPEDITO_DA`, o si calcola dalle sue date. Il fatto di Kimball e l'arco del grafo sono la stessa cosa vista da due modelli: una relazione fra dimensioni, con delle misure sopra.*
 
 **Visual**: `slide38-property-graph.svg`.
@@ -81,11 +82,11 @@
 > Il grafo Acme completo. I nodi sono cerchi con l'etichetta dentro e un riquadro di proprietà accanto; gli archi sono frecce con il tipo in maiuscolo e, dove ci sono, le proprietà in un riquadro più piccolo sull'arco:
 > - `Cliente {nome: Rossi, regione: Lombardia}` –`ORDINA {data: 2026-08-10}`→ `Ordine {id: 4471, importo: 184.30}`
 > - `Ordine 4471` –`SPEDITO_DA {prevista: 2026-08-12, consegna: 2026-08-19}`→ `Corriere {nome: SpedFast, tipo: espresso}`
-> - `Contratto {id: C-2026-07, penale: 2%}` –`VINCOLA {dal: 2026-03-01}`→ `Corriere SpedFast`
+> - `Contratto {id: C-2026-07, penale: 2%, testo: "In caso di ritardo oltre…", embedding: [0.12, -0.08, 0.31, …]}` –`VINCOLA {dal: 2026-03-01}`→ `Corriere SpedFast`; nel riquadro del contratto, più largo degli altri, la riga `embedding` è in evidenza, e sotto il riquadro l'etichetta *il nodo si trova anche per significato*
 > - `Reclamo {id: 88, testo: "terza consegna in ritardo"}` –`RIGUARDA`→ `Ordine 4471`; `Cliente Rossi` –`APRE`→ `Reclamo 88`
 > - `Ordine 4471` –`CONTIENE {q: 2}`→ `Prodotto {sku: AX-210}`
 >
-> **Elemento focale**: l'arco `SPEDITO_DA` con il riquadro delle sue proprietà in evidenza e l'etichetta *le proprietà stanno dove appartengono*.
+> **Elemento focale**: l'arco `SPEDITO_DA` con il riquadro delle sue proprietà in evidenza e l'etichetta *le proprietà stanno dove appartengono*. Secondo elemento: la riga `embedding` del contratto.
 
 ## Slide 39 — Cypher: un mini focus
 
@@ -122,6 +123,7 @@
   WHERE t.penale > 0
   RETURN DISTINCT c.nome
   ```
+  Sotto il riquadro Cypher, la lettura in quattro righe: `(c:Cliente)` *un nodo, con etichetta e alias* · `-[:RIGUARDA]->` *un arco, con il suo tipo e la direzione* · `<-[:VINCOLA]-` *la freccia al contrario: dal contratto al corriere* · `WHERE · RETURN` *il filtro e la risposta, come in SQL*.
 - Nota in basso: *Per un modello, il secondo è più facile da scrivere giusto: il pattern è la domanda, e gli errori di join (la chiave sbagliata, il fanout) non hanno dove nascondersi. Torna nella sezione 6.*
 
 **Visual**: i due riquadri in HTML + `slide39-cypher-{1..5}.svg` (`.visual.stack` + fragment, stesso viewBox).
@@ -165,7 +167,7 @@
 
 > Qui la **tesi della sezione** e il principio **"nessun modello è un silver bullet"** (deciso in intervista).
 
-**Messaggio**: il grafo sta in mezzo allo spettro per una ragione precisa: la struttura si evolve nel tempo, un tipo di nodo o di relazione alla volta, senza migrazioni; ma ciò che c'è si percorre in modo deterministico e rigoroso, come una tabella. E questo modello vive su motori diversi: si sceglie il modello, poi il motore.
+**Messaggio**: il grafo sta in mezzo allo spettro per una ragione precisa: la struttura si evolve nel tempo, un tipo di nodo o di relazione alla volta, senza migrazioni; ma ciò che c'è si percorre in modo deterministico e rigoroso, come una tabella. E questo modello vive su motori diversi: si sceglie il modello in funzione del caso d'uso, poi il motore.
 
 **Layout**: titolo in alto; i tre punti di testo a sinistra (~40%); visual al centro-destra (~55%); nota in basso.
 
@@ -174,8 +176,8 @@
 - Punti:
   1. **La struttura si evolve**: *arrivano le fatture dei corrieri: un'etichetta nuova, `Fattura`, e un arco nuovo, `FATTURA`→`Spedizione`. Nessuna tabella da alterare, nessun ETL da rifare, nessun fatto da ridisegnare: i nodi vecchi non se ne accorgono. È la libertà del documento, sulla struttura invece che sul contenuto.*
   2. **Ma la navigazione resta rigorosa**: *un arco c'è o non c'è; un percorso esiste o non esiste; il risultato di un pattern è lo stesso oggi e domani. Niente punteggi, niente "forse": è il determinismo della tabella, sulle relazioni.*
-  3. **Motori diversi, stesso modello**: *Neo4j e simili, nati per questo (Cypher, adiacenza senza indice). Ma anche due tabelle `nodi` e `archi` in Postgres o DuckDB con query ricorsive, quando i percorsi sono corti. E il data vault della slide 24: hub, link, satelliti sono un grafo scritto in tabelle. Il modello è la decisione; il motore è una conseguenza del volume e della profondità.*
-- Nota in basso: *Il grafo non è la forma migliore: è la forma giusta per le domande di relazione e di percorso. Le somme per corriere restano più semplici e più veloci nello star schema; una clausola di contratto resta un documento, e un sistema documentale ben organizzato la serve meglio di qualsiasi nodo. Ogni punto dello spettro ha i suoi casi d'uso: il lavoro è mettere ciascun dato nella forma delle domande che riceve, e collegare le forme fra loro (sezione 7).*
+  3. **Motori diversi, stesso modello**: *Neo4j e simili, nati per questo (Cypher, adiacenza senza indice). Ma anche due tabelle `nodi` e `archi` in Postgres o DuckDB con query ricorsive, quando i percorsi sono corti. E il data vault della slide 24: hub, link, satelliti sono un grafo scritto in tabelle. Il modello è la decisione in funzione del caso d'uso; il motore è una conseguenza del volume e della profondità.*
+- Nota in basso: *Il grafo non è sempre la forma migliore: è la forma giusta per le domande di relazione e di percorso. Le somme per corriere restano più semplici e più veloci nello star schema; una clausola di contratto resta un documento, e un sistema documentale ben organizzato la serve meglio di qualsiasi nodo. Ogni punto dello spettro ha i suoi casi d'uso: il lavoro è mettere ciascun dato nella forma delle domande che riceve, e collegare le forme fra loro (sezione 7).*
 
 **Visual**: `slide41-modello-motore.svg`.
 
@@ -192,7 +194,7 @@
 
 **Messaggio**: il grafo è il modello che accumula meglio: ogni relazione nuova rende più utili quelle che c'erano. Il suo costo è che le relazioni le deve scrivere qualcuno, una per una; e quello che scrive decide se il grafo è vero.
 
-**Layout**: come le Slide 13, 27 e 36: la pagella a sinistra (~45%) con voti e perché, regola del punto di vista sotto; a destra (~50%) la mini-mappa dello spettro con le tre colonne degli oggetti spuntate e la fascia dei pattern agentici che si accende; blocco nero centrato in basso.
+**Layout**: come le Slide 13, 26 e 36: la pagella a sinistra (~45%) con voti e perché, regola del punto di vista sotto; a destra (~50%) la mini-mappa dello spettro con le tre colonne degli oggetti spuntate e la fascia dei pattern agentici che si accende; blocco nero centrato in basso.
 
 **Testo**:
 - Titolo: *La pagella dei grafi, e la cerniera*
@@ -204,4 +206,4 @@
 - Regola sotto la pagella: *Voti dati dal punto di vista di chi fa domande: una persona, o un agente.*
 - Blocco nero centrato (la cerniera): *Tabelle da interrogare, documenti da cercare, grafi da percorrere: tre forme, ognuna per le sue domande. Ora la domanda la fa un agente: come entra in ciascuna forma, e dove sbaglia. Sezione 6.*
 
-**Visual**: la pagella in HTML + la mini-mappa dello spettro (`minimap` della Slide 7 con le tre colonne degli oggetti spuntate e la fascia `pattern agentici` come elemento focale).
+**Visual**: la pagella in HTML + `slide42-spettro-mini.svg`: la mini-mappa dello spettro in versione chiara, con le tre colonne degli oggetti spuntate e la fascia `pattern agentici` come elemento focale.

@@ -5,7 +5,7 @@
 **Obiettivo di apprendimento**: il partecipante sa dove sta il non strutturato e che cosa gli manca (schema, ETL, proprietario, ciclo di vita), sa perché un fatto dentro un testo non si interroga ma si cerca, conosce i due modi di cercare (per parole, BM25; per significato, chunk embedding e indice vettoriale) con i loro punti ciechi e i loro rimedi, sa estendere l'embedding del 26 dal token al chunk, e sa che il problema vero non è trovare ma ordinare (hybrid, segnali di rilevanza, reranking a due stadi).
 **Messaggio chiave (takeaway)**: Trovare è facile; decidere che cosa conta è il lavoro. E il testo resta senza relazioni esplicite.
 **Budget**: ~20 min, 9 slide + separatore. Ripartizione: dove sta e che cosa cambia 3, i due modi di cercare 3, ordinare 2, pagella 1.
-**Stato**: bozza
+**Stato**: allineata al deck `presentation-28/` (15 set 2026)
 
 ### Tabella file → slide
 
@@ -71,7 +71,7 @@
 - Punti:
   1. **Nel data warehouse**: *`giorni_ritardo = 5` è un fatto già deciso: qualcuno ha scelto la colonna, il tipo, la regola di calcolo, prima di scrivere. Chi legge non interpreta: trova.*
   2. **Nel contratto**: *"Per consegne effettuate oltre il terzo giorno lavorativo successivo alla data concordata, il Vettore riconoscerà una penale pari al 2% del valore della spedizione." Il fatto (penale 2%, soglia 3 giorni lavorativi) c'è, ma sta in una frase: chi legge deve trovarla, capirla, e decidere che "giorno lavorativo" è la stessa cosa del "giorno di ritardo" del data warehouse. Forse no.*
-  3. **Informazione spuria**: *ogni estrazione è un'interpretazione, e può essere sbagliata: la frase giusta letta male, la frase di un contratto vecchio, una bozza mai firmata. Il data warehouse sbaglia in pochi modi noti (il grano); il testo sbaglia in modi che non si vedono.*
+  3. **Informazione spuria**: *ogni estrazione è un'interpretazione, e può essere sbagliata: la frase giusta letta male, la frase di un contratto vecchio, una bozza mai firmata. Il data warehouse sbaglia in pochi modi noti (la granularità); il testo sbaglia in modi che non si vedono.*
 - Nota in basso: *È la piramide della slide 3 al contrario: il testo è informazione con dentro i fatti, e il lavoro è tirarli fuori. Il data management del non strutturato è questo: da documento a fatto, ogni volta, o una volta per tutte (sezione 7).*
 
 **Visual**: `slide29-fatto-nel-testo.svg`.
@@ -95,7 +95,7 @@
 
 | | **Analisi** | **Search** |
 |---|---|---|
-| **L'unità** | la riga di un fatto, con il suo grano | il passaggio: un paragrafo, una clausola, una pagina |
+| **L'unità** | la riga di un fatto, con la sua granularità | il passaggio: un paragrafo, una clausola, una pagina |
 | **La domanda** | quanto, per chi, quando: si calcola | dove sta scritto: si trova, poi si legge |
 | **Lo strumento** | una query su tabelle con uno schema | un indice su testi senza schema, e un punteggio |
 | **La risposta** | un numero, esatto o sbagliato | una lista ordinata di candidati, e nessuna garanzia che il primo sia quello giusto |
@@ -233,7 +233,7 @@
 
 **Messaggio**: la search rende il testo ricercabile, ma per chunk, non per fatti; gli altri tre requisiti restano dove la slide 28 li aveva trovati. E il testo non ha relazioni esplicite: che il contratto vincoli il corriere lo sa chi legge, non l'indice.
 
-**Layout**: come le Slide 13 e 27: la pagella a sinistra (~45%) con voti e perché, regola del punto di vista sotto; a destra (~50%) la mini-mappa dello spettro con la colonna del documento spuntata e la colonna del grafo che si accende; blocco nero centrato in basso.
+**Layout**: come le Slide 13 e 26: la pagella a sinistra (~45%) con voti e perché, regola del punto di vista sotto; a destra (~50%) la mini-mappa dello spettro con la colonna del documento spuntata e la colonna del grafo che si accende; blocco nero centrato in basso.
 
 **Testo**:
 - Titolo: *La pagella del non strutturato, e la cerniera*
@@ -245,4 +245,4 @@
 - Regola sotto la pagella: *Voti dati dal punto di vista di chi fa domande: una persona, o un agente.*
 - Blocco nero centrato (la cerniera): *Il contratto vincola SpedFast; la spedizione 4471 è di SpedFast; il reclamo di Rossi riguarda la 4471. Tre fatti, in tre posti, che nessun indice collega: le relazioni esistono, ma nessuno le ha scritte. Scriverle, una per una, e percorrerle: sezione 5.*
 
-**Visual**: la pagella in HTML + la mini-mappa dello spettro (`minimap` della Slide 7 con la colonna `documento` spuntata e la colonna `grafo` come elemento focale).
+**Visual**: la pagella in HTML + `slide36-spettro-mini.svg`: la mini-mappa dello spettro in versione chiara, con la colonna `documento` spuntata e la colonna `grafo` come elemento focale.

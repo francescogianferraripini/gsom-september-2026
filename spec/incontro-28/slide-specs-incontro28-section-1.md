@@ -5,7 +5,7 @@
 **Obiettivo di apprendimento**: il partecipante sa dire che cosa un agente trova dietro i tool, sa leggere la piramide dati → informazione → conoscenza → intelligenza e che cosa si aggiunge a ogni gradino, sa elencare i quattro requisiti di una conoscenza utile (e sa che sono quattro modi di dire "di qualità"), distingue know-what e know-how, e sa leggere lo spettro strutturato ↔ non strutturato come indice della lezione.
 **Messaggio chiave (takeaway)**: La conoscenza c'è quasi sempre. Il problema è la forma in cui sta.
 **Budget**: ~15 min, 7 slide + separatore. Copertina fuori sezione.
-**Stato**: bozza
+**Stato**: allineata al deck `presentation-28/` (15 set 2026)
 
 ### Tabella file → slide
 
@@ -28,7 +28,7 @@
 >
 > **Sette sezioni, lungo lo spettro**: 1 La conoscenza · 2 Il dato strutturato, 1/2: dove nasce (relazionale e transazionale) · 3 Il dato strutturato, 2/2: dove si interroga (l'analitico) · 4 Il dato non strutturato: da analisi a search · 5 In mezzo allo spettro: i grafi · 6 Pattern agentici di accesso al dato · 7 Superare i limiti, e il know-how. Budget definitivo (8 set 2026): 7 / 6 / 14 / 9 / 6 / 10 / 8 = **60 slide**, più copertina e sette separatori; ~140 min come il 27. (La slide "Da Excel al data warehouse" è passata dalla sezione 2 alla 3; la sezione 4 ha guadagnato la slide "Dove sta il non strutturato".)
 >
-> **La 3 è un approfondimento della 2**, ed è dichiarato nei titoli (1/2 · 2/2) e in una slide-cerniera in chiusura della 2: il transazionale è dove il dato nasce e l'agente lo raggiunge attraverso i tool (il 27: dietro `cerca_ordine` c'è un DB transazionale, ma l'agente parla con l'API); l'analitico è dove il dato si interroga, ed è lì che l'agente entra da solo (Text2SQL funziona su uno star schema con nomi di business e metriche definite, non su duecento tabelle normalizzate). La struttura dell'analitico deriva sempre dal transazionale, soprattutto sul grano: la 2 è la premessa obbligata della 3.
+> **La 3 è un approfondimento della 2**, ed è dichiarato nei titoli (1/2 · 2/2) e in una slide-cerniera in chiusura della 2: il transazionale è dove il dato nasce e l'agente lo raggiunge attraverso i tool (il 27: dietro `cerca_ordine` c'è un DB transazionale, ma l'agente parla con l'API); l'analitico è dove il dato si interroga, ed è lì che l'agente entra da solo (Text2SQL funziona su uno star schema con nomi di business e metriche definite, non su duecento tabelle normalizzate). La struttura dell'analitico deriva sempre dal transazionale, soprattutto sulla granularità: la 2 è la premessa obbligata della 3.
 >
 > **La figura madre è la formula con `KB` esploso verso l'alto nello spettro** (Slide 7): i sei blocchi restano alle coordinate del 26 (contratto scritto nella spec del 26: nient'altro si muove); sopra `KB` si apre una callout con tre fasce (oggetti: tabella · grafo · documento; accesso: si interroga · si percorre · si cerca; pattern agentici: Text2SQL · GraphRAG · RAG/agentic search) e, sopra le fasce, la banda dell'ontologia. Nella Slide 2 la callout c'è già, con i tre blocchi in grigio e senza etichette; nella Slide 7 si accende. Ogni separatore delle sezioni 2–7 la ripropone in miniatura con la zona corrente accesa (2–3 la tabella, 4 il documento, 5 il grafo, 6 la fascia dei pattern, 7 la banda dell'ontologia). Gli estremi dello spettro si chiamano `strutturato` e `non strutturato`: le parole "dato" e "informazione" non si usano per gli estremi, perché la piramide (Slide 3) dà loro un altro significato.
 >
@@ -36,13 +36,13 @@
 >
 > **La pagella dei requisiti** (Slide 4) è il dispositivo ricorrente: un componente HTML (`.pagella`) a quattro righe — *ricercabile in modo progressivo · non ridondante · veritiera · compounding* — con tre valori (✓ · ~ · ✗), nella stessa posizione in slide, che torna alla fine di ogni blocco: transazionale (sez. 2), analitico Kimball (sez. 3), search sul non strutturato (sez. 4), grafi (sez. 5), pattern agentici (sez. 6), ontologie e data as a product (sez. 7). La pagella della sezione 7 è la prima con quattro spunte. Equivalente della pipeline in miniatura della sezione 5 del 27. I quattro requisiti sono **quattro modi di dire "di qualità"**: il terzo è la qualità del dato in senso stretto, gli altri tre non si misurano sul singolo fatto ma contano altrettanto.
 >
-> **L'esempio che attraversa la lezione: Acme**, che cresce dal 26 e dal 27 (l'assistente clienti, `cerca_ordine`, l'ordine 4471, i corrieri SpedFast / Corriere Nord / PostaPro, `ordini_08.json`, la domanda della slide 20 del 27 "quanti ordini di agosto sono in ritardo, e per quale corriere?"). Sez. 2: il DB transazionale degli ordini (`ordini`, `clienti`, `prodotti`, `spedizioni`), quello che sta dietro `cerca_ordine`. Sez. 3: il DWH vendite, con il fatto `spedizioni` a grano spedizione e le dimensioni corriere, cliente, tempo (niente prodotto: una spedizione ne contiene più d'uno). Sez. 4: i documenti: contratti con i corrieri, reclami, policy rimborsi. Sez. 5: il grafo cliente – ordine – spedizione – corriere – contratto – penale. Sez. 6: la stessa domanda della slide 20 del 27 rifatta via Text2SQL; "che cosa prevede il contratto con SpedFast sui ritardi?" via RAG; le due insieme (ritardi di SpedFast + penali del contratto) come caso che chiede grafo o agentic search.
+> **L'esempio che attraversa la lezione: Acme**, che cresce dal 26 e dal 27 (l'assistente clienti, `cerca_ordine`, l'ordine 4471, i corrieri SpedFast / Corriere Nord / PostaPro, `ordini_08.json`, la domanda della slide 20 del 27 "quanti ordini di agosto sono in ritardo, e per quale corriere?"). Sez. 2: il DB transazionale degli ordini (`clienti`, `ordini`, `righe_ordine`, `prodotti`, `spedizioni`), quello che sta dietro `cerca_ordine`. Sez. 3: il DWH vendite, con il fatto `spedizioni` a granularità spedizione e le dimensioni corriere, cliente, tempo (niente prodotto: una spedizione ne contiene più d'uno). Sez. 4: i documenti: contratti con i corrieri, reclami, policy rimborsi. Sez. 5: il grafo cliente – ordine – spedizione – corriere – contratto – penale. Sez. 6: la stessa domanda della slide 20 del 27 rifatta via Text2SQL; "che cosa prevede il contratto con SpedFast sui ritardi?" via RAG; le due insieme (ritardi di SpedFast + penali del contratto) come caso che chiede grafo o agentic search.
 >
 > **Riprese dal 26 e dal 27**: stessa regola del 27 — citazione letterale della figura (stesso SVG o sua evoluzione con gli stessi elementi nella stessa posizione), eyebrow *dall'incontro 26* / *dall'incontro 27*, la slide dice solo che cosa cambia oggi, mai una rispiegazione. Le riprese decise: (1) formula, 26 slide 3 → Slide 2 (quarto stato) e chiusura; (2) i quattro requisiti, 27 slide 63 → Slide 4; (3) embeddings e prodotto scalare, 26 slide 13 e 16 → semantic search in sez. 4, **estendendo da token embedding a sentence/passage embedding** (simile ma non identico: un modello addestrato apposta a mettere vicine frasi che si rispondono, un vettore per chunk e non per token, la ricerca come prodotto scalare contro milioni di vettori); (4) tool ≠ API e "salva e cerca", 27 slide 18 → Text2SQL e RAG come tool, sez. 6; (5) RAG in due stadi, 27 slide 48 → sez. 6; (6) bash universale con lo script su `ordini_08.json`, 27 slide 20 → DuckDB nel sandbox, sez. 3 o 6; (7) context rot e tool a scalini, 26 slide 44–45 → "dieci chunk nella finestra", sez. 6; (8) la skill `rimborsi-acme` e "know-how, non know-what", 27 slide 26 → Slide 6 e sez. 7; (9) **in sospeso**: le tre domande della memoria più "chi la ripulisce", 27 slide 39 → memoria dell'agente e KB come stesso problema a scale diverse (era la slide-ponte tolta dal 27): entra solo se la formulazione è pulita.
 >
-> **Codice**: SQL, DDL e Cypher **sì, ma in riquadri corti** (3–6 righe) nell'idioma dei riquadri monospaziati del 26/27, mai a piena slide, sempre con la lettura in italiano a fianco: un `CREATE TABLE` breve per tabelle, tipi, PK e FK (sez. 2) e uno per fatto e dimensione (sez. 3), da saltare a voce se il tempo stringe; una `SELECT … JOIN … GROUP BY` sul transazionale (sez. 2); la query star schema con il fanout sbagliato accanto a quella corretta con subquery (sez. 3); una `MATCH` Cypher contro la stessa domanda in SQL con tre self-join (sez. 5); il SQL generato dal Text2SQL, giusto e sbagliato (sez. 6).
+> **Codice**: SQL, DDL e Cypher **sì, ma in riquadri corti** (3–6 righe) nell'idioma dei riquadri monospaziati del 26/27, mai a piena slide, sempre con la lettura in italiano a fianco: i `CREATE TABLE` delle cinque tabelle dietro `cerca_ordine`, per tipi, PK e FK (sez. 2: è l'unico riquadro lungo, a font ridotto) e uno per fatto e dimensione (sez. 3), da saltare a voce se il tempo stringe; una `SELECT … JOIN … GROUP BY` sul transazionale (sez. 2); la query star schema con il fanout sbagliato accanto a quella corretta con subquery (sez. 3); una `MATCH` Cypher contro la stessa domanda in SQL con tre self-join (sez. 5); il SQL generato dal Text2SQL, giusto e sbagliato (sez. 6).
 >
-> **Storia**: una slide sola, in sez. 1, con *Il nome della rosa* (Slide 5) e l'immagine originale della pianta del labirinto. Dewey, Hoover, Bush, Otlet escono dalle slide; Eulero e Berners-Lee restano in sez. 5 come una riga di apertura. La ricerca verificata sta in `docs/ricerche-28/research-storia-classificazione.md` (per le note del relatore).
+> **Storia**: una slide sola, in sez. 1, con *Il nome della rosa* (Slide 5) e la pianta del labirinto dell'Aedificium (disegno da Wikimedia Commons, CC BY-SA 4.0, con il credito in didascalia). Dewey, Hoover, Bush, Otlet escono dalle slide; Eulero e Berners-Lee restano in sez. 5 come una riga di apertura. La ricerca verificata sta in `docs/ricerche-28/research-storia-classificazione.md` (per le note del relatore).
 >
 > **Know-how (sez. 7)**: una slide-placeholder sola (Slide 59), con la ripresa di "know-how, non know-what" dal 27 e lo spazio per una demo dal vivo sul repo Quantyca, se c'è tempo. Niente frontmatter inventati, niente ontologie-per-governance in slide. Seconda demo possibile nella Slide 56: l'ontologia di Quantyca e il suo semantic linking alle tabelle.
 >
@@ -52,28 +52,31 @@
 >
 > **Piramide (Slide 3)**: viene dal deck Quantyca *Information Architecture — Podcast Knowledge Management* (21 maggio 2025; 15 slide, 5 nascoste): piramide DATI → INFORMAZIONE → CONOSCENZA → INTELLIGENZA, a sinistra *contesto · semantica · azioni*, a destra *+ metadati · + relazioni · + algoritmi*, esempio meteo (`31 32 33 …` → tabella Milano luglio 2024 → knowledge graph Food Corp/Weather → bot); tesi "il Data Management non si limita alla gestione dei puri dati; salire di livello rende i dati riutilizzabili". Qui l'esempio è rifatto su Acme; il meteo si cita a voce come origine. Nella slide il gradino della conoscenza è **solo l'ontologia**.
 >
-> **SVG**: markup diretto (a mano o via `svg-generator`), niente generatori Python di default. Deck e SVG non si producono in questa fase.
+> **SVG**: markup diretto (a mano o via `svg-generator`), niente generatori Python di default.
+>
+> **Riallineamento al deck (15 set 2026)**: dopo la costruzione del deck e i giri di fix con il docente (`docs/fix-incontro-28.md`), la spec è stata riallineata alle slide. Valgono per tutte le sezioni: il lessico dice **granularità**, mai «grano»; la pagella esce alle slide 13, **26**, 36, 42, 52, 58 (la 26 e la 27 si sono scambiate: la pagella dell'analitico viene prima, la governance chiude la sezione 3 con la cerniera); la vecchia slide 25 si è sdoppiata in 25 e **25b** (il motore piccolo nel sandbox); le mini-mappe delle pagelle sono file dedicati in versione chiara, `slideNN-spettro-mini.svg`; le figure con tabelle (9, 16, 21, 23) usano lo stesso formato: riquadro con testata, elenco delle colonne, sigle PK/FK incolonnate a destra, misure in burgundy.
 
 ---
 
 ## Slide 1 — Ieri chi esegue, oggi che cosa sa
 
-> Ripresa della slide 63 del 27 (*Dietro i tool, la conoscenza*). Stessa struttura della slide 1 del 27: tre righe di ripresa, una riga staccata, la domanda in burgundy, il blocco nero. Il titolo è in rima con la slide 1 del 27 (*Ieri il modello, oggi chi esegue*): la serie dei tre incontri si legge dai soli titoli.
+> Ripresa della slide 63 del 27 (*Dietro i tool, la conoscenza*). Stessa struttura della slide 1 del 27: tre righe di ripresa, una riga staccata, la domanda in burgundy, il blocco nero; in più, un quarto punto dall'esperienza nei progetti, chiesto dal docente. Il titolo è in rima con la slide 1 del 27 (*Ieri il modello, oggi chi esegue*): la serie dei tre incontri si legge dai soli titoli.
 
-**Messaggio**: il 26 ha aperto il modello, il 27 l'harness; la domanda lasciata aperta è che cosa l'agente trova quando chiama un tool. Oggi si apre quella porta.
+**Messaggio**: il 26 ha aperto il modello, il 27 l'harness; la domanda lasciata aperta è che cosa l'agente trova quando chiama un tool. Oggi si apre quella porta. E nei progetti il blocco principale all'adozione dell'AI è sui dati: la lezione dice come dovrebbero essere strutturati perché servano agli agenti.
 
-**Layout**: titolo in alto; tre righe di ripresa al centro-sinistra, allineate come un elenco che si conclude; sotto, staccata, la riga sui sistemi e la domanda in burgundy; il blocco nero centrato in basso (classe `.nota.dark.center`). Nessuna figura. Eyebrow *dall'incontro 27*.
+**Layout**: titolo in alto; quattro punti al centro-sinistra (le tre righe di ripresa e il punto sui progetti), allineati come un elenco che si conclude; sotto, staccata, la riga sui sistemi e la domanda in burgundy; il blocco nero centrato in basso (classe `.nota.dark.center`). Nessuna figura. Eyebrow *dall'incontro 27*.
 
 **Testo**:
-- Eyebrow: *SEZIONE 1 · LA CONOSCENZA*
+- Eyebrow: *SEZIONE 1 · DALL'INCONTRO 27*
 - Titolo: *Ieri chi esegue, oggi che cosa sa*
-- Le tre righe di ripresa:
+- I quattro punti:
   1. **Il 26, il modello**: *sa volere, non sa eseguire. Ciò che sa è compresso nei pesi, fermo al cut-off.*
   2. **Il 27, l'harness**: *prepara la finestra, esegue i tool, governa il contesto, osserva le tracce.*
   3. **La domanda lasciata aperta**: *quando l'agente chiama `cerca_ordine`, o `cerca_documenti`, che cosa trova dall'altra parte?*
-- Riga staccata: *Quasi tutto ciò che l'agente deve sapere non sta nei suoi pesi e non lo scrive lui: sta nei sistemi dell'organizzazione. Dati, documenti, procedure, in forme diverse, fatte per lettori diversi.*
+  4. **Quello che vediamo nei progetti**: *accanto alle dinamiche organizzative e alle persone, il blocco principale all'adozione dell'AI è sui dati: le aziende sono mediamente indietro nell'organizzarli, e innestare l'AI rende quel gap evidente.*
+- Riga staccata: *Quasi tutto ciò che l'agente deve sapere non sta nei suoi pesi: sta nei sistemi dell'organizzazione, in forme fatte per lettori diversi.*
 - Domanda (in burgundy): **In che forma sta, e chi ce l'ha messa?**
-- Blocco nero centrato: *L'agente legge tutto ciò che trova. Oggi: che cosa trova, e come dev'essere fatto perché gli serva.*
+- Blocco nero centrato: *L'agente legge tutto ciò che trova. Oggi: che cosa trova, e come dovrebbe essere strutturato l'insieme dei dati perché gli serva davvero.*
 
 **Visual**: nessuno. La sequenza "tre righe chiuse, una domanda aperta" è la struttura visiva, come nella slide 1 del 27.
 
@@ -107,7 +110,7 @@
 
 **Messaggio**: gli stessi numeri diventano informazione, conoscenza e infine azione aggiungendo ogni volta una cosa precisa: contesto, semantica, azioni. Un agente vive in cima: i tre gradini sotto vanno costruiti, e sono la lezione.
 
-**Layout**: titolo in alto; i quattro punti di testo a sinistra (~35%), uno per tempo, che si accendono con il livello corrispondente; visual al centro-destra (~60%); nota in basso.
+**Layout**: titolo in alto; i quattro punti di testo a sinistra (~35%), uno per tempo, che si accendono con il livello corrispondente; visual al centro-destra (~60%); nessuna nota in basso.
 
 **Testo**:
 - Titolo: *Dalla piramide: dati, informazione, conoscenza, intelligenza*
@@ -116,7 +119,7 @@
   2. **+ contesto → informazione**: *gli stessi numeri con intestazioni, unità e chiavi: giorni di ritardo, per corriere, per settimana. È la tabella: sezioni 2 e 3.*
   3. **+ semantica → conoscenza**: *le relazioni esplicite fra i tipi di cose: il corriere consegna la spedizione, il contratto vincola il corriere, il ritardo attiva la penale. È l'ontologia: il grafo che spiega tabelle e documenti. Sezione 7.*
   4. **+ azioni → intelligenza**: *qualcuno che usa la conoscenza per agire: l'agente, con i suoi tool e i suoi pattern di accesso. Sezione 6.*
-- Nota in basso: *Gestire i dati non basta: ogni gradino in più rende ciò che sotto c'è già riutilizzabile, da una persona e da un agente. Dalla presentazione Quantyca "Information Architecture", 2025.*
+- Nessuna nota in basso (tolta su richiesta del docente): il credito al deck Quantyca *Information Architecture* sta nelle note del relatore.
 
 **Visual**: `slide3-piramide-{1..4}.svg` — la piramide in quattro tempi, stesso viewBox.
 
@@ -149,7 +152,7 @@
   2. **Non ridondante**: *qualità della struttura: un fatto sta in un posto solo. Se il ritardo di una spedizione è calcolato in tre report con tre regole, un agente ne trova tre valori diversi e non sa quale sia vero.*
   3. **Veritiera**: *la qualità del dato in senso stretto: accurata, completa, aggiornata, con un responsabile. Un listino del 2024 senza data è una risposta sbagliata pronta per essere data.*
   4. **Compounding**: *qualità nel tempo: ogni aggiunta rende più utile ciò che c'era già, perché si aggancia a ciò che esiste invece di rifarlo. Il contrario: un'altra pipeline, un altro report, un'altra copia.*
-- Pagella (HTML, classe `.pagella`): quattro righe con l'etichetta breve — *ricercabile in modo progressivo* · *non ridondante* · *veritiera* · *compounding* — e una casella vuota ciascuna. Legenda in piccolo sotto: `✓ sì · ~ in parte · ✗ no`.
+- Pagella (HTML, classe `.pagella`), con sopra l'etichetta *la pagella · torna alla fine di ogni blocco*: quattro righe con l'etichetta breve — *ricercabile in modo progressivo* · *non ridondante* · *veritiera* · *compounding* — e una casella vuota ciascuna. Legenda in piccolo sotto: `✓ sì · ~ in parte · ✗ no`.
 
 **Visual**: nessun SVG. La pagella in HTML è il componente che torna alla fine di ogni blocco (sez. 2, 3, 4, 5, 6, 7) con le caselle riempite; qui è vuota.
 
@@ -167,9 +170,9 @@
   1. **La biblioteca dell'abbazia**: *tutto il sapere del mondo c'è, in una torre. Ma è un labirinto, e la mappa è nella testa del bibliotecario: i libri si trovano solo chiedendo a lui, e lui decide che cosa si può leggere.*
   2. **Che cosa manca**: *non i libri. Manca un ordine che chiunque possa percorrere: la conoscenza c'è, ma non è ricercabile, e muore con chi la custodisce.*
   3. **L'AI l'ha reso evidente**: *finché a cercare era una persona, si arrangiava: chiedeva al collega, sapeva quale report era quello buono. Un agente non ha il collega: legge ciò che trova, tutto, e con lo stesso peso. Ogni disordine che una persona aggirava diventa una risposta sbagliata.*
-- Didascalia dell'immagine: *La pianta del labirinto, dall'edizione Bompiani del 1980. Ogni stanza porta una lettera; lette in fila, le lettere compongono il nome della regione da cui vengono i libri (HIBERNIA, YSPANIA, LEONES…): dentro il labirinto c'è già l'abbozzo di un'organizzazione, per provenienza. Non basta, ma è un inizio.*
+- Didascalia dell'immagine: *La pianta del labirinto dell'Aedificium. Ogni stanza porta una lettera; lette in fila, le lettere compongono il nome della regione da cui vengono i libri (HIBERNIA, YSPANIA, LEONES…): dentro il labirinto c'è già l'abbozzo di un'organizzazione, per provenienza. Non basta, ma è un inizio.* In coda, più piccolo, il credito: *Disegno da Wikimedia Commons, CC BY-SA 4.0; il labirinto è quello di Il nome della rosa, Umberto Eco, Bompiani.*
 
-**Visual**: l'immagine originale della pianta del labirinto della biblioteca de *Il nome della rosa* (Umberto Eco, Bompiani 1980); nessun SVG. **Da reperire in fase di deck**: prima di scaricarla, indicare al docente fonte, nome file e dimensione; in slide va con attribuzione (autore, edizione), salvata in `assets/images/uploads/`.
+**Visual**: la pianta del labirinto dell'Aedificium, `assets/images/uploads/labyrinthus-aedificium.svg`, scaricata da Wikimedia Commons (`File:Labyrinthus_Aedificium.svg`, CC BY-SA 4.0, attribuzione richiesta: il credito sta nella didascalia); nessun SVG disegnato. La scheda di Commons attribuisce il disegno a Eco e Bompiani: per l'aula va bene, se il deck circola fuori dall'aula la licenza va riverificata.
 
 ## Slide 6 — Know-what e know-how
 
@@ -198,7 +201,8 @@
 
 **Testo**:
 - Titolo: *Lo spettro: dal dato strutturato al non strutturato*
-- Didascalia: *A un capo il dato strutturato: la struttura è decisa prima di scrivere, e il fatto sta in una cella; si interroga. All'altro il dato non strutturato: la struttura non c'è, e il fatto va estratto dal testo; si cerca. In mezzo il grafo, e sta in mezzo per una ragione precisa: la struttura non va decisa tutta prima, si crea e si evolve nel tempo, un tipo di nodo o di relazione alla volta; ma ciò che c'è si percorre e si interpreta in modo deterministico e rigoroso, come una tabella. Sopra tutto, l'ontologia: non tiene i dati, ne spiega il significato, da un capo all'altro.*
+- Didascalia (corta, in slide): *A un capo il dato strutturato: la struttura è decisa prima di scrivere, il fatto sta in una cella, si interroga. All'altro il non strutturato: la struttura non c'è, il fatto va estratto dal testo, si cerca. In mezzo il grafo: la struttura si evolve nel tempo, un tipo di nodo alla volta, ma ciò che c'è si percorre in modo rigoroso, come una tabella. Sopra tutto l'ontologia: non tiene i dati, ne spiega il significato.*
+- La didascalia per esteso sta nelle note del relatore: *…In mezzo il grafo, e sta in mezzo per una ragione precisa: la struttura non va decisa tutta prima, si crea e si evolve nel tempo, un tipo di nodo o di relazione alla volta; ma ciò che c'è si percorre e si interpreta in modo deterministico e rigoroso, come una tabella. Sopra tutto, l'ontologia: non tiene i dati, ne spiega il significato, da un capo all'altro.*
 
 **Visual**: `slide7-spettro.svg` — la formula della Slide 2 con la callout accesa.
 

@@ -5,7 +5,7 @@
 **Obiettivo di apprendimento**: il partecipante sa come un agente entra in ciascuna forma dello spettro (Text2SQL sulle tabelle, search sui documenti, traversal sui grafi) e che ogni pattern è un tool nel senso del 27; sa che cosa deve stare nella finestra perché il Text2SQL esca giusto e in quali quattro modi sbaglia; distingue la naive RAG (un colpo, una fonte) dal modo agentico (iterare, incrociare le fonti); sa quale classe di domande nessuna search risolve e che cosa aggiunge GraphRAG (lexical graph, entità estratte, comunità e riassunti); e sa che i pattern ereditano la pagella della forma che leggono.
 **Messaggio chiave (takeaway)**: L'agente non aggiunge conoscenza: aggiunge un lettore che sbaglia con sicurezza dove la conoscenza è tenuta male.
 **Budget**: ~24 min, 10 slide + separatore. Ripartizione: i pattern come tool 1, Text2SQL 3, naive RAG e modo agentico 2, il limite e GraphRAG 3, pagella 1.
-**Stato**: bozza
+**Stato**: allineata al deck `presentation-28/` (15 set 2026)
 
 ### Tabella file → slide
 
@@ -50,7 +50,7 @@
 **Layout**: titolo in alto; i tre punti di testo a sinistra (~35%); visual al centro-destra (~60%); nota in basso.
 
 **Testo**:
-- Eyebrow: *SEZIONE 6 · PATTERN AGENTICI DI ACCESSO AL DATO*
+- Eyebrow: *SEZIONE 6 · DALL'INCONTRO 27*
 - Titolo: *Tre pattern, un lettore*
 - Punti:
   1. **Tre pattern, tre tool**: *Text2SQL per le tabelle (il modello scrive la query, il tool la esegue); search per i documenti (il tool cerca, il modello legge i chunk); traversal per i grafi (il modello scrive il pattern, il tool lo percorre; nello spettro la colonna si chiama GraphRAG, che è questo traversal fatto su un grafo estratto dal testo: slide 50–51). Sono tool nel senso del 27: nome, descrizione, parametri, e un risultato che rientra come testo.*
@@ -63,18 +63,18 @@
 **Prompt per schema SVG**:
 > **In alto**, la fascia dei pattern agentici dello spettro (dalla Slide 7), accesa: `Text2SQL` · `GraphRAG` · `RAG · agentic search`.
 >
-> **Al centro**, un unico blocco `modello` con tre frecce verso tre riquadri-definizione affiancati, nell'idioma dei riquadri del 27:
-> - `esegui_sql` — *"Esegue una query SQL sul data warehouse vendite e logistica. Lo schema è nel system prompt. Usalo per totali, confronti, andamenti."* — `query: string`
-> - `cerca_documenti` — *"Cerca nei contratti, nelle policy e nei reclami. Usalo per clausole, regole, casi."* — `query: string · filtri: {tipo, corriere, anno}`
-> - `percorri_grafo` — *"Trova come sono collegati clienti, ordini, corrieri e contratti."* — `pattern: string`
+> **Al centro**, un unico blocco `modello` con tre frecce verso tre riquadri-definizione affiancati, nell'idioma dei riquadri del 27, **ognuno sotto la sua colonna della fascia**, nell'ordine dello spettro:
+> - sotto `Text2SQL`: `esegui_sql` — *"Esegue una query SQL sul data warehouse vendite e logistica. Lo schema è nel system prompt. Usalo per totali, confronti, andamenti."* — `query: string`
+> - sotto `GraphRAG`: `percorri_grafo` — *"Trova come sono collegati clienti, ordini, corrieri e contratti."* — `pattern: string`
+> - sotto `RAG · agentic search`: `cerca_documenti` — *"Cerca nei contratti, nelle policy e nei reclami. Usalo per clausole, regole, casi."* — `query: string · filtri: {tipo, corriere, anno}`
 >
-> **Sotto ciascun riquadro**, la forma che sta dietro, in miniatura: una stella, una pila di documenti, un grafo.
+> **Sotto ciascun riquadro**, la forma che sta dietro, in miniatura, con la didascalia: una stella (*le tabelle, sez. 3*), un grafo (*i grafi, sez. 5*), una pila di documenti (*i documenti, sez. 4*).
 >
 > **Elemento focale**: le tre descrizioni, che sono ciò che decide il pattern.
 
 ## Slide 44 — Text2SQL: com'è fatto
 
-> Ripresa della finestra a strati del 27 (slide 7–8) e della traccia della slide 20 del 27, per la terza volta (Python su file nel 27; DuckDB su file nella Slide 25; SQL sul data warehouse qui). Eyebrow *dall'incontro 27*.
+> Ripresa della finestra a strati del 27 (slide 7–8) e della traccia della slide 20 del 27, per la terza volta (Python su file nel 27; DuckDB su file nella Slide 25b; SQL sul data warehouse qui). Eyebrow *dall'incontro 27*.
 
 **Messaggio**: la domanda della slide 20 del 27, senza export e senza script: lo schema del data warehouse sta nel system prompt, il modello scrive il SQL della slide 10, il tool lo esegue con l'identità dell'utente, e torna una tabella piccola. Il modello fa una cosa sola: scrive la query.
 
@@ -83,14 +83,14 @@
 **Testo**:
 - Titolo: *Text2SQL: com'è fatto*
 - Punti:
-  1. **Lo schema entra al giro zero**: *nel system prompt, sotto le regole, c'è la descrizione del data warehouse: il DDL di `fatto_spedizioni` e delle dimensioni (slide 16), con una riga di descrizione per tabella e per colonna, e il grano dichiarato: "una riga è una spedizione". È il 27, slide 8: ciò che il modello deve sapere, l'harness glielo mette davanti prima della prima parola.*
+  1. **Lo schema entra al giro zero**: *nel system prompt, sotto le regole, c'è la descrizione del data warehouse: il DDL di `fatto_spedizioni` e delle dimensioni (slide 16), con una riga di descrizione per tabella e per colonna, e la granularità dichiarata: "una riga è una spedizione". È il 27, slide 8: ciò che il modello deve sapere, l'harness glielo mette davanti prima della prima parola.*
   2. **Il modello scrive il SQL**: *legge la domanda, legge lo schema, e chiama `esegui_sql` con la query della slide 10. Non c'è un secondo modello dentro il tool: il tool esegue, e basta.*
   3. **L'harness esegue, con l'identità giusta**: *la query gira sul data warehouse come Marco (slide 20); se fallisce, l'errore rientra come testo (il 27, slide 16) e il modello la riscrive; se riesce, rientrano tre righe: `SpedFast 121 · Corriere Nord 44 · PostaPro 22`. Il conto l'ha fatto il database.*
-- Nota in basso: *Nel 27 il modello aveva scritto Python su un file; nella slide 25 SQL su un file con DuckDB; qui SQL sul data warehouse, attraverso un tool. Tre volte la stessa domanda: cambia dove sta il dato e chi fa il conto. Che cosa mettere nel system prompt perché il SQL esca giusto è la prossima slide.*
+- Nota in basso: *Nel 27 il modello aveva scritto Python su un file; nella slide 25b SQL su un file con DuckDB; qui SQL sul data warehouse, attraverso un tool. Tre volte la stessa domanda: cambia dove sta il dato e chi fa il conto. Che cosa mettere nel system prompt perché il SQL esca giusto è la prossima slide.*
 
 **Visual**: `slide44-finestra-schema.svg` (la finestra a strati del 27, ripresa) + `slide44-text2sql-sequence.svg` (sequence diagram).
 
-**Prompt per schema SVG** (finestra): la finestra a strati della sezione 2 del 27, stesso viewBox e stessi strati (`system prompt` · `dichiarazione dei tool` · `indice delle skill` · `messaggi`), con lo strato `system prompt` diviso in due fasce: `ruolo e regole` attenuata e `schema del data warehouse: DDL + descrizioni + grano` piena e in evidenza; nello strato dei tool, la riga `esegui_sql` evidenziata. **Elemento focale**: la fascia dello schema.
+**Prompt per schema SVG** (finestra): la finestra a strati della sezione 2 del 27, stesso viewBox e stessi strati (`system prompt` · `dichiarazione dei tool` · `indice delle skill` · `messaggi`), con lo strato `system prompt` diviso in due fasce: `ruolo e regole` attenuata e `schema del data warehouse: DDL + descrizioni + granularità` piena e in evidenza; nello strato dei tool, la riga `esegui_sql` evidenziata. **Elemento focale**: la fascia dello schema.
 
 **Prompt per schema SVG** (sequence):
 > Sequence diagram nell'idioma della slide 15 del 27, linee di vita `modello` · `harness` · `tool: esegui_sql` (dentro il riquadro dell'harness) · `data warehouse` (tratteggiata, come l'API del 27). **Giro 1**: `harness → modello` `chiamata: la finestra (con lo schema) + la domanda`; `modello → harness` `tool_use: esegui_sql("SELECT s.corriere, COUNT(*) … GROUP BY s.corriere")` con `stop_reason: tool_use`; `tool → data warehouse` la query, con l'etichetta `come: Marco`; ritorno `3 righe`; `harness → modello` `tool_result: SpedFast 121 · Corriere Nord 44 · PostaPro 22`. **Giro 2**: il modello risponde in italiano, `stop_reason: end_turn`.
@@ -107,17 +107,17 @@
 - Titolo: *Text2SQL: i requisiti informativi*
 - I sei requisiti:
   1. **Lo schema, con le descrizioni**: *tabelle e colonne, e per ciascuna una riga in italiano: `giorni_ritardo: giorni di calendario fra consegna e data prevista, 0 se in anticipo`. I nomi da soli non bastano, e i nomi tecnici sono peggio di niente.*
-  2. **Il grano**: *"una riga di `fatto_spedizioni` è una spedizione". Una frase, e il fanout della slide 19 perde metà delle occasioni.*
+  2. **La granularità**: *"una riga di `fatto_spedizioni` è una spedizione". Una frase, e il fanout della slide 19 perde metà delle occasioni.*
   3. **Le join note**: *quali tabelle si uniscono, su quali chiavi: la stella lo dice da sola; un transazionale a duecento tabelle no.*
   4. **Le metriche, definite**: *"ordini in ritardo = spedizioni con `giorni_ritardo > 0`"; "ritardo medio = media di `giorni_ritardo` sulle sole spedizioni in ritardo". Senza, ogni domanda inventa la sua regola: le tre verità della slide 14, generate dal modello.*
   5. **I valori di esempio**: *`corriere` contiene `SpedFast`, `Corriere Nord`, `PostaPro`, non `SPEDFAST S.R.L.`; `regione` è il nome, non la sigla. È il modo più economico per evitare un `WHERE` che non trova nulla.*
   6. **Le query di esempio**: *dieci domande frequenti con il SQL giusto: il modello copia la forma, e la forma è quasi tutto.*
-- Nota in basso: *Uno star schema con i nomi di business dà 1, 2 e 3 quasi gratis; 4, 5 e 6 li deve scrivere qualcuno. Sono la stessa cosa che serve a un collega nuovo, messa per iscritto una volta: nella sezione 7 si chiama semantic linking (slide 56): l'ontologia collegata alle tabelle, da cui descrizioni, grano, join e metriche escono senza scriverle a mano.*
+- Nota in basso: *Uno star schema con i nomi di business dà 1, 2 e 3 quasi gratis; 4, 5 e 6 li deve scrivere qualcuno. Sono la stessa cosa che serve a un collega nuovo, messa per iscritto una volta: nella sezione 7 si chiama semantic linking (slide 56): l'ontologia collegata alle tabelle, da cui descrizioni, granularità, join e metriche escono senza scriverle a mano.*
 
 **Visual**: `slide45-requisiti.svg`.
 
 **Prompt per schema SVG**:
-> **A sinistra**, la finestra a strati del 27 con lo strato `system prompt` aperto in sei fasce, una per requisito, ciascuna con il peso in token a lato: `schema + descrizioni ~1.500` · `grano ~30` · `join ~200` · `metriche ~300` · `valori di esempio ~200` · `query di esempio ~1.200`; in fondo il totale `~3.400 token, in cache`.
+> **A sinistra**, la finestra a strati del 27 con lo strato `system prompt` aperto in sei fasce, una per requisito, ciascuna con il peso in token a lato: `schema + descrizioni ~1.500` · `granularità ~30` · `join ~200` · `metriche ~300` · `valori di esempio ~200` · `query di esempio ~1.200`; in fondo il totale `~3.400 token, in cache`.
 >
 > **A destra**, due colonne di spunte, una per forma: `star schema (sez. 3)` con i requisiti 1, 2, 3 in ✓ e 4, 5, 6 in ✗; `transazionale (sez. 2)` con sei ✗.
 >
@@ -133,7 +133,7 @@
 - Titolo: *Text2SQL: dove sbaglia*
 - I quattro modi:
   1. **La tabella o la colonna sbagliata**: *il modo più frequente: fra `spedizioni`, `fatto_spedizioni` e `spedizioni_v2` sceglie quella con il nome più simile alla domanda, o inventa una colonna che sembra dovesse esserci (`data_ritardo`). Rimedio: descrizioni, e meno tabelle esposte.*
-  2. **La join sbagliata, e il fanout**: *la slide 19, scritta dal modello: unisce due fatti prima di aggregare e l'importo esce nove volte più grande. Nessun errore, un numero. Rimedio: il grano dichiarato, le join note, e un tool che sappia dire di no.*
+  2. **La join sbagliata, e il fanout**: *la slide 19, scritta dal modello: unisce due fatti prima di aggregare e l'importo esce nove volte più grande. Nessun errore, un numero. Rimedio: la granularità dichiarata, le join note, e un tool che sappia dire di no.*
   3. **L'ambiguità della domanda**: *"ordini in ritardo": rispetto alla data prevista o a quella promessa al cliente? Festivi inclusi? Il modello sceglie, e non dice di aver scelto. Rimedio: le metriche definite; e un modello che, se la definizione manca, chiede invece di scegliere.*
   4. **Il risultato grande**: *"dammi le spedizioni in ritardo" restituisce 187 righe; "tutte le spedizioni" 12.480. Iniettarle in finestra è il carico della slide 18 del 27. Rimedio: l'adattatore salva su file e restituisce le prime righe e il conteggio; il modello cerca nel file se serve.*
 - Riquadro-payload (HTML, idioma del 26/27; quattro mini-tracce, ognuna con un `✗` a lato):
@@ -183,57 +183,50 @@
 
 **Messaggio**: gli errori di Text2SQL e naive RAG nascono da un colpo solo su una fonte sola. Con la search e il SQL come tool nel loop del 27, il modello può iterare (l'errore rientra e si corregge) e incrociare le fonti (il data warehouse per i numeri, i documenti per le regole, il grafo per i collegamenti) dentro lo stesso turno.
 
-**Layout**: titolo in alto; i due assi in alto come due colonne (~25% dell'altezza); sotto, i due punti a sinistra (~30%) e i due riquadri-payload affiancati a destra (~65%, classe `micro`); nessuna nota in basso.
+**Layout**: titolo in alto; i due assi in alto come due colonne (~20% dell'altezza, `small`); al centro i due riquadri-payload affiancati (`micro xs`), ciascuno con la sua etichetta sopra e il conto sotto; in fondo, su due colonne a tutta larghezza, i due punti; nessuna nota in basso.
 
 **Testo**:
 - Titolo: *Il modo agentico: iterare, e incrociare le fonti*
 - I due assi:
-  - **Da un colpo solo a iterativo**: *la query SQL fallisce o torna vuota: l'errore rientra come testo (il 27, slide 16) e il modello la riscrive con la tabella giusta. Il chunk taglia la clausola: apre il documento intero e ci cerca dentro con `grep` (salva e cerca). La domanda è ambigua: chiede, invece di scegliere. Ogni tentativo è un giro del 3° loop, e ogni giro corregge uno degli errori della slide 46 e 47.*
-  - **Da una fonte sola a più fonti**: *"che cosa spetta a Rossi per il ritardo?" non sta in nessuna fonte: i giorni di ritardo sono nel data warehouse, la penale nel contratto, il buono nella policy, il collegamento fra l'ordine e il corriere nel grafo. Il modello chiama tre tool nello stesso turno e compone; nessuno dei tre, da solo, avrebbe risposto.*
-- Punti:
-  1. **Il prezzo, e la regola**: *più giri, più latenza, più token in finestra; e un modello che cerca male cerca male tre volte. Per questo il primo colpo deve essere buono (i requisiti della slide 45, il retrieval della sezione 4) e il loop serve per ciò che il primo colpo non chiude. Non un altro indice: lo stesso indice, con il loop davanti.*
-  2. **A volte basta grep**: *in generale si è visto che una ricerca agentica con un tool come bash, che usa `glob` per elencare e `grep` per cercare, a volte batte indici vettoriali complessi: il modello sa che cosa sta cercando, guarda l'elenco dei file, cerca la parola, legge solo le righe che contano, e riprova se sbaglia. Nessun indice da costruire e da tenere aggiornato. Chi costruisce Claude Code ha provato gli indici vettoriali sul codice e li ha tolti per questo. Vale dove le parole sono esatte e l'archivio è ordinato; dove non lo sono, serve l'indice, ma il loop davanti serve lo stesso.*
+  - **Da un colpo solo a iterativo**: *la query fallisce o torna vuota: l'errore rientra come testo (il 27, slide 16) e il modello la riscrive. Il chunk taglia la clausola: apre il documento intero e ci cerca dentro con `grep`. La domanda è ambigua: chiede, invece di scegliere. Ogni giro del 3° loop corregge uno degli errori delle slide 46 e 47.*
+  - **Da una fonte sola a più fonti**: *"che cosa spetta a Rossi per il ritardo?" non sta in nessuna fonte: i giorni nel data warehouse, la penale nel contratto, il buono nella policy, il legame ordine–corriere nel grafo. Il modello chiama tre tool nello stesso turno e compone; nessuno dei tre, da solo, avrebbe risposto.*
 - Riquadro-payload **sinistro — «tre fonti, un turno»** (HTML, idioma del 26/27; a lato le marcature *incrociare* sulle tre fonti diverse e *iterare* sul `grep` dopo il chunk tagliato):
   ```
   [user]      Il cliente Rossi chiede cosa gli spetta per il ritardo dell'ordine 4471.
   [assistant] → cerca_ordine("4471")
   [tool]      {corriere: "SpedFast", prevista: "08-12", consegna: "08-19"}   → 7 giorni, 5 lavorativi
-  [assistant] → cerca_documenti("penale ritardo", filtri={tipo: "contratto", corriere: "SpedFast"})
+  [assistant] → cerca_documenti("penale ritardo", filtri={tipo: "contratto", corriere: "SpedFast"})     incrociare
   [tool]      3 chunk · il migliore: contratto_SpedFast_2026.pdf, art. 7 (taglia a metà)
-  [assistant] → bash("grep -n -A4 'penale' contratti/SpedFast_2026.txt")
+  [assistant] → bash("grep -n -A4 'penale' contratti/SpedFast_2026.txt")                               iterare
   [tool]      art. 7: "…oltre il terzo giorno lavorativo… penale pari al 2% del valore…"
-  [assistant] → cerca_documenti("rimborso cliente ritardo corriere", filtri={tipo: "policy"})
+  [assistant] → cerca_documenti("rimborso cliente ritardo", filtri={tipo: "policy"})                    incrociare
   [tool]      policy_rimborsi_2026.md: "…il cliente ha diritto a un buono del 10%…"
-  [assistant] Per l'ordine 4471 (7 giorni di ritardo, 5 lavorativi, SpedFast): al cliente spetta un buono
-              del 10% (policy rimborsi 2026); ad Acme una penale del 2% da SpedFast (art. 7).
+  [assistant] Ordine 4471, 7 giorni di ritardo (5 lavorativi), SpedFast: al cliente un buono del 10%
+              (policy 2026); ad Acme una penale del 2% da SpedFast (art. 7).
   ```
-  Conto a lato: `4 tool call · 3 fonti · 1 turno · ~3.000 token di risultati`.
+  Conto sotto: `4 tool call · 3 fonti · 1 turno · ~3.000 token di risultati`.
 - Riquadro-payload **destro — «solo bash, poi il data warehouse: la ricerca agentica virtuosa»** (HTML):
   ```
   [user]      Che cosa prevede il contratto con SpedFast se consegnano in ritardo?
   [assistant] → bash("ls contratti/")
   [tool]      CorriereNord_2025.txt  PostaPro_2024.txt  SpedFast_2023.txt  SpedFast_2026.txt
-  [assistant] → bash("grep -il 'ritard\|penal\|oltre i termini' contratti/SpedFast_2026.txt")
-  [tool]      contratti/SpedFast_2026.txt
   [assistant] → bash("grep -n -B2 -A4 -i 'penal' contratti/SpedFast_2026.txt")
-  [tool]      84: Art. 7 – Ritardi. Per consegne effettuate oltre il terzo giorno
-              85: lavorativo successivo alla data concordata, il Vettore riconoscerà
-              86: una penale pari al 2% del valore della spedizione …
+  [tool]      84: Art. 7 – Ritardi. …oltre il terzo giorno lavorativo… una penale pari al 2% del valore…
   [assistant] → bash("grep -n -i 'lavorativ' contratti/SpedFast_2026.txt | head -3")
-  [tool]      12: …per "giorno lavorativo" si intende dal lunedì al venerdì, festivi esclusi.
-  [assistant] → esegui_sql("SELECT COUNT(*) AS n, SUM(importo)*0.02 AS penale_stimata
-                FROM fatto_spedizioni s JOIN dim_corriere c USING (id_corriere)
-                WHERE c.nome = 'SpedFast' AND s.giorni_lavorativi_ritardo > 3
-                AND s.id_data BETWEEN 20260801 AND 20260831")
+  [tool]      12: "giorno lavorativo": dal lunedì al venerdì, festivi esclusi.
+  [assistant] → esegui_sql("SELECT COUNT(*) n, SUM(importo)*0.02 penale_stimata FROM fatto_spedizioni
+                JOIN dim_corriere USING (id_corriere) WHERE nome='SpedFast'
+                AND giorni_lavorativi_ritardo > 3 AND id_data BETWEEN 20260801 AND 20260831")
   [tool]      n: 97 · penale_stimata: 1.230,00
-  [assistant] Il contratto SpedFast 2026 (art. 7) prevede una penale del 2% del valore
-              della spedizione oltre il terzo giorno lavorativo (lun–ven, festivi esclusi).
-              Ad agosto le spedizioni SpedFast oltre la soglia sono 97: penale stimata
-              1.230 €. Ho usato la versione 2026 del contratto, non quella 2023.
+  [assistant] Art. 7: penale del 2% oltre il terzo giorno lavorativo (lun–ven, festivi esclusi).
+              Ad agosto 97 spedizioni oltre la soglia: penale stimata 1.230 €. Contratto 2026, non 2023.
   ```
-  A lato della query: *ha usato `giorni_lavorativi_ritardo`, non `giorni_ritardo`: la definizione l'ha presa dal contratto e l'ha cercata nello schema*. Conto a lato: `5 tool call · 2 fonti · nessun indice · ~800 token di risultati · ha scelto la versione giusta e ha risolto "lavorativo" da solo`.
+  Conto sotto: `5 tool call · 2 fonti · nessun indice · ~800 token · la definizione di "ritardo" l'ha letta nel contratto`.
+- I due punti, sotto le tracce:
+  1. **Il prezzo, e la regola**: *più giri, più latenza, più token in finestra; e un modello che cerca male cerca male tre volte. Il primo colpo deve essere buono (slide 45, sezione 4); il loop serve per ciò che il primo colpo non chiude. Non un altro indice: lo stesso, con il loop davanti.*
+  2. **A volte basta grep**: *una ricerca agentica con bash (`glob` per elencare, `grep` per cercare) a volte batte indici vettoriali complessi: chi costruisce Claude Code li ha provati sul codice e li ha tolti. Vale dove le parole sono esatte e l'archivio è ordinato; altrove serve l'indice, ma il loop davanti serve lo stesso.*
 
-**Visual**: i due riquadri-payload in HTML; nessun SVG. In Fase 3 verificare a schermo che due tracce di questa lunghezza stiano affiancate a `micro`; se sforano, la traccia sinistra si accorcia alle prime sei righe.
+**Visual**: i due riquadri-payload in HTML; nessun SVG. Per far stare le due tracce affiancate (verificato a schermo costruendo il deck), la traccia di destra ha perso il passo `grep -il` che sceglieva il file fra `ls` e il `grep` sulla penale: si dice a voce, come il fatto che il modello ha usato `giorni_lavorativi_ritardo` e non `giorni_ritardo` perché la definizione di "lavorativo" l'ha presa dal contratto e l'ha cercata nello schema (tutto nelle note del relatore).
 
 ## Slide 49 — Il limite: sintetizzare oltre il chunk
 
@@ -272,7 +265,7 @@
 - Titolo: *GraphRAG: il lexical graph*
 - Punti:
   1. **Il lexical graph**: *ogni documento è un nodo; ogni chunk è un nodo, collegato al documento (`PART_OF`) e al chunk successivo (`NEXT`). È il chunking della sezione 4 scritto come grafo: si sa da dove viene un chunk e che cosa c'è prima e dopo. Solo con questo, il "chunk che taglia la clausola a metà" si risolve seguendo `NEXT`.*
-  2. **Le entità estratte**: *un modello legge ogni chunk e scrive le cose di cui parla e come si legano: `SpedFast` –`ha_penale`→ `2%`; `reclamo #88` –`riguarda`→ `ritardo`; `ritardo` –`di`→ `SpedFast`. Ogni entità è un nodo collegato ai chunk in cui compare (`HAS_ENTITY`). È l'estrazione della slide 29, fatta una volta per tutte e scritta come archi.*
+  2. **Le entità estratte**: *un modello legge ogni chunk e scrive le cose di cui parla e come si legano: `SpedFast` –`ha_penale`→ `2%`; `reclamo #88` –`riguarda`→ `ritardo`. Ogni entità è un nodo collegato ai chunk in cui compare (`HAS_ENTITY`). È l'estrazione della slide 29, fatta una volta per tutte e scritta come archi.*
   3. **Come si cerca**: *la search vettoriale trova il chunk d'ingresso; da lì si percorre: le entità del chunk, gli altri chunk delle stesse entità, i vicini a un passo. "Quali reclami citano SpedFast e un ritardo?" diventa un pattern (sezione 5) su un grafo che prima non esisteva.*
 - Riquadro-payload (HTML, idioma del 26/27; le righe compaiono ai tempi 3–6):
   ```
@@ -341,7 +334,7 @@
   2. **Non ridondante**: **ereditato** (~ · ✗ · ✓) — *Text2SQL su dieci pipeline per report sceglie una delle dieci; la search su tre versioni del contratto ne cita una; GraphRAG estrae tre nodi `SpedFast` se il testo lo scrive in tre modi. Il pattern non toglie copie: le trova tutte.*
   3. **Veritiera**: **ereditato, con un'aggravante** (~ · ✗ · ~) — *il modello risponde con la stessa sicurezza su un dato buono e su uno cattivo, e la slide 46 lo mostra: l'errore è un numero plausibile. Il pattern non aggiunge verità; toglie l'esitazione che una persona avrebbe avuto.*
   4. **Compounding**: **~** — *il lexical graph e le comunità sono conoscenza nuova estratta dal testo, e si accumula. Ma senza nomi condivisi (`SpedFast` del data warehouse e `SpedFast` del grafo sono la stessa cosa?) ogni pattern accumula per sé.*
-- Regola sotto la pagella: *Voti dati dal punto di vista di chi fa domande: una persona, o un agente.*
+- Regola sotto la pagella: *Voti dati dal punto di vista di chi fa domande: una persona, o un agente. Fra parentesi i voti delle tre forme sotto: tabella · documento · grafo.*
 - Blocco nero centrato (la cerniera): *Tre pattern, e a tutti manca la stessa cosa: che cosa vuol dire "ritardo", che cosa è un "corriere", che `SpedFast` della tabella e `SpedFast` del contratto sono uno. Il significato, scritto una volta, letto da persone, pipeline e agenti. Sezione 7.*
 
-**Visual**: la pagella in HTML + la mini-mappa dello spettro (`minimap` della Slide 7 con la fascia `pattern agentici` spuntata e la banda `Ontologia` come elemento focale).
+**Visual**: la pagella in HTML + `slide52-spettro-mini.svg`: la mini-mappa dello spettro in versione chiara, con la fascia `pattern agentici` spuntata e la banda `Ontologia` come elemento focale.

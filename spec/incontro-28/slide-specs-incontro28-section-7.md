@@ -5,7 +5,7 @@
 **Obiettivo di apprendimento**: il partecipante sa che cosa manca a tutte le forme e a tutti i pattern (definizioni, identità, relazioni fra tipi: il gradino della semantica), conosce le due risposte del data management di oggi, data as a product (chi risponde) e semantic modeling con le ontologie (che cosa vuol dire), sa che un'ontologia si scrive con classi, proprietà e relazioni fin dal primo passo e si organizza in un'ontologia cross più ontologie di dominio, sa come entra nel dato strutturato (semantic linking: classi, proprietà, relazioni collegate a tabelle, colonne, join) e nel non strutturato (estrazione guidata, metadati di ciclo di vita), sa che cos'è l'approccio convergente, distingue di nuovo know-what e know-how, e rilegge la formula completa.
 **Messaggio chiave (takeaway)**: Il significato, scritto una volta sopra le forme che ci sono, è ciò che rende la conoscenza utile a persone, pipeline e agenti.
 **Budget**: ~20 min, 8 slide + separatore (più la demo, se c'è tempo). Ripartizione: il gradino 1, data as a product 1, ontologia 1, linking 1, non strutturato 1, convergenza 1, know-how 1, formula 1.
-**Stato**: bozza
+**Stato**: allineata al deck `presentation-28/` (15 set 2026)
 
 ### Tabella file → slide
 
@@ -29,7 +29,7 @@
 >
 > **Due demo, se c'è tempo**: Slide 56, l'ontologia di Quantyca e il suo linking alle tabelle; Slide 59, una skill vera dal repo Quantyca. Entrambe hanno un riquadro tratteggiato `DEMO` in slide; niente frontmatter inventati.
 >
-> **Riprese**: la piramide (Slide 3 → 53), la Data Governance (Slide 26 → 54), il grafo dei tipi (Slide 3 e 55), i requisiti del Text2SQL (Slide 45 → 56), il lexical graph (Slide 50 → 57), la figura madre (Slide 7 → 58 e 60), la skill `rimborsi-acme` del 27 (slide 26 → 59, eyebrow *dall'incontro 27*), la formula (26 slide 3, 27 slide 62 → 60).
+> **Riprese**: la piramide (Slide 3 → 53), la Data Governance (Slide 27 → 54), il grafo dei tipi (Slide 3 e 55), i requisiti del Text2SQL (Slide 45 → 56), il lexical graph (Slide 50 → 57), la figura madre (Slide 7 → 58 e 60), la skill `rimborsi-acme` del 27 (slide 26 → 59, eyebrow *dall'incontro 27*), la formula (26 slide 3, 27 slide 62 → 60).
 >
 > **Fatti verificati** per la nota della Slide 56 in `docs/ricerche-28/research-pattern-agentici.md` (Snowflake semantic view e MCP server gestito, nov 2025; Databricks metric view e Genie Ontology, 2026; dbt Semantic Layer e dbt MCP server, apr/ott 2025).
 >
@@ -59,7 +59,7 @@
 
 ## Slide 54 — Managing data as a product
 
-**Messaggio**: la prima risposta è organizzativa: ogni tabella, indice, grafo che qualcuno legge è un prodotto, con un proprietario, un contratto, dei controlli e una documentazione, e chi lo usa è un cliente. È la Data Governance della slide 26 resa struttura; e per l'agente il contratto è, letteralmente, la descrizione del tool.
+**Messaggio**: la prima risposta è organizzativa: ogni tabella, indice, grafo che qualcuno legge è un prodotto, con un proprietario, un contratto, dei controlli e una documentazione, e chi lo usa è un cliente. È la Data Governance della slide 27 resa struttura; e per l'agente il contratto è, letteralmente, la descrizione del tool.
 
 **Layout**: titolo in alto; i tre punti di testo a sinistra (~40%); visual al centro-destra (~55%); nota in basso.
 
@@ -67,14 +67,14 @@
 - Titolo: *Managing data as a product*
 - Punti:
   1. **Un prodotto, non una pipeline**: *`fatto_spedizioni` non è l'uscita di un ETL: è un prodotto che il team logistica pubblica per chi lo legge, con un nome, una versione, un proprietario che risponde alle domande e agli incidenti. Chi lo usa è un cliente, non un collega che passa di lì.*
-  2. **Il contratto**: *lo schema con le descrizioni, il grano, le metriche definite, la frequenza di aggiornamento, i controlli di qualità che girano a ogni carico e che cosa succede se falliscono. Scritto, versionato, e rotto solo con preavviso: le dipendenze della slide 21 diventano un accordo, non una scoperta.*
-  3. **Vale per tutte le forme**: *un indice di documenti è un prodotto (quali documenti, quale versione vale, chi li cura); un grafo è un prodotto (quali entità, estratte come, con quale affidabilità). I quattro punti della slide 26, qualità, completezza, ownership, dipendenze, hanno ciascuno una riga nel contratto.*
+  2. **Il contratto**: *lo schema con le descrizioni, la granularità, le metriche definite, la frequenza di aggiornamento, i controlli di qualità che girano a ogni carico e che cosa succede se falliscono. Scritto, versionato, e rotto solo con preavviso: le dipendenze della slide 21 diventano un accordo, non una scoperta.*
+  3. **Vale per tutte le forme**: *un indice di documenti è un prodotto (quali documenti, quale versione vale, chi li cura); un grafo è un prodotto (quali entità, estratte come, con quale affidabilità). I quattro punti della slide 27, qualità, completezza, ownership, dipendenze, hanno ciascuno una riga nel contratto.*
 - Nota in basso: *Per l'agente: la descrizione di `esegui_sql`, e lo schema nel system prompt, sono il contratto del prodotto dati, letto da un modello. Un prodotto senza contratto è un tool senza descrizione: viene usato male, o a caso. È anche il principio del data mesh: i prodotti li pubblica chi conosce il dominio, e la piattaforma dà a tutti lo stesso modo di pubblicarli.*
 
 **Visual**: `slide54-data-product.svg`.
 
 **Prompt per schema SVG**:
-> **A sinistra**, una scheda-prodotto grande, `fatto_spedizioni · v3`, con le sezioni impilate: `owner: team logistica (Giulia)` · `grano: una riga = una spedizione` · `schema + descrizioni` · `metriche: ordini_in_ritardo, ritardo_medio_gg` · `aggiornamento: ogni notte alle 02:00` · `controlli: ritardo ≥ 0 · corriere non nullo · righe ≥ 95% del giorno prima` · `consumatori: report ritardi · dashboard · esegui_sql (agente)` · `changelog: v3 aggiunta giorni_lavorativi_ritardo`.
+> **A sinistra**, una scheda-prodotto grande, `fatto_spedizioni · v3`, con le sezioni impilate: `owner: team logistica (Giulia)` · `granularità: una riga = una spedizione` · `schema + descrizioni` · `metriche: ordini_in_ritardo, ritardo_medio_gg` · `aggiornamento: ogni notte alle 02:00` · `controlli: ritardo ≥ 0 · corriere non nullo · righe ≥ 95% del giorno prima` · `consumatori: report ritardi · dashboard · esegui_sql (agente)` · `changelog: v3 aggiunta giorni_lavorativi_ritardo`.
 >
 > **A destra**, tre schede più piccole con la stessa struttura abbreviata: `indice contratti · v2` · `grafo logistica · v1` · `policy rimborsi · 2026`.
 >
@@ -119,7 +119,7 @@
 **Testo**:
 - Titolo: *Nel dato strutturato: il semantic linking*
 - Punti:
-  1. **Che cos'è**: *un collegamento esplicito, mantenuto, fra gli elementi dell'ontologia e gli elementi fisici: la classe `Spedizione` → la tabella `fatto_spedizioni` (una riga = un'istanza: il grano, dichiarato dalla classe); la proprietà `data consegna` → la colonna `data_consegna`; la relazione `Spedizione –consegnata da→ Corriere` → la join `fatto_spedizioni.id_corriere = dim_corriere.id_corriere`. Ogni colonna sa di quale proprietà è la forma fisica, e ne eredita definizione, sinonimi, owner.*
+  1. **Che cos'è**: *un collegamento esplicito, mantenuto, fra gli elementi dell'ontologia e gli elementi fisici: la classe `Spedizione` → la tabella `fatto_spedizioni` (una riga = un'istanza: la granularità, dichiarata dalla classe); la proprietà `data consegna` → la colonna `data_consegna`; la relazione `Spedizione –consegnata da→ Corriere` → la join `fatto_spedizioni.id_corriere = dim_corriere.id_corriere`. Ogni colonna sa di quale proprietà è la forma fisica, e ne eredita definizione, sinonimi, owner.*
   2. **Che cosa ne esce**: *le descrizioni dello schema non le scrive nessuno a mano: vengono dall'ontologia, una volta, per tutte le tabelle che mappano la stessa classe. Le join note sono le relazioni. La definizione di "ritardo" è una sola, quella della classe, e chi calcola la colonna la deve rispettare. E `dim_corriere.id_corriere = 17` e il nodo `SpedFast` sono la stessa istanza della stessa classe: l'identità è condivisa per costruzione.*
   3. **Come lo usa l'agente**: *nel system prompt entra lo schema annotato dal linking: i requisiti 1, 2, 3 e 4 della slide 45 prodotti dall'ontologia, non da un analista di buona volontà. Il modello scrive SQL su tabelle che sanno che cosa vogliono dire; e quando la domanda usa un concetto che non è mappato, la risposta giusta è "non ho una tabella per questo", non un numero plausibile.*
 - Riquadro tratteggiato: *DEMO — l'ontologia di Quantyca e il suo linking alle tabelle. Se c'è tempo.*
@@ -130,7 +130,7 @@
 **Prompt per schema SVG**:
 > **In alto**, l'ontologia di dominio logistica della Slide 55 (classi `Spedizione`, `Corriere`, `Contratto` con le proprietà elencate e le relazioni). **In basso**, lo star schema della Slide 16 (`fatto_spedizioni`, `dim_corriere`) con le colonne elencate.
 >
-> **Fra i due, i link**, linee che uniscono: la classe `Spedizione` alla tabella `fatto_spedizioni` (etichetta *classe → tabella: il grano*); la proprietà `data consegna` alla colonna `data_consegna`; la proprietà `giorni lavorativi di ritardo` (con la definizione accanto) alla colonna `giorni_lavorativi_ritardo`; la relazione `consegnata da` alla join `id_corriere` (una linea che tocca entrambe le tabelle, etichetta *relazione → join*). Una proprietà dell'ontologia senza link (`margine`) con l'etichetta *non mappata: il modello lo sa*.
+> **Fra i due, i link**, linee che uniscono: la classe `Spedizione` alla tabella `fatto_spedizioni` (etichetta *classe → tabella: la granularità*); la proprietà `data consegna` alla colonna `data_consegna`; la proprietà `giorni lavorativi di ritardo` (con la definizione accanto) alla colonna `giorni_lavorativi_ritardo`; la relazione `consegnata da` alla join `id_corriere` (una linea che tocca entrambe le tabelle, etichetta *relazione → join*). Una proprietà dell'ontologia senza link (`margine`) con l'etichetta *non mappata: il modello lo sa*.
 >
 > **A destra**, la finestra a strati del 27 in miniatura, con lo strato `system prompt` che riceve `schema annotato` da una freccia che parte dai link.
 >
@@ -199,7 +199,7 @@
   1. **Il termine che mancava**: *la formula ha due termini per la conoscenza: `KB`, ciò che l'organizzazione sa, e `Skills`, ciò che sa fare. Oggi abbiamo aperto il primo. Il secondo l'abbiamo visto nel 27: un documento di istruzioni, la procedura che un esperto scriverebbe a un collega nuovo, caricato a richiesta.*
   2. **Il know-how usa il know-what**: *`rimborsi-acme` chiamava `cerca_ordine` e `crea_rimborso`; una skill di oggi chiamerebbe `esegui_sql` sul data warehouse mappato, `cerca_documenti` sui contratti con i metadati, `percorri_grafo`. La procedura è buona quanto ciò che trova dall'altra parte: una skill perfetta su una KB a silos produce risposte perfette e sbagliate.*
   3. **Chi la scrive**: *chi il lavoro lo sa fare, nella lingua in cui lo spiegherebbe a una persona. È il punto in cui l'organizzazione mette il proprio modo di lavorare a disposizione dell'agente, e il posto in cui l'ontologia torna: i nomi che la skill usa sono quelli delle classi.*
-- Riquadro-skill (HTML, ripreso dalla slide 26 del 27, sbiadito): il frontmatter e il corpo di `rimborsi-acme`, tali e quali.
+- Riquadro-skill (HTML, ripreso dalla slide 26 del 27, sbiadito): il frontmatter e il corpo di `rimborsi-acme`, tali e quali, con le etichette *frontmatter · dal 27, slide 26* e *corpo · caricato a richiesta*.
 - Riquadro tratteggiato: *DEMO — una skill vera, dal repo Quantyca: frontmatter, corpo, i tool che chiama. Se c'è tempo.*
 - Nota in basso: *Nel 27: "la KB dice come stanno le cose, la skill dice come si fa; nella formula sono due termini diversi, e nel 28 vedremo perché". Il perché: si scrivono in posti diversi, da persone diverse, e si leggono in momenti diversi. Ma si chiamano a vicenda.*
 
