@@ -5,7 +5,7 @@
 **Obiettivo di apprendimento**: il partecipante sa che cosa manca a tutte le forme e a tutti i pattern (definizioni, identità, relazioni fra tipi: il gradino della semantica), conosce le due risposte del data management di oggi, data as a product (chi risponde) e semantic modeling con le ontologie (che cosa vuol dire), sa che un'ontologia si scrive con classi, proprietà e relazioni fin dal primo passo e si organizza in un'ontologia cross più ontologie di dominio, sa come entra nel dato strutturato (semantic linking: classi, proprietà, relazioni collegate a tabelle, colonne, join) e nel non strutturato (estrazione guidata, metadati di ciclo di vita), sa che cos'è l'approccio convergente, distingue di nuovo know-what e know-how, e rilegge la formula completa.
 **Messaggio chiave (takeaway)**: Il significato, scritto una volta sopra le forme che ci sono, è ciò che rende la conoscenza utile a persone, pipeline e agenti.
 **Budget**: ~20 min, 8 slide + separatore (più la demo, se c'è tempo). Ripartizione: il gradino 1, data as a product 1, ontologia 1, linking 1, non strutturato 1, convergenza 1, know-how 1, formula 1.
-**Stato**: allineata al deck `presentation-28/` (15 set 2026); **caso unico in spina dorsale** deciso il 15 set 2026 dopo la lezione, da costruire nel deck (vedi *Impianto*, sez. 1)
+**Stato**: allineata al deck `presentation-28/` (15 set 2026); **caso unico in spina dorsale** deciso il 15 set 2026 dopo la lezione e costruito nel deck lo stesso giorno (slide 1b, `traccia-mini-sec2..7.svg`, 25b, nota della 4; vedi *Impianto*, sez. 1)
 
 ### Tabella file → slide
 

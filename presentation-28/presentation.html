@@ -165,6 +165,11 @@
       color: var(--q-burgundy); margin-left: 8px; white-space: nowrap;
     }
     .payload .row.pill .flag { color: var(--q-yellow); }
+    .payload .row .flag.ok { color: #0e7c6a; }
+    .payload .row .flag.sez { font-weight: 500; letter-spacing: 0.02em; color: var(--q-greydark); margin-left: 4px; }
+    .payload .row.pill .flag.sez { color: var(--q-burgundy-tint); }
+    .payload.trace1b .row.tool.err { border-color: var(--q-burgundy); background: var(--q-yellow-tint); }
+    .payload.trace1b .row .flag { white-space: normal; }
     .payload .row.pill .x { color: var(--q-yellow); font-weight: 700; margin-left: 8px; }
     /* skill per esteso: frontmatter e corpo con due sfondi */
     .skill { border: 1px solid var(--q-line); border-radius: var(--box-radius); overflow: hidden; }
@@ -214,6 +219,7 @@
     /* mini-mappa dell'harness nei separatori */
     .divmap { margin-top: 30px; display: flex; align-items: flex-end; gap: 16px; }
     .divmap img { height: 128px; width: auto; }
+    .divmap.trace img { height: 156px; }
     .divmap span {
       color: rgba(255,255,255,0.85); font-size: 9.5pt; font-weight: 600;
       letter-spacing: 0.16em; text-transform: uppercase; padding-bottom: 6px;
@@ -397,6 +403,26 @@
         <div class="footnote">01 / Sezione 1 · <span class="sid">#slide-1</span></div>
         <aside class="notes">Ripresa della slide 63 del 27. Stessa struttura della slide 1 del 27: tre righe chiuse, una domanda aperta, il blocco nero. I tre titoli della serie si leggono in fila: Ieri il modello, oggi chi esegue; ieri chi esegue, oggi che cosa sa.</aside>
       </section>
+      <section id="slide-1b">
+        <p class="eyebrow">SEZIONE 1</p>
+        <h2>La stessa domanda, con una KB tenuta male</h2>
+        <div class="content">
+          <div class="payload micro trace1b">
+            <div class="row u"><span class="tg">[user]</span><span>Il cliente Rossi chiede cosa gli spetta per il ritardo dell'ordine 4471.<br>E quanti casi così abbiamo avuto ad agosto, per corriere?</span></div>
+            <div class="row pill"><span class="tg">[assistant]</span><span>→ cerca_ordine("4471")</span></div>
+            <div class="row tool"><span class="tg">[tool]</span><span>{corriere: "SpedFast", prevista: "08-12", consegna: "08-19"}<span class="flag ok fragment" data-fragment-index="1">✓ giusto<span class="flag sez">· dietro c'è un tool, non il database · sez. 2</span></span></span></div>
+            <div class="row pill"><span class="tg">[assistant]</span><span>→ cerca_documenti("penale ritardo SpedFast")</span></div>
+            <div class="row tool err"><span class="tg">[tool]</span><span>contratto_SpedFast_v3_FINALE.docx · art. 6: "…una penale pari all'1,5% del valore…"<span class="flag fragment" data-fragment-index="1">✗ è il 2023<span class="flag sez">· tre copie, nessuno sa quale vale · sez. 4 · nulla lega la 4471 al contratto in vigore · sez. 5</span></span></span></div>
+            <div class="row pill"><span class="tg">[assistant]</span><span>→ esegui_sql("SELECT s.corriere, COUNT(*) AS n, SUM(r.importo) AS valore<br>&nbsp;&nbsp;FROM spedizioni s JOIN ordini o USING (id_ordine) JOIN righe_ordine r USING (id_ordine)<br>&nbsp;&nbsp;WHERE o.data_ordine BETWEEN '2026-08-01' AND '2026-08-31'<br>&nbsp;&nbsp;AND s.data_consegna &gt; s.data_prevista GROUP BY s.corriere")</span></div>
+            <div class="row tool err"><span class="tg">[tool]</span><span>SpedFast 407 · Corriere Nord 150 · PostaPro 68<span class="flag fragment" data-fragment-index="1">✗ sono 121<span class="flag sez">· la join su righe_ordine moltiplica le righe: fanout · sez. 3</span></span></span></div>
+            <div class="row pill"><span class="tg">[assistant]</span><span>Ordine 4471, 7 giorni di ritardo con SpedFast: al cliente spetta una penale dell'1,5% del valore (contratto SpedFast, art. 6). Ad agosto: 407 ritardi SpedFast, 150 Corriere Nord, 68 PostaPro.<span class="flag fragment" data-fragment-index="1">✗ manca la policy<span class="flag sez">· la penale è di Acme; al cliente spetta un buono, ma il tool non dice che le policy esistono · sez. 6</span></span></span></div>
+          </div>
+          <p class="caption small fragment" data-fragment-index="1" style="margin-top: 8px;">Nessun errore a schermo: tre numeri plausibili e un riferimento preciso. L'operatore risponde a Rossi con questo.</p>
+          <div class="nota dark center fragment" data-fragment-index="2" style="margin-top: auto;">Il modello è lo stesso della slide 48. I tool sono gli stessi. Ciò che cambia è come è tenuta la conoscenza dietro. <strong>Ogni sezione di oggi spiega una riga di questa traccia.</strong></div>
+        </div>
+        <div class="footnote">1b / Sezione 1 · <span class="sid">#slide-1b</span></div>
+        <aside class="notes">Slide nuova (15 set 2026): apre il caso unico. Prima si legge la traccia così com'è e si chiede all'aula se è una buona risposta; al primo click compaiono le quattro marcature, al secondo il blocco nero. La traccia è costruita, non registrata: dirlo, e dire che ogni errore è uno visto nei progetti. Non risolverla qui: torna alla 48; il conteggio alla 25b. Numeri: 121 è il totale della slide 10 e della 25b; 407 è 121 per le righe d'ordine (tre o quattro prodotti per ordine); 1,5% e art. 6 sono del contratto 2023, contro 2% e art. 7 del 2026 (slide 29, 48); 7 giorni sono 5 lavorativi, e «ritardo» nessuno l'ha definito: torna al separatore della 7.</aside>
+      </section>
 
       <section id="slide-2">
         <p class="eyebrow">SEZIONE 1 · DALL'INCONTRO 26</p>
@@ -459,6 +485,7 @@
               <p class="plegend">✓ sì · ~ in parte · ✗ no</p>
             </div>
           </div>
+          <div class="nota small">Sulla traccia della slide 1b: <strong>ricercabile</strong>, la search ha trovato un contratto SpedFast e non c'era un passo successivo per arrivare a quello giusto; <strong>non ridondante</strong>, tre copie dello stesso contratto; <strong>veritiera</strong>, il 2023 in vigore per nessuno; <strong>compounding</strong>, nulla che leghi la 4471 al suo contratto e alla sua policy: ogni tool cerca da capo.</div>
         </div>
         <div class="footnote">04 / Sezione 1 · <span class="sid">#slide-4</span></div>
         <aside class="notes">Ripresa della riga in burgundy della slide 63 del 27. Qui nasce la pagella: torna vuota qui, e piena alla fine di ogni blocco (13, 27, 36, 42, 52, 58), sempre nella stessa posizione, sempre letta dal punto di vista di chi fa domande.</aside>
@@ -523,7 +550,7 @@
         <p class="eyebrow">SEZIONE 02</p>
         <h1>Il dato strutturato, 1/2:<br>dove nasce</h1>
         <p>Il transazionale è fatto per scrivere bene, non per rispondere a domande. Sta dietro i tool; davanti all'agente serve un'altra forma dello stesso dato.</p>
-        <div class="divmap"><img src="svg/minimap-sec2.svg" alt="Mini-mappa dello spettro: accesa la colonna della tabella"><span>sei qui · la tabella</span></div>
+        <div class="divmap trace"><img src="svg/traccia-mini-sec2.svg" alt="Traccia della slide 1b: accesa la riga giusta, cerca_ordine"><span>la riga giusta · cerca_ordine</span></div>
       </section>
 
       <section id="slide-8">
@@ -736,7 +763,7 @@ PostaPro · 22 · 1,2</span></div>
         <p class="eyebrow">SEZIONE 03</p>
         <h1>Il dato strutturato, 2/2:<br>dove si interroga</h1>
         <p>L'analitico è il dato riscritto per chi fa domande. È il posto dove entra l'agente.</p>
-        <div class="divmap"><img src="svg/minimap-sec3.svg" alt="Mini-mappa dello spettro: accesa la colonna della tabella, con lo zoom sul blocco"><span>sei qui · la tabella, da vicino</span></div>
+        <div class="divmap trace"><img src="svg/traccia-mini-sec3.svg" alt="Traccia della slide 1b: accesa la riga del conteggio, 407 invece di 121"><span>la riga del conteggio · 407, non 121</span></div>
       </section>
 
       <section id="slide-14">
@@ -1019,7 +1046,7 @@ PostaPro · 22 · 1,2</span></div>
       </section>
 
       <section id="slide-25b">
-        <p class="eyebrow">SEZIONE 3 · DALL'INCONTRO 27</p>
+        <p class="eyebrow">SEZIONE 3 · DALL'INCONTRO 27 · DALLA SLIDE 1B</p>
         <h2>Il motore piccolo entra nel sandbox</h2>
         <div class="content">
           <div class="tv tv-45" style="gap: 26px;">
@@ -1027,11 +1054,12 @@ PostaPro · 22 · 1,2</span></div>
               <ul class="pts">
                 <li><strong>Nel 27 era Python</strong>alla slide 20 il modello aveva scritto quattro righe di Python su <code>ordini_08.json</code>, il file che un tool gli aveva salvato nel sandbox.</li>
                 <li><strong>Con DuckDB è SQL</strong>lo stesso file, la stessa domanda, scritta nella lingua del data warehouse. Senza il data warehouse: il motore sta dentro il processo che l'agente sta già usando.</li>
+                <li><strong>Nella slide 1b era 407</strong>stessa domanda, sul transazionale, con <code>righe_ordine</code> nella join: ogni ordine contava quante righe aveva. Qui una riga è un ordine, e il conto è 121: la granularità della slide 18, il fanout della 19. È la seconda metà della domanda della 1b, rifatta bene; la prima torna alla 48.</li>
               </ul>
             </div>
             <div class="col-text">
               <div class="payload">
-                <div class="row u"><span class="tg">[user]</span><span>Quanti ordini di agosto sono in ritardo, e per quale corriere?</span></div>
+                <div class="row u"><span class="tg">[user]</span><span>… E quanti casi così abbiamo avuto ad agosto, per corriere?</span></div>
                 <div class="row pill dim"><span class="tg">[assistant]</span><span>→ esporta_ordini(mese="2026-08")</span></div>
                 <div class="row tool"><span class="tg">[tool]</span><span>salvato in ordini_08.json (12.480 righe): cerca o elabora con bash</span></div>
                 <div class="row pill"><span class="tg">[assistant]</span><span>→ bash("duckdb -c \"SELECT corriere, COUNT(*) AS n<br>&nbsp;&nbsp;FROM 'ordini_08.json' WHERE consegna &gt; prevista<br>&nbsp;&nbsp;GROUP BY corriere ORDER BY n DESC\"")</span></div>
@@ -1041,7 +1069,7 @@ PostaPro · 22 · 1,2</span></div>
           </div>
         </div>
         <div class="footnote">25b / Sezione 3 · <span class="sid">#slide-25b</span></div>
-        <aside class="notes">Ripresa del riquadro-payload della slide 20 del 27: stessa domanda, DuckDB al posto dello script Python.</aside>
+        <aside class="notes">Ripresa del riquadro-payload della slide 20 del 27: stessa domanda, DuckDB al posto dello script Python. Dal 15 set 2026 è anche la risoluzione della seconda metà della domanda della slide 1b: la riga [user] è quella clausola; 121 contro il 407 della 1b. A voce: la risoluzione segue l'ordine delle forme, non delle domande; la prima metà (contratto e policy) torna alla 48.</aside>
       </section>
 
       <section id="slide-26">
@@ -1098,7 +1126,7 @@ PostaPro · 22 · 1,2</span></div>
         <p class="eyebrow">SEZIONE 04</p>
         <h1>Il dato non strutturato:<br>da analisi a search</h1>
         <p>Trovare è facile; decidere che cosa conta è il lavoro. E il testo resta senza relazioni esplicite.</p>
-        <div class="divmap"><img src="svg/minimap-sec4.svg" alt="Mini-mappa dello spettro: accesa la colonna del documento"><span>sei qui · il documento</span></div>
+        <div class="divmap trace"><img src="svg/traccia-mini-sec4.svg" alt="Traccia della slide 1b: accesa la riga del contratto 2023"><span>la riga del contratto · è il 2023</span></div>
       </section>
 
       <section id="slide-28">
@@ -1297,7 +1325,7 @@ PostaPro · 22 · 1,2</span></div>
         <p class="eyebrow">SEZIONE 05</p>
         <h1>In mezzo allo spettro:<br>i grafi</h1>
         <p>Le relazioni scritte una per una si percorrono come una tabella e si aggiungono come un documento. Ma ogni forma serve le sue domande.</p>
-        <div class="divmap"><img src="svg/minimap-sec5.svg" alt="Mini-mappa dello spettro: accesa la colonna del grafo"><span>sei qui · il grafo</span></div>
+        <div class="divmap trace"><img src="svg/traccia-mini-sec5.svg" alt="Traccia della slide 1b: la riga del contratto e il legame che manca con l'ordine 4471"><span>la stessa riga, dall'altro lato · nulla lega la 4471 al contratto</span></div>
       </section>
 
       <section id="slide-37">
@@ -1454,7 +1482,7 @@ PostaPro · 22 · 1,2</span></div>
         <p class="eyebrow">SEZIONE 06</p>
         <h1>Pattern agentici<br>di accesso al dato</h1>
         <p>L'agente non aggiunge conoscenza: aggiunge un lettore che sbaglia con sicurezza dove la conoscenza è tenuta male.</p>
-        <div class="divmap"><img src="svg/minimap-sec6.svg" alt="Mini-mappa dello spettro: accesa la fascia dei pattern agentici"><span>sei qui · i pattern</span></div>
+        <div class="divmap trace"><img src="svg/traccia-mini-sec6.svg" alt="Traccia della slide 1b: accesa la risposta finale, senza la policy"><span>la risposta · manca la policy</span></div>
       </section>
 
       <section id="slide-43">
@@ -1740,7 +1768,7 @@ PostaPro · 22 · 1,2</span></div>
         <p class="eyebrow">SEZIONE 07</p>
         <h1>Superare i limiti,<br>e il know-how</h1>
         <p>Il significato, scritto una volta sopra le forme che ci sono, è ciò che rende la conoscenza utile a persone, pipeline e agenti.</p>
-        <div class="divmap"><img src="svg/minimap-sec7.svg" alt="Mini-mappa dello spettro: accesa la banda dell'ontologia"><span>sei qui · l'ontologia</span></div>
+        <div class="divmap trace"><img src="svg/traccia-mini-sec7.svg" alt="Traccia della slide 1b: accesa la parola ritardo, mai definita"><span>la parola «ritardo» · mai definita</span></div>
       </section>
 
       <section id="slide-53">

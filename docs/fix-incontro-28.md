@@ -16,6 +16,7 @@ Per commentare, scrivi sotto la riga della slide.
 - **01 · Ieri chi esegue, oggi che cosa sa** — `#slide-1` — *nessuna figura*
 	- Testo: Rendere evidente, anche dall'esperienza consulenziale Quantyca, che il blocco principale all'adozione dell'AI, assieme a tutta una serie di dinamiche organizzative e legate alle persone, è sui Dati. Le aziende mediamente sono indietro sull'organizzazione dei loro Dati, e i tentativi di innesto dell'AI rendono ancora più evidenti questi Gap. Lo scopo della lezione è dare una visione di come dovrebbe essere strutturato l'insieme dei dati in modo da supportare al meglio gli agenti
 	- → fatto: quarto punto «Quello che vediamo nei progetti» (il blocco è sui dati, le aziende indietro, il gap che l'AI rende evidente); lo scopo della lezione è passato nel blocco nero in fondo.
+- **1b · La stessa domanda, con una KB tenuta male** — `#slide-1b` — *nessuna figura* (nuova, 15 set 2026: apre il caso unico; le marcature e il blocco nero sono fragment)
 - **02 · La formula: oggi la KB** — `#slide-2` — `slide2-formula-kb.svg`
 - **03 · Dalla piramide: dati, informazione, conoscenza, intelligenza** — `#slide-3` — `slide3-piramide-1.svg` · `slide3-piramide-2.svg` · `slide3-piramide-3.svg` · `slide3-piramide-4.svg`
 	- Togliere Gestire i dati non basta: ogni gradino in più rende ciò che sotto c'è già riutilizzabile, da una persona e da un agente. Dalla presentazione Quantyca "Information Architecture", 2025.
@@ -28,7 +29,7 @@ Per commentare, scrivi sotto la riga della slide.
 - **07 · Lo spettro: dal dato strutturato al non strutturato** — `#slide-7` — `slide7-spettro.svg`
 
 ## Separatore di sezione 2 — «Il dato strutturato, 1/2: dove nasce»  
-`#div-sec2` — `minimap-sec2.svg`
+`#div-sec2` — `traccia-mini-sec2.svg` (dal 15 set 2026: la traccia della 1b al posto dello spettro; `minimap-sec2.svg` resta nel repo, non più usato)
 
 - **08 · Forma e fine: due assi** — `#slide-8` — `slide8-due-assi.svg`
 	- Rendere "transazionale: registrare ciò che succede, una riga alla volta, in fretta e senza perdere nulla. Analitico: rispondere a domande su ciò che è successo, leggendo milioni di righe insieme." una lista puntata
@@ -60,7 +61,7 @@ Per commentare, scrivi sotto la riga della slide.
 	- → fatto: i quattro disegni sono nelle celle, in grande; sono gli stessi oggetti delle iconcine della slide 8, stessa famiglia grafica. Via anche qui la freccia «la struttura deriva da qui».
 
 ## Separatore di sezione 3 — «Il dato strutturato, 2/2: dove si interroga»  
-`#div-sec3` — `minimap-sec3.svg`
+`#div-sec3` — `traccia-mini-sec3.svg` (dal 15 set 2026: la traccia della 1b al posto dello spettro; `minimap-sec3.svg` resta nel repo, non più usato)
 
 - **14 · Da Excel al data warehouse** — `#slide-14` — `slide14-excel-dwh.svg`
 - **15 · Data warehouse: dove e come nasce** — `#slide-15` — `slide15-etl.svg`
@@ -116,7 +117,7 @@ Togli Per l'agente conta la seconda riga: il data warehouse lo interroga attrave
 - **27 · Qualità, completezza, ownership, dipendenze** — `#slide-27` — *nessuna figura* — porta la cerniera verso la sezione 4
 
 ## Separatore di sezione 4 — «Il dato non strutturato: da analisi a search»  
-`#div-sec4` — `minimap-sec4.svg`
+`#div-sec4` — `traccia-mini-sec4.svg` (dal 15 set 2026: la traccia della 1b al posto dello spettro; `minimap-sec4.svg` resta nel repo, non più usato)
 
 - **28 · Dove sta il non strutturato** — `#slide-28` — `slide28-dove-sta.svg`
 - **29 · Il fatto dentro il testo** — `#slide-29` — `slide29-fatto-nel-testo.svg`
@@ -129,7 +130,7 @@ Togli Per l'agente conta la seconda riga: il data warehouse lo interroga attrave
 - **36 · La pagella del non strutturato, e la cerniera** — `#slide-36` — `slide36-spettro-mini.svg`
 
 ## Separatore di sezione 5 — «In mezzo allo spettro: i grafi»  
-`#div-sec5` — `minimap-sec5.svg`
+`#div-sec5` — `traccia-mini-sec5.svg` (dal 15 set 2026: la traccia della 1b al posto dello spettro; `minimap-sec5.svg` resta nel repo, non più usato)
 
 - **37 · Le relazioni, scritte una per una** — `#slide-37` — `slide37-nodi-archi.svg`
 - **38 · Il property graph** — `#slide-38` — `slide38-property-graph.svg`
@@ -145,7 +146,7 @@ Togli Per l'agente conta la seconda riga: il data warehouse lo interroga attrave
 - **42 · La pagella dei grafi, e la cerniera** — `#slide-42` — `slide42-spettro-mini.svg`
 
 ## Separatore di sezione 6 — «Pattern agentici di accesso al dato»  
-`#div-sec6` — `minimap-sec6.svg`
+`#div-sec6` — `traccia-mini-sec6.svg` (dal 15 set 2026: la traccia della 1b al posto dello spettro; `minimap-sec6.svg` resta nel repo, non più usato)
 
 - **43 · Tre pattern, un lettore** — `#slide-43` — `slide43-tre-pattern.svg`
 --> Visual: percorri grafo è sotto la graphrag
@@ -161,7 +162,7 @@ Togli Per l'agente conta la seconda riga: il data warehouse lo interroga attrave
 - **52 · La pagella dei pattern, e la cerniera** — `#slide-52` — `slide52-spettro-mini.svg`
 
 ## Separatore di sezione 7 — «Superare i limiti, e il know-how»  
-`#div-sec7` — `minimap-sec7.svg`
+`#div-sec7` — `traccia-mini-sec7.svg` (dal 15 set 2026: la traccia della 1b al posto dello spettro; `minimap-sec7.svg` resta nel repo, non più usato)
 
 - **53 · Il gradino della semantica** — `#slide-53` — `slide3-piramide-4.svg`
 - **54 · Managing data as a product** — `#slide-54` — `slide54-data-product.svg`

@@ -5,7 +5,7 @@
 **Obiettivo di apprendimento**: il partecipante sa collocare un dato strutturato su due assi (forma: relazionale o document; fine: transazionale o analitico), sa leggere una tabella relazionale (colonne, tipi, chiave primaria, chiave esterna) e una query nei suoi quattro verbi, sa che il transazionale è normalizzato per ottimizzare le scritture a scapito dell'accessibilità analitica, e sa perché non è opportuno che un agente lo raggiunga se non attraverso i tool.
 **Messaggio chiave (takeaway)**: Il transazionale è fatto per scrivere bene, non per rispondere a domande. Sta dietro i tool; davanti all'agente serve un'altra forma dello stesso dato.
 **Budget**: ~15 min, 6 slide + separatore. Ripartizione: assi 1, relazionale e SQL 2, transazionale e normalizzazione 2, pagella e cerniera 1.
-**Stato**: allineata al deck `presentation-28/` (15 set 2026); **caso unico in spina dorsale** deciso il 15 set 2026 dopo la lezione, da costruire nel deck (vedi *Impianto*, sez. 1)
+**Stato**: allineata al deck `presentation-28/` (15 set 2026); **caso unico in spina dorsale** deciso il 15 set 2026 dopo la lezione e costruito nel deck lo stesso giorno (slide 1b, `traccia-mini-sec2..7.svg`, 25b, nota della 4; vedi *Impianto*, sez. 1)
 
 ### Tabella file → slide
 

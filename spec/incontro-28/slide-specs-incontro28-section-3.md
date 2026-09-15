@@ -5,7 +5,7 @@
 **Obiettivo di apprendimento**: il partecipante sa leggere uno star schema (fatti, dimensioni, granularità, metriche), sa perché l'analitico denormalizza e storicizza di proposito, riconosce il fanout e sa come si evita, sa che la sicurezza analitica sta nel database e che l'agente deve interrogare con l'identità dell'utente, sa che cosa fa il data management (cambia forma e arricchisce) e qual è il suo antipattern, sa dove Kimball regge e dove no (e che cos'è un data vault), sa collocare gli strumenti su tre scale, e sa quali punti aperti sono il mandato della Data Governance.
 **Messaggio chiave (takeaway)**: L'analitico è il dato riscritto per chi fa domande. È il posto dove entra l'agente.
 **Budget**: ~32 min, 15 slide (con la 25b) + separatore. Ripartizione: ingresso e nascita 2, star e sue regole 4 (fatti/dimensioni, denormalizzazione, granularità, fanout), sicurezza 1, data management 2, Kimball pregi e limiti 2, tool 2, pagella 1, governance e cerniera 1.
-**Stato**: allineata al deck `presentation-28/` (15 set 2026); **caso unico in spina dorsale** deciso il 15 set 2026 dopo la lezione, da costruire nel deck (vedi *Impianto*, sez. 1)
+**Stato**: allineata al deck `presentation-28/` (15 set 2026); **caso unico in spina dorsale** deciso il 15 set 2026 dopo la lezione e costruito nel deck lo stesso giorno (slide 1b, `traccia-mini-sec2..7.svg`, 25b, nota della 4; vedi *Impianto*, sez. 1)
 
 ### Tabella file → slide
 

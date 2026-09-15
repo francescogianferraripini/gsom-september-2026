@@ -5,7 +5,7 @@
 **Obiettivo di apprendimento**: il partecipante sa dove sta il non strutturato e che cosa gli manca (schema, ETL, proprietario, ciclo di vita), sa perché un fatto dentro un testo non si interroga ma si cerca, conosce i due modi di cercare (per parole, BM25; per significato, chunk embedding e indice vettoriale) con i loro punti ciechi e i loro rimedi, sa estendere l'embedding del 26 dal token al chunk, e sa che il problema vero non è trovare ma ordinare (hybrid, segnali di rilevanza, reranking a due stadi).
 **Messaggio chiave (takeaway)**: Trovare è facile; decidere che cosa conta è il lavoro. E il testo resta senza relazioni esplicite.
 **Budget**: ~20 min, 9 slide + separatore. Ripartizione: dove sta e che cosa cambia 3, i due modi di cercare 3, ordinare 2, pagella 1.
-**Stato**: allineata al deck `presentation-28/` (15 set 2026); **caso unico in spina dorsale** deciso il 15 set 2026 dopo la lezione, da costruire nel deck (vedi *Impianto*, sez. 1)
+**Stato**: allineata al deck `presentation-28/` (15 set 2026); **caso unico in spina dorsale** deciso il 15 set 2026 dopo la lezione e costruito nel deck lo stesso giorno (slide 1b, `traccia-mini-sec2..7.svg`, 25b, nota della 4; vedi *Impianto*, sez. 1)
 
 ### Tabella file → slide
 

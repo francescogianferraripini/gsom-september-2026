@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1302 672" width="1302" height="672" role="img">
+  <title>Traccia della slide 1b in miniatura: sezione 5, la riga del contratto e il legame che manca con l'ordine 4471</title>
+  <!-- Sagoma della traccia della slide 1b, senza testo: il riquadro-payload, la colonna dei tag,
+       le righe [user] / [assistant] (pill) / [tool]. Stesso viewBox per le sei varianti. -->
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="3">
+    <rect x="30" y="16" width="1242" height="640" rx="14"/>
+    <!-- righe [tool]: riquadro bordato -->
+    <rect x="190" y="164" width="1050" height="40" rx="8"/>
+    <rect x="190" y="260" width="1050" height="40" rx="8"/>
+    <rect x="190" y="436" width="1050" height="40" rx="8"/>
+  </g>
+  <!-- righe [assistant]: pill piene -->
+  <g fill="#ffffff" fill-opacity="0.28">
+    <rect x="190" y="116" width="1050" height="40" rx="8"/>
+    <rect x="190" y="212" width="1050" height="40" rx="8"/>
+    <rect x="190" y="308" width="1050" height="120" rx="8"/>
+    <rect x="190" y="484" width="1050" height="124" rx="8"/>
+  </g>
+  <!-- colonna dei tag -->
+  <g fill="#ffffff" fill-opacity="0.35">
+    <rect x="60" y="52" width="90" height="16" rx="3"/>
+    <rect x="60" y="128" width="90" height="16" rx="3"/>
+    <rect x="60" y="176" width="90" height="16" rx="3"/>
+    <rect x="60" y="224" width="90" height="16" rx="3"/>
+    <rect x="60" y="272" width="90" height="16" rx="3"/>
+    <rect x="60" y="320" width="90" height="16" rx="3"/>
+    <rect x="60" y="448" width="90" height="16" rx="3"/>
+    <rect x="60" y="496" width="90" height="16" rx="3"/>
+  </g>
+  <!-- le righe di testo, come barre -->
+  <g fill="#ffffff" fill-opacity="0.5">
+    <rect x="190" y="46" width="900" height="16" rx="3"/>
+    <rect x="190" y="76" width="620" height="16" rx="3"/>
+    <rect x="206" y="128" width="300" height="16" rx="3"/>
+    <rect x="206" y="176" width="760" height="16" rx="3"/>
+    <rect x="206" y="224" width="440" height="16" rx="3"/>
+    <rect x="206" y="272" width="980" height="16" rx="3"/>
+    <rect x="206" y="320" width="820" height="16" rx="3"/>
+    <rect x="206" y="346" width="700" height="16" rx="3"/>
+    <rect x="206" y="372" width="760" height="16" rx="3"/>
+    <rect x="206" y="398" width="660" height="16" rx="3"/>
+    <rect x="206" y="448" width="520" height="16" rx="3"/>
+    <rect x="206" y="496" width="900" height="16" rx="3"/>
+    <rect x="206" y="522" width="860" height="16" rx="3"/>
+    <rect x="206" y="548" width="520" height="16" rx="3"/>
+  </g>
+  <!-- accesa: la stessa riga del contratto, letta dall'altro lato: nulla lega la 4471 al contratto in vigore -->
+  <rect x="190" y="260" width="1050" height="40" rx="8" fill="#ffbe0b" fill-opacity="0.95"/>
+  <g font-family="SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="38" fill="#161719">
+    <text x="206" y="289">contratto_SpedFast_v3_FINALE.docx</text>
+    <text x="1226" y="289" font-weight="700" text-anchor="end">✗ 4471?</text>
+  </g>
+  <!-- il legame che manca: dall'ordine (riga tool di cerca_ordine) al contratto -->
+  <path d="M1252 184 H1284 V280 H1252" stroke="#ffbe0b" stroke-width="4" stroke-dasharray="10 8" fill="none"/>
+  <text x="1284" y="246" font-family="SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="44" font-weight="700" fill="#ffbe0b" text-anchor="middle">?</text>
+</svg>

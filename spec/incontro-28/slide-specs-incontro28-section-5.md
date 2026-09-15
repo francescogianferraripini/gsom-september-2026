@@ -5,7 +5,7 @@
 **Obiettivo di apprendimento**: il partecipante sa che cos'è un property graph (nodi con etichette e proprietà, archi diretti e tipizzati con proprietà), sa leggere una query Cypher come un pattern disegnato, sa perché un database relazionale soffre sui percorsi a profondità variabile, sa che il grafo è un modello di dati che vive su motori diversi, sa perché sta in mezzo allo spettro (la struttura si evolve nel tempo, la navigazione resta deterministica e rigorosa), sa che qui è un knowledge graph di istanze e non l'ontologia, e sa che nessun modello è un silver bullet: ogni forma ha le sue domande.
 **Messaggio chiave (takeaway)**: Le relazioni scritte una per una si percorrono come una tabella e si aggiungono come un documento. Ma ogni forma serve le sue domande.
 **Budget**: ~14 min, 6 slide + separatore. Ripartizione: nodi e archi 2, Cypher 1, perché non relazionale 1, modello vs motore 1, pagella 1.
-**Stato**: allineata al deck `presentation-28/` (15 set 2026); **caso unico in spina dorsale** deciso il 15 set 2026 dopo la lezione, da costruire nel deck (vedi *Impianto*, sez. 1)
+**Stato**: allineata al deck `presentation-28/` (15 set 2026); **caso unico in spina dorsale** deciso il 15 set 2026 dopo la lezione e costruito nel deck lo stesso giorno (slide 1b, `traccia-mini-sec2..7.svg`, 25b, nota della 4; vedi *Impianto*, sez. 1)
 
 ### Tabella file → slide
 

@@ -5,7 +5,7 @@
 **Obiettivo di apprendimento**: il partecipante sa come un agente entra in ciascuna forma dello spettro (Text2SQL sulle tabelle, search sui documenti, traversal sui grafi) e che ogni pattern è un tool nel senso del 27; sa che cosa deve stare nella finestra perché il Text2SQL esca giusto e in quali quattro modi sbaglia; distingue la naive RAG (un colpo, una fonte) dal modo agentico (iterare, incrociare le fonti); sa quale classe di domande nessuna search risolve e che cosa aggiunge GraphRAG (lexical graph, entità estratte, comunità e riassunti); e sa che i pattern ereditano la pagella della forma che leggono.
 **Messaggio chiave (takeaway)**: L'agente non aggiunge conoscenza: aggiunge un lettore che sbaglia con sicurezza dove la conoscenza è tenuta male.
 **Budget**: ~24 min, 10 slide + separatore. Ripartizione: i pattern come tool 1, Text2SQL 3, naive RAG e modo agentico 2, il limite e GraphRAG 3, pagella 1.
-**Stato**: allineata al deck `presentation-28/` (15 set 2026); **caso unico in spina dorsale** deciso il 15 set 2026 dopo la lezione, da costruire nel deck (vedi *Impianto*, sez. 1)
+**Stato**: allineata al deck `presentation-28/` (15 set 2026); **caso unico in spina dorsale** deciso il 15 set 2026 dopo la lezione e costruito nel deck lo stesso giorno (slide 1b, `traccia-mini-sec2..7.svg`, 25b, nota della 4; vedi *Impianto*, sez. 1)
 
 ### Tabella file → slide
 

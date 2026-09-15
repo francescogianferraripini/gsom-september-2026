@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1302 672" width="1302" height="672" role="img">
+  <title>Traccia della slide 1b in miniatura: sezione 2, accesa la riga giusta, cerca_ordine</title>
+  <!-- Sagoma della traccia della slide 1b, senza testo: il riquadro-payload, la colonna dei tag,
+       le righe [user] / [assistant] (pill) / [tool]. Stesso viewBox per le sei varianti. -->
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="3">
+    <rect x="30" y="16" width="1242" height="640" rx="14"/>
+    <!-- righe [tool]: riquadro bordato -->
+    <rect x="190" y="164" width="1050" height="40" rx="8"/>
+    <rect x="190" y="260" width="1050" height="40" rx="8"/>
+    <rect x="190" y="436" width="1050" height="40" rx="8"/>
+  </g>
+  <!-- righe [assistant]: pill piene -->
+  <g fill="#ffffff" fill-opacity="0.28">
+    <rect x="190" y="116" width="1050" height="40" rx="8"/>
+    <rect x="190" y="212" width="1050" height="40" rx="8"/>
+    <rect x="190" y="308" width="1050" height="120" rx="8"/>
+    <rect x="190" y="484" width="1050" height="124" rx="8"/>
+  </g>
+  <!-- colonna dei tag -->
+  <g fill="#ffffff" fill-opacity="0.35">
+    <rect x="60" y="52" width="90" height="16" rx="3"/>
+    <rect x="60" y="128" width="90" height="16" rx="3"/>
+    <rect x="60" y="176" width="90" height="16" rx="3"/>
+    <rect x="60" y="224" width="90" height="16" rx="3"/>
+    <rect x="60" y="272" width="90" height="16" rx="3"/>
+    <rect x="60" y="320" width="90" height="16" rx="3"/>
+    <rect x="60" y="448" width="90" height="16" rx="3"/>
+    <rect x="60" y="496" width="90" height="16" rx="3"/>
+  </g>
+  <!-- le righe di testo, come barre -->
+  <g fill="#ffffff" fill-opacity="0.5">
+    <rect x="190" y="46" width="900" height="16" rx="3"/>
+    <rect x="190" y="76" width="620" height="16" rx="3"/>
+    <rect x="206" y="128" width="300" height="16" rx="3"/>
+    <rect x="206" y="176" width="760" height="16" rx="3"/>
+    <rect x="206" y="224" width="440" height="16" rx="3"/>
+    <rect x="206" y="272" width="980" height="16" rx="3"/>
+    <rect x="206" y="320" width="820" height="16" rx="3"/>
+    <rect x="206" y="346" width="700" height="16" rx="3"/>
+    <rect x="206" y="372" width="760" height="16" rx="3"/>
+    <rect x="206" y="398" width="660" height="16" rx="3"/>
+    <rect x="206" y="448" width="520" height="16" rx="3"/>
+    <rect x="206" y="496" width="900" height="16" rx="3"/>
+    <rect x="206" y="522" width="860" height="16" rx="3"/>
+    <rect x="206" y="548" width="520" height="16" rx="3"/>
+  </g>
+  <!-- accesa: la riga giusta, cerca_ordine e il suo risultato (bianco: e' l'unica che funziona) -->
+  <g fill="#ffffff" fill-opacity="0.94">
+    <rect x="190" y="116" width="1050" height="40" rx="8"/>
+    <rect x="190" y="164" width="1050" height="40" rx="8"/>
+  </g>
+  <g font-family="SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="38" fill="#161719">
+    <text x="206" y="145">→ cerca_ordine("4471")</text>
+    <text x="206" y="193">{corriere: "SpedFast", consegna: "08-19"}</text>
+    <text x="1226" y="193" font-weight="700" text-anchor="end">✓</text>
+  </g>
+</svg>

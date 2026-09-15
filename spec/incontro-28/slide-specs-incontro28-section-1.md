@@ -5,7 +5,7 @@
 **Obiettivo di apprendimento**: il partecipante sa dire che cosa un agente trova dietro i tool, sa leggere la piramide dati → informazione → conoscenza → intelligenza e che cosa si aggiunge a ogni gradino, sa elencare i quattro requisiti di una conoscenza utile (e sa che sono quattro modi di dire "di qualità"), distingue know-what e know-how, e sa leggere lo spettro strutturato ↔ non strutturato come indice della lezione; ha visto un agente rispondere con sicurezza e male alla domanda che attraversa la lezione (Slide 1b) e sa che ogni sezione spiega una riga di quella traccia.
 **Messaggio chiave (takeaway)**: La conoscenza c'è quasi sempre. Il problema è la forma in cui sta.
 **Budget**: ~18 min, 8 slide (con la 1b) + separatore. Copertina fuori sezione.
-**Stato**: allineata al deck `presentation-28/` (15 set 2026); **caso unico in spina dorsale** deciso il 15 set 2026 dopo la lezione, da costruire nel deck (vedi *Impianto*, sez. 1)
+**Stato**: allineata al deck `presentation-28/` (15 set 2026); **caso unico in spina dorsale** deciso il 15 set 2026 dopo la lezione e costruito nel deck lo stesso giorno (slide 1b, `traccia-mini-sec2..7.svg`, 25b, nota della 4; vedi *Impianto*, sez. 1)
 
 ### Tabella file → slide
 
@@ -13,7 +13,7 @@
 |------|-------|
 | `slides/slide-div-sec1.html` | Separatore — Sezione 1: La conoscenza |
 | `slides/slide1-ieri-oggi.html` | Slide 1 — Ieri chi esegue, oggi che cosa sa |
-| `slides/slide1b-traccia-sbagliata.html` | Slide 1b — La stessa domanda, con una conoscenza tenuta male |
+| `slides/slide1b-traccia-sbagliata.html` | Slide 1b — La stessa domanda, con una KB tenuta male |
 | `slides/slide2-formula-kb.html` | Slide 2 — La formula: oggi la KB |
 | `slides/slide3-piramide.html` | Slide 3 — Dalla piramide: dati, informazione, conoscenza, intelligenza |
 | `slides/slide4-requisiti.html` | Slide 4 — I quattro requisiti di una conoscenza utile |
@@ -83,17 +83,17 @@
 
 **Visual**: nessuno. La sequenza "tre righe chiuse, una domanda aperta" è la struttura visiva, come nella slide 1 del 27.
 
-## Slide 1b — La stessa domanda, con una conoscenza tenuta male
+## Slide 1b — La stessa domanda, con una KB tenuta male
 
 > Slide nuova (15 set 2026): apre il caso unico che attraversa la lezione (vedi *Impianto*). Numerata con il suffisso per non spostare i riferimenti. Il riquadro-payload è nell'idioma del 26/27, come la Slide 48, che è la sua risoluzione: stesso `[user]` (allungato), stesso modello, stessi tool.
 
 **Messaggio**: un agente con i tool giusti e la conoscenza tenuta male risponde con sicurezza e sbaglia in tre punti, e nessuno dei tre produce un errore a schermo: produce una risposta plausibile. La lezione è la distanza fra questa traccia e quella della Slide 48; ogni sezione spiega una riga.
 
-**Layout**: titolo in alto; il riquadro-payload protagonista al centro-sinistra (~72% della larghezza, corpo `micro`); a destra, fuori dal riquadro, quattro marcature allineate alle righe (una verde, tre burgundy), ognuna con la sezione che la spiega; sotto, una riga staccata; blocco nero centrato in basso (classe `.nota.dark.center`). Nessuna ripresa: è la prima slide del 28 senza eyebrow di incontro.
+**Layout**: titolo in alto; il riquadro-payload protagonista al centro-sinistra (~72% della larghezza, corpo `micro`); le quattro marcature stanno dentro le righe, come i `flag` della Slide 48 (una verde, tre burgundy, con la sezione che le spiega in grigio), e compaiono al primo click come fragment; il blocco nero al secondo; sotto, una riga staccata; blocco nero centrato in basso (classe `.nota.dark.center`). Nessuna ripresa: è la prima slide del 28 senza eyebrow di incontro.
 
 **Testo**:
 - Eyebrow: *SEZIONE 1*
-- Titolo: *La stessa domanda, con una conoscenza tenuta male*
+- Titolo: *La stessa domanda, con una KB tenuta male* (su una riga; «conoscenza» faceva andare il titolo a capo)
 - Riquadro-payload (HTML, idioma del 26/27; le righe `[tool]` in teal, le pill del modello in burgundy):
   ```
   [user]      Il cliente Rossi chiede cosa gli spetta per il ritardo dell'ordine 4471.
@@ -117,7 +117,7 @@
   2. alla riga del contratto: **✗ è il 2023** · *tre copie sulla condivisione, nessuno sa quale vale (sezione 4); nulla lega la 4471 al contratto in vigore (sezione 5)*
   3. alla riga `SpedFast 407`: **✗ sono 121** · *la join su `righe_ordine` moltiplica le righe: fanout (sezione 3)*
   4. alla risposta: **✗ manca la policy** · *la penale è di Acme; al cliente spetta un buono, ma il tool non dice che le policy esistono (sezione 6)*
-- Riga staccata: *Nessun errore a schermo, nessuna eccezione: tre numeri plausibili e un riferimento preciso. L'operatore risponde a Rossi con questo.*
+- Riga staccata (`caption small`, una riga): *Nessun errore a schermo: tre numeri plausibili e un riferimento preciso. L'operatore risponde a Rossi con questo.*
 - Blocco nero centrato: *Il modello è lo stesso della slide 48. I tool sono gli stessi. Ciò che cambia è come è tenuta la conoscenza dietro. Ogni sezione di oggi spiega una riga di questa traccia.*
 
 **Visual**: il riquadro-payload in HTML; nessun SVG in slide. La traccia torna in miniatura sui separatori delle sezioni 2–7 (`traccia-mini-secN.svg`): le stesse righe come sagome, senza testo o con il solo nome del tool, la riga corrente accesa; stesso viewBox per le sei varianti, come per `minimap-secN.svg`.
