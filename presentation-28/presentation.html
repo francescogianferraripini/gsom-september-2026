@@ -165,11 +165,34 @@
       color: var(--q-burgundy); margin-left: 8px; white-space: nowrap;
     }
     .payload .row.pill .flag { color: var(--q-yellow); }
-    .payload .row .flag.ok { color: #0e7c6a; }
-    .payload .row .flag.sez { font-weight: 500; letter-spacing: 0.02em; color: var(--q-greydark); margin-left: 4px; }
-    .payload .row.pill .flag.sez { color: var(--q-burgundy-tint); }
-    .payload.trace1b .row.tool.err { border-color: var(--q-burgundy); background: var(--q-yellow-tint); }
-    .payload.trace1b .row .flag { white-space: normal; }
+    /* slide 1b: la traccia sbagliata con i numeri sulle righe e i cartellini a destra */
+    .trace-grid { display: grid; grid-template-columns: 1fr 324px; gap: 18px; align-items: start; min-height: 0; }
+    .payload.trace1b { padding-left: 22px; }
+    .payload.trace1b .row { position: relative; }
+    .payload.trace1b .badge {
+      position: absolute; left: -17px; top: 50%; transform: translateY(-50%);
+      width: 22px; height: 22px; border-radius: 50%; background: var(--q-burgundy); color: #fff;
+      font-family: var(--body-font); font-size: 9pt; font-weight: 700; line-height: 22px; text-align: center;
+    }
+    .payload.trace1b .badge.ok { background: #0e7c6a; }
+    .payload.trace1b .row.tool:has(.badge.visible:not(.ok)) { border-color: var(--q-burgundy); background: var(--q-yellow-tint); }
+    .payload.trace1b .row.pill:has(.badge.visible) { box-shadow: 0 0 0 2px var(--q-yellow); }
+    .cards { display: flex; flex-direction: column; gap: 6px; }
+    .card {
+      display: grid; grid-template-columns: 26px 1fr; column-gap: 8px; align-items: start;
+      border: 1px solid var(--q-line); border-left: 4px solid var(--q-burgundy); border-radius: var(--box-radius);
+      background: var(--q-white); padding: 5px 9px 5px 7px;
+    }
+    .card.ok { border-left-color: #0e7c6a; }
+    .card .num {
+      width: 22px; height: 22px; border-radius: 50%; background: var(--q-burgundy); color: #fff;
+      font-size: 9pt; font-weight: 700; line-height: 22px; text-align: center; margin-top: 1px;
+    }
+    .card.ok .num { background: #0e7c6a; }
+    .card p { margin: 0; font-size: 9pt; line-height: 1.3; color: var(--q-body); }
+    .card p.v { font-size: 11pt; font-weight: 700; color: var(--q-burgundy); line-height: 1.25; }
+    .card.ok p.v { color: #0e7c6a; }
+    .card p.s { font-size: 7.5pt; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--q-greydark); margin-top: 2px; }
     .payload .row.pill .x { color: var(--q-yellow); font-weight: 700; margin-left: 8px; }
     /* skill per esteso: frontmatter e corpo con due sfondi */
     .skill { border: 1px solid var(--q-line); border-radius: var(--box-radius); overflow: hidden; }
@@ -407,21 +430,32 @@
         <p class="eyebrow">SEZIONE 1</p>
         <h2>La stessa domanda, con una KB tenuta male</h2>
         <div class="content">
-          <div class="payload micro trace1b">
-            <div class="row u"><span class="tg">[user]</span><span>Il cliente Rossi chiede cosa gli spetta per il ritardo dell'ordine 4471.<br>E quanti casi così abbiamo avuto ad agosto, per corriere?</span></div>
-            <div class="row pill"><span class="tg">[assistant]</span><span>→ cerca_ordine("4471")</span></div>
-            <div class="row tool"><span class="tg">[tool]</span><span>{corriere: "SpedFast", prevista: "08-12", consegna: "08-19"}<span class="flag ok fragment" data-fragment-index="1">✓ giusto<span class="flag sez">· dietro c'è un tool, non il database · sez. 2</span></span></span></div>
-            <div class="row pill"><span class="tg">[assistant]</span><span>→ cerca_documenti("penale ritardo SpedFast")</span></div>
-            <div class="row tool err"><span class="tg">[tool]</span><span>contratto_SpedFast_v3_FINALE.docx · art. 6: "…una penale pari all'1,5% del valore…"<span class="flag fragment" data-fragment-index="1">✗ è il 2023<span class="flag sez">· tre copie, nessuno sa quale vale · sez. 4 · nulla lega la 4471 al contratto in vigore · sez. 5</span></span></span></div>
-            <div class="row pill"><span class="tg">[assistant]</span><span>→ esegui_sql("SELECT s.corriere, COUNT(*) AS n, SUM(r.importo) AS valore<br>&nbsp;&nbsp;FROM spedizioni s JOIN ordini o USING (id_ordine) JOIN righe_ordine r USING (id_ordine)<br>&nbsp;&nbsp;WHERE o.data_ordine BETWEEN '2026-08-01' AND '2026-08-31'<br>&nbsp;&nbsp;AND s.data_consegna &gt; s.data_prevista GROUP BY s.corriere")</span></div>
-            <div class="row tool err"><span class="tg">[tool]</span><span>SpedFast 407 · Corriere Nord 150 · PostaPro 68<span class="flag fragment" data-fragment-index="1">✗ sono 121<span class="flag sez">· la join su righe_ordine moltiplica le righe: fanout · sez. 3</span></span></span></div>
-            <div class="row pill"><span class="tg">[assistant]</span><span>Ordine 4471, 7 giorni di ritardo con SpedFast: al cliente spetta una penale dell'1,5% del valore (contratto SpedFast, art. 6). Ad agosto: 407 ritardi SpedFast, 150 Corriere Nord, 68 PostaPro.<span class="flag fragment" data-fragment-index="1">✗ manca la policy<span class="flag sez">· la penale è di Acme; al cliente spetta un buono, ma il tool non dice che le policy esistono · sez. 6</span></span></span></div>
+          <div class="trace-grid">
+            <div class="payload micro trace1b">
+              <div class="row u"><span class="tg">[user]</span><span>Il cliente Rossi chiede cosa gli spetta per il ritardo dell'ordine 4471.<br>E quanti casi così abbiamo avuto ad agosto, per corriere?</span></div>
+              <div class="row pill"><span class="tg">[assistant]</span><span>→ cerca_ordine("4471")</span></div>
+              <div class="row tool"><span class="badge ok fragment" data-fragment-index="1">1</span><span class="tg">[tool]</span><span>{corriere: "SpedFast", prevista: "08-12", consegna: "08-19"}</span></div>
+              <div class="row pill"><span class="tg">[assistant]</span><span>→ cerca_documenti("penale ritardo SpedFast")</span></div>
+              <div class="row tool"><span class="badge fragment" data-fragment-index="2">2</span><span class="tg">[tool]</span><span>contratto_SpedFast_v3_FINALE.docx · art. 6: "…una penale pari all'1,5% del valore…"</span></div>
+              <div class="row pill"><span class="tg">[assistant]</span><span>→ esegui_sql("SELECT s.corriere, COUNT(*) AS n, SUM(r.importo) AS valore<br>&nbsp;&nbsp;FROM spedizioni s JOIN ordini o USING (id_ordine)<br>&nbsp;&nbsp;JOIN righe_ordine r USING (id_ordine)<br>&nbsp;&nbsp;WHERE o.data_ordine BETWEEN '2026-08-01' AND '2026-08-31'<br>&nbsp;&nbsp;AND s.data_consegna &gt; s.data_prevista GROUP BY s.corriere")</span></div>
+              <div class="row tool"><span class="badge fragment" data-fragment-index="3">3</span><span class="tg">[tool]</span><span>SpedFast 407 · Corriere Nord 150 · PostaPro 68</span></div>
+              <div class="row pill"><span class="badge fragment" data-fragment-index="4">4</span><span class="tg">[assistant]</span><span>Ordine 4471, 7 giorni di ritardo con SpedFast: al cliente spetta una penale dell'1,5% del valore (contratto SpedFast, art. 6). Ad agosto: 407 ritardi SpedFast, 150 Corriere Nord, 68 PostaPro.</span></div>
+            </div>
+            <div>
+              <p class="boxlab">dove sbaglia · una riga per sezione</p>
+              <div class="cards">
+                <div class="card ok fragment" data-fragment-index="1"><div class="num">1</div><div><p class="v">✓ Giusto</p><p>Dietro <code>cerca_ordine</code> c'è un tool, non il database.</p><p class="s">sezione 2</p></div></div>
+                <div class="card fragment" data-fragment-index="2"><div class="num">2</div><div><p class="v">✗ È il contratto 2023</p><p>Tre copie sulla condivisione, nessuno sa quale vale; e nulla lega la 4471 al contratto in vigore.</p><p class="s">sezioni 4 · 5</p></div></div>
+                <div class="card fragment" data-fragment-index="3"><div class="num">3</div><div><p class="v">✗ Sono 121, non 407</p><p>La join su <code>righe_ordine</code> moltiplica le righe: fanout.</p><p class="s">sezione 3</p></div></div>
+                <div class="card fragment" data-fragment-index="4"><div class="num">4</div><div><p class="v">✗ Manca la policy</p><p>La penale è di Acme; al cliente spetta un buono. Il tool non dice che le policy esistono.</p><p class="s">sezione 6</p></div></div>
+              </div>
+            </div>
           </div>
-          <p class="caption small fragment" data-fragment-index="1" style="margin-top: 8px;">Nessun errore a schermo: tre numeri plausibili e un riferimento preciso. L'operatore risponde a Rossi con questo.</p>
-          <div class="nota dark center fragment" data-fragment-index="2" style="margin-top: auto;">Il modello è lo stesso della slide 48. I tool sono gli stessi. Ciò che cambia è come è tenuta la conoscenza dietro. <strong>Ogni sezione di oggi spiega una riga di questa traccia.</strong></div>
+          <p class="caption small fragment" data-fragment-index="5" style="margin-top: 8px;">Nessun errore a schermo: tre numeri plausibili e un riferimento preciso. L'operatore risponde a Rossi con questo.</p>
+          <div class="nota dark center fragment" data-fragment-index="5" style="margin-top: auto; padding: 10px 22px; font-size: 13.5pt;">Il modello è lo stesso della slide 48. I tool sono gli stessi. Ciò che cambia è come è tenuta la conoscenza dietro. <strong>Ogni sezione di oggi spiega una riga di questa traccia.</strong></div>
         </div>
         <div class="footnote">1b / Sezione 1 · <span class="sid">#slide-1b</span></div>
-        <aside class="notes">Slide nuova (15 set 2026): apre il caso unico. Prima si legge la traccia così com'è e si chiede all'aula se è una buona risposta; al primo click compaiono le quattro marcature, al secondo il blocco nero. La traccia è costruita, non registrata: dirlo, e dire che ogni errore è uno visto nei progetti. Non risolverla qui: torna alla 48; il conteggio alla 25b. Numeri: 121 è il totale della slide 10 e della 25b; 407 è 121 per le righe d'ordine (tre o quattro prodotti per ordine); 1,5% e art. 6 sono del contratto 2023, contro 2% e art. 7 del 2026 (slide 29, 48); 7 giorni sono 5 lavorativi, e «ritardo» nessuno l'ha definito: torna al separatore della 7.</aside>
+        <aside class="notes">Slide nuova (15 set 2026): apre il caso unico. Prima si legge la traccia nuda e si chiede all'aula se è una buona risposta e dove sbaglia; poi un click per riga: il numero si accende sulla riga e il cartellino compare a destra (1 la riga giusta, 2 il contratto, 3 il conteggio, 4 la policy); l'ultimo click porta la riga staccata e il blocco nero. La traccia è costruita, non registrata: dirlo, e dire che ogni errore è uno visto nei progetti. Non risolverla qui: torna alla 48; il conteggio alla 25b. Numeri: 121 è il totale della slide 10 e della 25b; 407 è 121 per le righe d'ordine (tre o quattro prodotti per ordine); 1,5% e art. 6 sono del contratto 2023, contro 2% e art. 7 del 2026 (slide 29, 48); 7 giorni sono 5 lavorativi, e «ritardo» nessuno l'ha definito: torna al separatore della 7.</aside>
       </section>
 
       <section id="slide-2">

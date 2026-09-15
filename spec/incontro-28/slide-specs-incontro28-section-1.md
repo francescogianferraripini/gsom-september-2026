@@ -89,7 +89,7 @@
 
 **Messaggio**: un agente con i tool giusti e la conoscenza tenuta male risponde con sicurezza e sbaglia in tre punti, e nessuno dei tre produce un errore a schermo: produce una risposta plausibile. La lezione è la distanza fra questa traccia e quella della Slide 48; ogni sezione spiega una riga.
 
-**Layout**: titolo in alto; il riquadro-payload protagonista al centro-sinistra (~72% della larghezza, corpo `micro`); le quattro marcature stanno dentro le righe, come i `flag` della Slide 48 (una verde, tre burgundy, con la sezione che le spiega in grigio), e compaiono al primo click come fragment; il blocco nero al secondo; sotto, una riga staccata; blocco nero centrato in basso (classe `.nota.dark.center`). Nessuna ripresa: è la prima slide del 28 senza eyebrow di incontro.
+**Layout**: titolo in alto; griglia a due colonne (`.trace-grid`): a sinistra il riquadro-payload (corpo `micro`), a destra (324 px) l'etichetta *dove sbaglia · una riga per sezione* e quattro **cartellini** (`.card`) numerati 1–4, uno per riga giudicata: pallino con il numero, verdetto in grassetto (✓ verde per la riga giusta, ✗ burgundy per le tre sbagliate), una riga di perché, la sezione in maiuscoletto. Sulla riga corrispondente della traccia compare lo stesso numero in un pallino sul bordo sinistro (`.badge`), e la riga si tinge (gialla con bordo burgundy per le `[tool]` sbagliate, contorno giallo per la risposta). **Un click per riga**: fragment 1–4 accendono insieme pallino e cartellino, così il docente può chiedere all'aula «dov'è l'errore?» prima di ogni click; il quinto porta la riga staccata e il blocco nero centrato (`.nota.dark.center`, a corpo ridotto per stare in slide). Nessuna ripresa: è la prima slide del 28 senza eyebrow di incontro.
 
 **Testo**:
 - Eyebrow: *SEZIONE 1*
@@ -112,11 +112,12 @@
               dell'1,5% del valore (contratto SpedFast, art. 6). Ad agosto: 407 ritardi
               SpedFast, 150 Corriere Nord, 68 PostaPro.
   ```
-- Marcature a lato, allineate alle righe:
-  1. alla riga `cerca_ordine` → `[tool]`: **✓ giusto** · *dietro c'è un tool, non il database (sezione 2)*
-  2. alla riga del contratto: **✗ è il 2023** · *tre copie sulla condivisione, nessuno sa quale vale (sezione 4); nulla lega la 4471 al contratto in vigore (sezione 5)*
-  3. alla riga `SpedFast 407`: **✗ sono 121** · *la join su `righe_ordine` moltiplica le righe: fanout (sezione 3)*
-  4. alla risposta: **✗ manca la policy** · *la penale è di Acme; al cliente spetta un buono, ma il tool non dice che le policy esistono (sezione 6)*
+- Etichetta della colonna destra: *dove sbaglia · una riga per sezione*
+- I quattro cartellini (numero · verdetto · perché · sezione):
+  1. sulla riga `[tool]` di `cerca_ordine`: **✓ Giusto** · *Dietro `cerca_ordine` c'è un tool, non il database.* · SEZIONE 2
+  2. sulla riga del contratto: **✗ È il contratto 2023** · *Tre copie sulla condivisione, nessuno sa quale vale; e nulla lega la 4471 al contratto in vigore.* · SEZIONI 4 · 5
+  3. sulla riga `SpedFast 407`: **✗ Sono 121, non 407** · *La join su `righe_ordine` moltiplica le righe: fanout.* · SEZIONE 3
+  4. sulla risposta: **✗ Manca la policy** · *La penale è di Acme; al cliente spetta un buono. Il tool non dice che le policy esistono.* · SEZIONE 6
 - Riga staccata (`caption small`, una riga): *Nessun errore a schermo: tre numeri plausibili e un riferimento preciso. L'operatore risponde a Rossi con questo.*
 - Blocco nero centrato: *Il modello è lo stesso della slide 48. I tool sono gli stessi. Ciò che cambia è come è tenuta la conoscenza dietro. Ogni sezione di oggi spiega una riga di questa traccia.*
 

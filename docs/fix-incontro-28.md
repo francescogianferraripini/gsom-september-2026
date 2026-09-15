@@ -16,7 +16,7 @@ Per commentare, scrivi sotto la riga della slide.
 - **01 · Ieri chi esegue, oggi che cosa sa** — `#slide-1` — *nessuna figura*
 	- Testo: Rendere evidente, anche dall'esperienza consulenziale Quantyca, che il blocco principale all'adozione dell'AI, assieme a tutta una serie di dinamiche organizzative e legate alle persone, è sui Dati. Le aziende mediamente sono indietro sull'organizzazione dei loro Dati, e i tentativi di innesto dell'AI rendono ancora più evidenti questi Gap. Lo scopo della lezione è dare una visione di come dovrebbe essere strutturato l'insieme dei dati in modo da supportare al meglio gli agenti
 	- → fatto: quarto punto «Quello che vediamo nei progetti» (il blocco è sui dati, le aziende indietro, il gap che l'AI rende evidente); lo scopo della lezione è passato nel blocco nero in fondo.
-- **1b · La stessa domanda, con una KB tenuta male** — `#slide-1b` — *nessuna figura* (nuova, 15 set 2026: apre il caso unico; le marcature e il blocco nero sono fragment)
+- **1b · La stessa domanda, con una KB tenuta male** — `#slide-1b` — *nessuna figura* (nuova, 15 set 2026: apre il caso unico; quattro cartellini numerati a destra, un click per riga, il blocco nero al quinto)
 - **02 · La formula: oggi la KB** — `#slide-2` — `slide2-formula-kb.svg`
 - **03 · Dalla piramide: dati, informazione, conoscenza, intelligenza** — `#slide-3` — `slide3-piramide-1.svg` · `slide3-piramide-2.svg` · `slide3-piramide-3.svg` · `slide3-piramide-4.svg`
 	- Togliere Gestire i dati non basta: ogni gradino in più rende ciò che sotto c'è già riutilizzabile, da una persona e da un agente. Dalla presentazione Quantyca "Information Architecture", 2025.
