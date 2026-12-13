@@ -1,0 +1,1408 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PC AI 26 — Agentic AI: from LLMs to agents</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../presentation-26/styles.css">
+  <link rel="icon" type="image/png" href="../presentation-26/assets/images/logo.png">
+
+  <style>
+    /* ===== Aggiunte locali: slide di lezione (testo + visual SVG) ===== */
+    .visual { flex: 1 1 0; min-height: 0; min-width: 0; display: flex; align-items: center; justify-content: center; }
+    .visual img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
+
+    /* tre tempi sovrapposti (slide 19): stesso viewBox, nessun salto */
+    .visual.stack { position: relative; display: block; }
+    .visual.stack img {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      max-width: 100%; max-height: 100%;
+    }
+
+
+    /* mini-mappa "sei qui": rimanda alla torre della slide 19 */
+    .youarehere {
+      display: flex; align-items: center; gap: 12px;
+      margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--q-line);
+    }
+    .youarehere img { height: 96px; width: auto; flex: none; }
+    .youarehere figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; flex: none; }
+    .youarehere figcaption {
+      font-size: 8pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--q-burgundy);
+    }
+    .youarehere.yh-side .story { margin: 0; }
+    .youarehere.yh-side { border-top: none; padding-top: 0; }
+    .youarehere.yh-side img { height: 88px; }
+    .youarehere.yh-sm { margin-top: 8px; padding-top: 6px; }
+    .youarehere.yh-sm img { height: 62px; }
+    .youarehere p { margin: 0; font-size: 9.5pt; line-height: 1.35; color: var(--q-greydark); }
+    .youarehere strong {
+      display: block; color: var(--q-burgundy); font-size: 9pt;
+      letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 3px;
+    }
+    .pts { margin: 0; }
+    .pts li { font-size: 12.5pt; line-height: 1.4; margin-bottom: 12px; }
+    .pts li:last-child { margin-bottom: 0; }
+    .pts li strong { color: var(--q-black); display: block; margin-bottom: 1px; }
+    .pts.tight li { font-size: 11.5pt; margin-bottom: 9px; }
+    .pts.micro li { font-size: 10.5pt; line-height: 1.32; margin-bottom: 7px; }
+
+    .nota {
+      border-left: 3px solid var(--q-burgundy);
+      padding: 4px 0 4px 14px;
+      margin-top: 12px;
+      font-size: 11.5pt;
+      line-height: 1.4;
+      color: var(--q-body);
+    }
+    .nota.dark {
+      background: var(--q-black); color: var(--q-white);
+      border-left-color: var(--q-yellow);
+      border-radius: var(--box-radius);
+      padding: 10px 16px;
+    }
+    .nota.dark strong { color: var(--q-yellow); }
+    .nota.dark.center {
+      border-left: 0; text-align: center;
+      padding: 16px 26px; font-size: 15pt; font-weight: 600; line-height: 1.35;
+    }
+    .nota.small { font-size: 10.5pt; }
+
+    .caption { font-size: 12.5pt; line-height: 1.45; color: var(--q-body); margin: 10px 0 0; }
+    .side-notes { display: flex; gap: 28px; margin-top: 8px; }
+    .side-notes p { font-size: 9.5pt; color: var(--q-greydark); margin: 0; line-height: 1.35; }
+    .side-notes p::before { content: '—'; color: var(--q-burgundy); margin-right: 6px; }
+
+    /* griglia testo + visual */
+    .tv { flex: 1; display: grid; gap: 34px; min-height: 0; }
+    .tv > div { min-height: 0; min-width: 0; }
+    .tv .col-text { display: flex; flex-direction: column; justify-content: center; }
+    .tv-35 { grid-template-columns: 35fr 62fr; }
+    .tv-30 { grid-template-columns: 30fr 67fr; }
+    .tv-40 { grid-template-columns: 40fr 57fr; }
+    .tv-45 { grid-template-columns: 45fr 52fr; }
+
+    /* definizione centrale in evidenza */
+    .defn {
+      font-size: 17pt; font-weight: 300; line-height: 1.35; color: var(--q-black);
+      border-left: 3px solid var(--q-burgundy); padding-left: 20px; margin: 0 0 14px;
+    }
+    .defn.center { border-left: 0; padding-left: 0; text-align: center; font-size: 20pt; }
+
+    /* box narrativo laterale */
+    .story {
+      background: var(--q-grey, #f6f6f6); border-radius: var(--box-radius);
+      padding: 16px 18px; font-size: 11pt; line-height: 1.45; color: var(--q-body);
+    }
+    .story .s-tag {
+      font-size: 9pt; font-weight: 700; letter-spacing: 0.2em;
+      color: var(--q-burgundy); margin: 0 0 6px; text-transform: uppercase;
+    }
+    .story p { font-size: 11pt; margin: 0; line-height: 1.45; }
+
+    /* colonne contrastive */
+    .cols { flex: 1; display: grid; gap: 30px; min-height: 0; align-content: start; }
+    .cols-2 { grid-template-columns: 1fr 1fr; }
+    .cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+    .col-head {
+      font-size: 10pt; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--q-burgundy); margin: 0 0 12px; padding-bottom: 8px;
+      border-bottom: 1px solid var(--q-line);
+    }
+    .col-head.neutral { color: var(--q-greydark); }
+    .cols ul { margin: 0; }
+    .cols li { font-size: 12pt; line-height: 1.4; margin-bottom: 9px; }
+
+    /* pseudocodice */
+    .pseudo {
+      font-family: 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+      background: var(--q-black); color: var(--q-white);
+      border-radius: var(--box-radius); padding: 22px 26px;
+      font-size: 14pt; line-height: 1.75; letter-spacing: -0.01em;
+    }
+    .pseudo .kw { color: var(--q-yellow); }
+    .pseudo .in { padding-left: 28px; display: block; }
+    .pseudo .cm { color: #9aa0a6; }
+
+    /* formula tipografica */
+    .formula {
+      font-size: 26pt; font-weight: 700; letter-spacing: -0.02em; color: var(--q-black);
+      line-height: 1.35; text-align: center;
+    }
+    .formula .op { color: var(--q-greydark); font-weight: 400; margin: 0 6px; }
+    .formula .hl { color: var(--q-burgundy); }
+
+    /* brainstorming slide 1 */
+    .board { position: relative; flex: 1; min-height: 0; }
+    .board .q {
+      position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%);
+      font-size: 26pt; font-weight: 700; color: var(--q-black); text-align: center;
+      letter-spacing: -0.02em; z-index: 2; background: var(--q-white); padding: 6px 18px;
+    }
+    .board .note {
+      position: absolute; font-size: 11pt; line-height: 1.35; color: var(--q-body);
+      background: #f6f6f6; border-radius: var(--box-radius); padding: 9px 13px;
+      max-width: 230px;
+    }
+    .board .note.accent { border-left: 3px solid var(--q-burgundy); }
+
+    /* pull quote */
+    .pull {
+      font-size: 22pt; font-weight: 300; line-height: 1.3; color: var(--q-black);
+      border-left: 3px solid var(--q-burgundy); padding-left: 22px; margin: 0;
+    }
+    .pull .src { display: block; font-size: 11pt; color: var(--q-greydark); margin-top: 10px; font-weight: 500; }
+
+    /* asimmetria slide 50 */
+    .asym { flex: 1; display: grid; grid-template-columns: 32fr 65fr; gap: 30px; align-items: start; min-height: 0; }
+    .blk { border-radius: var(--box-radius); padding: 16px 20px; }
+    .blk .b-tag { font-size: 9pt; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; margin: 0 0 8px; }
+    .blk.small { background: #f6f6f6; }
+    .blk.small .b-tag { color: var(--q-greydark); }
+    .blk.small p { font-size: 12pt; margin: 0; }
+    .blk.big { background: var(--q-black); color: var(--q-white); }
+    .blk.big .b-tag { color: var(--q-yellow); }
+    .blk.big p { color: var(--q-white); font-size: 14pt; margin: 0; line-height: 1.45; }
+
+    /* tabella */
+    .reveal table { width: 100%; border-collapse: collapse; }
+    .reveal table th, .reveal table td {
+      font-size: 11.5pt; text-align: left; padding: 9px 12px;
+      border-bottom: 1px solid var(--q-line); line-height: 1.35;
+    }
+    .reveal table th { font-weight: 700; color: var(--q-black); border-bottom: 2px solid var(--q-burgundy); }
+    .reveal table td:first-child { font-weight: 600; color: var(--q-black); }
+
+    /* placeholder asset esterno */
+    .asset-ph {
+      flex: 1; min-height: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 10px;
+      border: 1px dashed var(--q-line); border-radius: var(--box-radius);
+      color: var(--q-greydark); text-align: center; padding: 24px;
+    }
+    .asset-ph .ph-tag { font-size: 10pt; font-weight: 700; letter-spacing: 0.2em; color: var(--q-burgundy); text-transform: uppercase; }
+    .asset-ph p { font-size: 11.5pt; margin: 0; max-width: 620px; }
+
+    /* riflessione finale */
+    .reflect {
+      background: #f6f6f6; border-radius: var(--box-radius); padding: 18px 22px;
+      border-left: 3px solid var(--q-burgundy);
+    }
+    .reflect p { font-size: 12.5pt; margin: 0; line-height: 1.45; }
+
+    .hl-line { font-size: 15pt; font-weight: 600; color: var(--q-burgundy); line-height: 1.35; margin: 14px 0 0; }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- ══════════ COPERTINA ══════════ -->
+      <section id="cover" class="hero no-chrome" data-transition="fade">
+        <p class="eyebrow">PROFESSIONAL AI COURSE · SESSION 26</p>
+        <h1>Agentic AI: from LLMs to agents</h1>
+        <p class="hero-lead">The conceptual foundations: what an agent is, what a language model is, why it works, how it is trained.</p>
+        <div class="hero-meta">
+          <span>DATA, AT CORE</span>
+          <span>FRANCESCO GIANFERRARI PINI</span>
+        </div>
+        <aside class="notes">Today we open the first term of the formula: the LLM. The next session opens the second: the harness.</aside>
+      </section>
+
+      <!-- ══════════ SEZIONE 1 ══════════ -->
+      <section id="div-sec1" class="section-divider" data-state="is-section-divider" data-transition="fade">
+        <p class="eyebrow">SECTION 01</p>
+        <h1>What is<br>an agent?</h1>
+        <p>What we expect from an agent, and what it is made of.</p>
+      </section>
+
+      <section id="slide-1">
+        <p class="eyebrow">SECTION 1 · WHAT IS AN AGENT</p>
+        <h2>What is an agent? Expectations</h2>
+        <div class="content">
+          <div class="board">
+            <p class="q fragment" data-fragment-index="1">What do we expect<br>from an agent?</p>
+            <div class="note fragment" data-fragment-index="2" style="left: 0; top: 2%;">"A chatbot, only smarter"</div>
+            <div class="note fragment" data-fragment-index="2" style="left: 30%; top: 0;">"It answers any question"</div>
+            <div class="note fragment" data-fragment-index="2" style="right: 2%; top: 4%;">"It never makes mistakes"</div>
+            <div class="note fragment" data-fragment-index="2" style="left: 2%; top: 38%;">"It replaces a person"</div>
+            <div class="note accent fragment" data-fragment-index="2" style="right: 0; top: 36%;">"It works on its own, without me guiding it step by step"</div>
+            <div class="note fragment" data-fragment-index="2" style="left: 6%; bottom: 6%;">"It uses my tools: email, files, business systems"</div>
+            <div class="note accent fragment" data-fragment-index="2" style="left: 38%; bottom: 2%;">"It notices when it gets something wrong — and tries again"</div>
+            <div class="note fragment" data-fragment-index="2" style="right: 4%; bottom: 5%;">"It can explain what it did and why"</div>
+          </div>
+          <div class="nota dark center fragment" data-fragment-index="3">We expect it to get a task done — not to answer a question.</div>
+        </div>
+        <div class="footnote">01 / Section 1 · <span class="sid">#slide-1</span></div>
+        <aside class="notes">Interactive slide: an open question to the class. The hypotheses are seeds for discussion, a mix of naive and mature. The landing note appears only at the end of the discussion.</aside>
+      </section>
+
+      <section id="slide-2">
+        <p class="eyebrow">SECTION 1 · WHAT IS AN AGENT</p>
+        <h2>The solution space</h2>
+        <div class="content">
+          <p class="caption" style="margin: 0 0 10px;">The <em>jagged frontier</em>: not all tasks are alike.</p>
+          <div class="visual"><img src="svg/slide2-spazio-soluzioni.svg" alt="Map of tasks: verifiability against breadth of context"></div>
+          <div class="nota">The frontier keeps moving. Deterministic verifiability of the result is the deciding factor in training LLMs that can properly power agents.</div>
+        </div>
+        <div class="footnote">02 / Section 1 · <span class="sid">#slide-2</span></div>
+      </section>
+
+      <section id="slide-3">
+        <p class="eyebrow">SECTION 1 · WHAT IS AN AGENT</p>
+        <h2>An agent is a compound system</h2>
+        <div class="content">
+          <div class="visual"><img src="svg/slide3-formula-agent.svg" alt="Agent = LLM + Harness + System Prompt + Tools + KB + Skills"></div>
+          <div class="nota">The LLM is the CPU, the harness the operating system. The rest is the software that, on the same machine, organizes the work according to the goal.</div>
+        </div>
+        <div class="footnote">03 / Section 1 · <span class="sid">#slide-3</span></div>
+        <aside class="notes">Spoken bridge to section 2: today we open the first term of the formula, the LLM. (The harness map that used to be here became the closing slide: it serves to open the next session, not this one.)</aside>
+      </section>
+
+
+      <!-- ══════════ SEZIONE 2 ══════════ -->
+      <section id="div-sec2" class="section-divider alt" data-state="is-section-divider" data-transition="fade">
+        <p class="eyebrow">SECTION 02</p>
+        <h1>The LLM: what it is<br>and how it generates</h1>
+        <p>A distribution over the next token, and a loop that does not stop until STOP.</p>
+      </section>
+
+      <section id="slide-4">
+        <p class="eyebrow">SECTION 2 · THE LLM: WHAT IT IS AND HOW IT GENERATES</p>
+        <h2>What a language model is</h2>
+        <div class="content">
+          <p class="defn">A language model assigns a probability to the next token, given the context that precedes it.</p>
+          <div class="tv tv-30" style="gap: 26px;">
+            <div class="col-text">
+              <div class="story">
+                <p class="s-tag">1951</p>
+                <p>Claude Shannon estimates the entropy of English with a game: show a person a truncated text and ask them to guess the next letter. An LLM is the machine that plays that game — better than anyone.</p>
+              </div>
+            </div>
+            <div class="visual"><img src="svg/slide5-modello-linguistico.svg" alt="Two contexts, two distributions: low and high entropy"></div>
+          </div>
+          <div class="nota">Predicting well means compressing well.</div>
+        </div>
+        <div class="footnote">04 / Section 2 · <span class="sid">#slide-4</span></div>
+      </section>
+
+      <section id="slide-5">
+        <p class="eyebrow">SECTION 2 · THE LLM: WHAT IT IS AND HOW IT GENERATES</p>
+        <h2>Generation: one token at a time</h2>
+        <div class="content">
+          <div class="visual"><img src="svg/slide6-generazione-autoregressiva.svg" alt="The context grows token after token"></div>
+          <p class="caption">The model does not plan an answer. It produces one token at a time. Each new token is appended to the context, and the whole context is evaluated again to produce the next one. From this point of view the model is stateless and reasons only in terms of the next word.</p>
+        </div>
+        <div class="footnote">05 / Section 2 · <span class="sid">#slide-5</span></div>
+        <aside class="notes">The example deliberately continues the context "The cat is…" from slide 4.</aside>
+      </section>
+
+      <section id="slide-6">
+        <p class="eyebrow">SECTION 2 · THE LLM: WHAT IT IS AND HOW IT GENERATES</p>
+        <h2>The golfer</h2>
+        <div class="content">
+          <div class="visual"><img src="svg/slide7-golfista.svg" alt="A chain of shots, each from where the previous one landed; the hole ignored"></div>
+          <p class="caption">Like a golfer who is superb at hitting the ball: every shot starts where the last one landed, informed by the history of all the previous shots. But nobody, for now, is aiming at the hole.</p>
+        </div>
+        <div class="footnote">06 / Section 2 · <span class="sid">#slide-6</span></div>
+        <aside class="notes">In section 4 the same picture comes back with the aim at the hole: RL is what adds it.</aside>
+      </section>
+
+
+      <section id="slide-7">
+        <p class="eyebrow">SECTION 2 · THE LLM: WHAT IT IS AND HOW IT GENERATES</p>
+        <h2>The 2nd loop: the conversation</h2>
+        <div class="content">
+          <div class="visual"><img src="svg/slide9-comparazione-loop.svg" alt="On the left, generation token by token; on the right, the conversation turn by turn"></div>
+          <p class="caption">Same mechanism, two scales. On the left, the <strong>1st loop</strong>: within a turn, every generated token is appended to the context. On the right, the <strong>2nd loop</strong>: every turn is appended to the history — and the history, <strong>system prompt first</strong>, is sent again in full on every call. A chatbot is these two nested loops: the first ones were exactly this.</p>
+          <div class="nota">Within a turn, though, there isn't necessarily a single generation by the model. That's the next slide.</div>
+        </div>
+        <div class="footnote">07 / Section 2 · <span class="sid">#slide-7</span></div>
+      </section>
+
+      <section id="slide-8">
+        <p class="eyebrow">SECTION 2 · THE LLM: WHAT IT IS AND HOW IT GENERATES</p>
+        <h2>The 3rd loop: the tool call</h2>
+        <div class="content">
+          <div class="visual"><img src="svg/slide9b-tool-call.svg" alt="On the left, a normal conversation, one round per turn; on the right, the same mechanics with a tool call, two rounds within a single turn"></div>
+          <p class="caption">On the left, the conversation from before: for every user turn, a single answer from the model. On the right, exactly the same mechanics — same payload, sent again in full — with one difference: the <strong>tool is declared in the system prompt</strong>, and the model can ask for it. When it asks, it stops; the result comes back into the context as one more line; the model starts again. <strong>Two generations within a single turn</strong>: this is the 3rd loop, and it slips in between the other two.</p>
+          <div class="nota">The model did not write the <code>[tool]</code> line: it only asked, and stopped. Someone else ran the tool and appended the result.</div>
+        </div>
+        <div class="footnote">08 / Section 2 · <span class="sid">#slide-8</span></div>
+        <aside class="notes">A single tool, for simplicity. The point is not the tool: it's that the turn does not end at the first answer.</aside>
+      </section>
+
+      <section id="slide-9">
+        <p class="eyebrow">SECTION 2 · THE LLM: WHAT IT IS AND HOW IT GENERATES</p>
+        <h2>Why a second training stage is needed</h2>
+        <div class="content">
+          <div class="visual"><img src="svg/slide9c-secondo-addestramento.svg" alt="The same prompt given to two models: the one fresh out of pretraining continues the text with more questions, the one after the second training stage answers"></div>
+          <div class="nota dark center">From <em>“what is likely”</em> to <em>“what is useful to answer”</em>.</div>
+        </div>
+        <div class="footnote">09 / Section 2 · <span class="sid">#slide-9</span></div>
+        <aside class="notes">Taken from the MBA deck (gsom-april-2026, “Why a second training stage is needed”). Same prompt, two real answers: concrete proof that pretraining alone is not enough. Slide 9d generalizes it with the golfer metaphor.</aside>
+      </section>
+
+      <section id="slide-10">
+        <p class="eyebrow">SECTION 2 · THE LLM: WHAT IT IS AND HOW IT GENERATES</p>
+        <h2>The swing is not enough: you need aim</h2>
+        <div class="content">
+          <div class="visual"><img src="svg/slide9d-golfista-mira.svg" alt="The same golfer as slide 6, now aiming: every shot points at the hole"></div>
+          <p class="caption" style="font-size: 11.5pt;">Pretraining teaches <strong>the swing</strong>: predicting the next token given the preceding context, nothing more. But a conversation turn, or a round of tool calls, has a goal: it takes training <strong>after</strong> pretraining, which no longer optimizes the next token on the preceding context alone, but <strong>the autoregressive path along the whole trajectory</strong>.</p>
+        </div>
+        <div class="footnote">10 / Section 2 · <span class="sid">#slide-10</span></div>
+        <aside class="notes">It's the golfer from Slide 6, with one thing more: same framing and same scale, so it is recognizable. It closes section 2 — all three loops are there, but two of the three are not born from pretraining. How you teach it, and what it costs, is section 4 (RLHF, agentic RL).</aside>
+      </section>
+
+      <!-- ══════════ SEZIONE 3 ══════════ -->
+      <section id="div-sec3" class="section-divider" data-state="is-section-divider" data-transition="fade">
+        <p class="eyebrow">SECTION 03</p>
+        <h1>Why<br>it works</h1>
+        <p>Inside the model: meaning becomes geometry.</p>
+      </section>
+
+      <section id="slide-11">
+        <p class="eyebrow">SECTION 3 · WHY IT WORKS</p>
+        <h2>The basis of everything: a vector for every word</h2>
+        <div class="content">
+          <div class="visual"><img src="svg/slide10-parola-vettore.svg" alt="Three words paired with three vectors"></div>
+          <p class="caption">To get language into a machine that computes, the founding move is: for every word, a list of numbers. Nobody writes that pairing by hand: it is learned.</p>
+          <div class="nota small">Why numbers, of all things? Because you can compute with numbers — that's the next slide.</div>
+        </div>
+        <div class="footnote">11 / Section 3 · <span class="sid">#slide-11</span></div>
+      </section>
+
+      <section id="slide-12">
+        <p class="eyebrow">SECTION 3 · WHY IT WORKS</p>
+        <h2>What a vector is</h2>
+        <div class="content">
+          <div class="tv tv-35">
+            <div class="col-text">
+              <ul class="pts">
+                <li><strong>A list of numbers</strong>one cell per dimension: two numbers are a point in the plane, three a point in space.</li>
+                <li><strong>And also an arrow</strong>from the origin to that point. List and arrow are the same thing, seen in two ways.</li>
+                <li><strong>If the length is always 1</strong>the tips all fall on the surface of a sphere of radius 1: what remains is only the direction.</li>
+              </ul>
+            </div>
+            <div class="visual"><img src="svg/slide10b-che-cos-e-un-vettore.svg" alt="A vector in the plane with two numbers, in space with three, and vectors of length 1 falling on the surface of a sphere"></div>
+          </div>
+          <div class="nota">In embeddings there are thousands of dimensions: the arrow can no longer be drawn, but everything we will say still holds.</div>
+        </div>
+        <div class="footnote">12 / Section 3 · <span class="sid">#slide-12</span></div>
+      </section>
+
+      <section id="slide-13">
+        <p class="eyebrow">SECTION 3 · WHY IT WORKS</p>
+        <h2>Vectors and the dot product</h2>
+        <div class="content">
+          <div class="tv tv-35">
+            <div class="col-text">
+              <ul class="pts">
+                <li><strong>Vector</strong>a list of numbers — that is, a direction in space.</li>
+                <li><strong>Dot product</strong>measures how much two vectors overlap: it is an affinity detector.</li>
+              </ul>
+            </div>
+            <div class="visual"><img src="svg/slide11-vettori-prodotto-scalare.svg" alt="The dual nature of the vector and the three cases of the dot product"></div>
+          </div>
+          <div class="nota">Everything that follows — embeddings, attention, fully connected — is this operation, repeated billions of times.</div>
+        </div>
+        <div class="footnote">13 / Section 3 · <span class="sid">#slide-13</span></div>
+      </section>
+
+      <section id="slide-14">
+        <p class="eyebrow">SECTION 3 · WHY IT WORKS</p>
+        <h2>Addition: moving through space</h2>
+        <div class="content">
+          <div class="tv tv-35">
+            <div class="col-text">
+              <ul class="pts">
+                <li><strong>Sum</strong>add the components, one by one — and out comes another vector.</li>
+                <li><strong>Adding is moving</strong>start from a point, add a vector, end up somewhere else: the direction of that vector decides where.</li>
+              </ul>
+            </div>
+            <div class="visual"><img src="svg/slide11b-somma-vettori.svg" alt="Three cases of vector addition: aligned, different, opposite; the arrows head to tail and the same vectors as rows of cells"></div>
+          </div>
+          <div class="nota">The dot product <em>measures</em>; addition <em>moves</em>. It's the operation we will find everywhere: a block's contribution added to the embedding, the position vector, the weighted values of attention. Each time, a shift.</div>
+        </div>
+        <div class="footnote">14 / Section 3 · <span class="sid">#slide-14</span></div>
+      </section>
+
+      <section id="slide-15">
+        <p class="eyebrow">SECTION 3 · WHY IT WORKS</p>
+        <h2>The scale of computation: vectors and matrices</h2>
+        <div class="content">
+          <div class="visual"><img src="svg/slide12-scala-del-calcolo.svg" alt="Three steps: vector times vector, vector times matrix, matrix times matrix"></div>
+          <div class="nota">That's all there is to an LLM's computation — and that's why GPUs, built to multiply matrices, are its natural engine.</div>
+        </div>
+        <div class="footnote">15 / Section 3 · <span class="sid">#slide-15</span></div>
+      </section>
+
+      <section id="slide-16">
+        <p class="eyebrow">SECTION 3 · WHY IT WORKS</p>
+        <h2>Embeddings: the space of ideas</h2>
+        <div class="content">
+          <p class="defn" style="font-size: 15pt; margin-bottom: 10px;">An embedding is the vector that represents a token in a space with thousands of dimensions.</p>
+          <div class="visual"><img src="svg/slide13-embeddings.svg" alt="2D projection of the embedding space: clusters and relation directions"></div>
+          <div class="nota">An LLM, at bottom, is a manipulator of embeddings.</div>
+        </div>
+        <div class="footnote">16 / Section 3 · <span class="sid">#slide-16</span></div>
+        <aside class="notes">Two properties: closeness is affinity (similar concepts sit close together); directions are relations (king − man + woman ≈ queen).</aside>
+      </section>
+
+      <section id="slide-17">
+        <p class="eyebrow">SECTION 3 · WHY IT WORKS</p>
+        <h2>Tokenization and the embedding lookup</h2>
+        <div class="content">
+          <div class="tv tv-35">
+            <div class="col-text">
+              <ul class="pts">
+                <li><strong>The unit is not the word: it's the token</strong>fragments of text from a fixed vocabulary, ~100,000 entries.</li>
+                <li><strong>Common words are a whole token</strong>rare ones get split.</li>
+                <li><strong>The id is a row number</strong>looking up row 28741 in the embedding matrix <em>is</em> multiplying that matrix by a one-hot vector: ~100,000 long, all zeros except for a single 1.</li>
+              </ul>
+            </div>
+            <div class="visual"><img src="svg/slide14-tokenizzazione.svg" alt="A single sentence: each token tile becomes a vector of four cells; the rare word is cut into three tiles"></div>
+          </div>
+        </div>
+        <div class="footnote">17 / Section 3 · <span class="sid">#slide-17</span></div>
+      </section>
+
+      <section id="slide-18">
+        <p class="eyebrow">SECTION 3 · WHY IT WORKS</p>
+        <h2>What it takes to predict the next word</h2>
+        <div class="content">
+          <p class="defn">Predicting the next word in complex contexts requires many capabilities, which the model has to absorb and simulate.</p>
+          <ul class="pts tight">
+            <li><strong>The ability to extract meaning from the relations between words, sequential and otherwise</strong>grammar, syntax, disambiguation, so that the overall meaning of the words in the context is understood: this, roughly, is the role of <b class="text-burgundy">attention</b>.</li>
+            <li><strong>Factual knowledge of every domain of human knowledge</strong>this, roughly, is the role of the <b class="text-burgundy">fully connected layers</b>.</li>
+            <li><strong>Abstraction, generalization</strong>this is the capability that emerges from stacking similar blocks one after the other. This, roughly, is the role of the <b class="text-burgundy">blocks joined by a skip connection</b>.</li>
+          </ul>
+          <div class="cols cols-2" style="flex: none; margin-top: 10px; gap: 22px;">
+            <div class="blk small">
+              <p class="b-tag">the compute constraint</p>
+              <p style="font-size: 11pt;">All of these capabilities must be implemented in a computationally "dense" way, so that training and inference are efficient.</p>
+            </div>
+            <div class="blk small">
+              <p class="b-tag">the dataset constraint</p>
+              <p style="font-size: 11pt;">The choice of a model that is autoregressive word by word comes from the very structure of the only training dataset large enough to train models of this complexity: the entirety of the text on the internet.</p>
+            </div>
+          </div>
+        </div>
+        <div class="footnote">18 / Section 3 · <span class="sid">#slide-18</span></div>
+        <aside class="notes">This is the slide that gives the why of the architecture: the three points are, in order, attention (slides 23–27), fully connected (20–22) and the stacking of blocks (slide 19).</aside>
+      </section>
+
+      <section id="slide-19">
+        <p class="eyebrow">SECTION 3 · WHY IT WORKS</p>
+        <h2>The architecture at a glance</h2>
+        <div class="content">
+          <div class="visual stack">
+            <img src="svg/slide15a-scatola-nera.svg"
+                 alt="The LLM as a black box: from text to the distribution over the next token">
+            <img class="fragment" src="svg/slide15b-torre.svg"
+                 alt="The tower: one lane per token, the block repeated N times, then reverse embedding and softmax">
+            <img class="fragment" src="svg/slide15c-torre-aperta.svg"
+                 alt="Inside the block: self-attention connects the lanes, the fully connected layer works on each one separately">
+          </div>
+          <p class="caption">From text to the distribution over the next token. Every piece of this path is one of the next slides.</p>
+          <div class="side-notes">
+            <p>The central channel flows through: each sub-block does not replace the embedding, it adds its contribution to it.</p>
+            <p>After the distribution, sampling picks the actual token.</p>
+            <p>Simplified: normalizations and attention heads omitted (Slide 24).</p>
+          </div>
+        </div>
+        <div class="footnote">19 / Section 3 · <span class="sid">#slide-19</span></div>
+      </section>
+
+      <section id="slide-20">
+        <p class="eyebrow">SECTION 3 · WHY IT WORKS</p>
+        <h2>The fully connected layer: fanout, gate, compression</h2>
+        <div class="content">
+          <p class="defn">It takes <strong>factual knowledge of every domain of human knowledge</strong>: this, roughly, is the role of the fully connected layers. Here is what they are made of.</p>
+          <div class="exec-grid" style="grid-template-columns: repeat(3, 1fr); flex: none; margin-top: 6px;">
+            <div class="exec-item">
+              <p class="exec-num">1</p>
+              <h3>Fanout</h3>
+              <p>The embedding in transit is compared with thousands of detectors — one detector per concept. The space expands. <em>Slide 21.</em></p>
+            </div>
+            <div class="exec-item">
+              <p class="exec-num">2</p>
+              <h3>Non-linearity</h3>
+              <p>A gate: only what is truly similar passes, everything else is zeroed out. It's the ReLU. <em>Slide 21.</em></p>
+            </div>
+            <div class="exec-item">
+              <p class="exec-num">3</p>
+              <h3>Compression</h3>
+              <p>The surviving concepts return into a single vector: many detectors, four cells. The space contracts again. <em>Slide 22.</em></p>
+            </div>
+          </div>
+          <ul class="pts tight" style="margin-top: 14px;">
+            <li><strong>What is written</strong>knowledge lives in the learned vectors — the token embeddings and the columns of the matrices: the detectors' patterns and their contributions.</li>
+            <li><strong>What emerges</strong>the geometric regularities among those vectors — the relation directions of the space of ideas. Nobody wrote them: they formed because they helped prediction.</li>
+          </ul>
+        </div>
+        <div class="footnote">20 / Section 3 · <span class="sid">#slide-20</span></div>
+        <aside class="notes">The two points at the bottom come from the old slide “Knowledge lives in the weights” (previous numbering), since removed: they belong here because the fully connected layer is where that knowledge lives.</aside>
+      </section>
+
+      <section id="slide-21">
+        <p class="eyebrow">SECTION 3 · WHY IT WORKS</p>
+        <h2>Fanout: concept matching</h2>
+        <div class="content">
+          <div class="tv tv-35">
+            <div class="col-text">
+              <ul class="pts">
+                <li><strong>One detector per concept</strong>each column of the matrix is a stored pattern; the dot product measures how much the embedding in transit resembles it.</li>
+                <li><strong>All in parallel (fanout)</strong>thousands of detectors fire together, at every token, at every layer — the space expands.</li>
+                <li><strong>The non-linearity is a gate: the ReLU</strong>below zero it zeroes out, above zero it lets the value through unchanged. Only what is truly similar passes; everything else is zeroed out.</li>
+              </ul>
+              <div class="youarehere">
+                <img src="svg/minimap-fc.svg" alt="Architecture mini-map: the fully connected layer, inside the block">
+                <p><strong>you are here</strong>the fully connected layer, inside the block</p>
+              </div>
+            </div>
+            <div class="visual"><img src="svg/slide16-fanout.svg" alt="A bank of concept detectors and the non-linearity gate"></div>
+          </div>
+          <div class="nota">It's the affinity detector from Slide 13, multiplied by thousands: from one detector to a bank of detectors.</div>
+        </div>
+        <div class="footnote">21 / Section 3 · <span class="sid">#slide-21</span></div>
+      </section>
+
+      <section id="slide-22">
+        <p class="eyebrow">SECTION 3 · WHY IT WORKS</p>
+        <h2>Compression: superposition</h2>
+        <div class="content">
+          <div class="tv tv-35">
+            <div class="col-text">
+              <ul class="pts">
+                <li><strong>From thousands to four</strong>the concepts that survived the gate are summed back into a single vector of four cells. The space had expanded with the fanout: here it contracts again.</li>
+                <li><strong>Superposition</strong>several meanings coexist, superimposed, in the same embedding: there isn't one cell per concept — there are thousands, summed.</li>
+              </ul>
+              <div class="youarehere">
+                <img src="svg/minimap-somma.svg" alt="Architecture mini-map: the sum in the central channel">
+                <p><strong>you are here</strong>the sum in the central channel</p>
+              </div>
+            </div>
+            <div class="visual"><img src="svg/slide17-compressione.svg" alt="The concepts add up to a contribution that shifts the embedding"></div>
+          </div>
+          <div class="nota">That vector is a direction in the space of ideas: added to the embedding — the <code>+</code> node in the central channel of Slide 19 — it shifts its meaning. It's the same geometry as Slide 16.</div>
+        </div>
+        <div class="footnote">22 / Section 3 · <span class="sid">#slide-22</span></div>
+      </section>
+
+      <section id="slide-23">
+        <p class="eyebrow">SECTION 3 · WHY IT WORKS</p>
+        <h2>Attention: what it is for</h2>
+        <div class="content">
+          <p class="defn">It takes <strong>extracting meaning from the relations between words, sequential and otherwise</strong> — grammar, syntax, disambiguation: this, roughly, is the role of attention.</p>
+          <ul class="pts">
+            <li><strong>It's the only place where the lanes talk to each other</strong>the fully connected layer works on each token on its own. Attention doesn't: it's there that the meaning of a token is decided by the other tokens in the context.</li>
+          </ul>
+          <div class="exec-grid" style="grid-template-columns: repeat(3, 1fr); flex: none; margin-top: 6px;">
+            <div class="exec-item">
+              <p class="exec-num">1</p>
+              <h3>The match — Q·K</h3>
+              <p>Every token emits a query and a key; the dot product says how well a key answers a query. <em>Slide 24.</em></p>
+            </div>
+            <div class="exec-item">
+              <p class="exec-num">2</p>
+              <h3>The budget — softmax</h3>
+              <p>The raw affinities become percentages that sum to 1: how much attention goes to whom. <em>Slide 25.</em></p>
+            </div>
+            <div class="exec-item">
+              <p class="exec-num">3</p>
+              <h3>The delivery — V</h3>
+              <p>What you match on is not what you receive: the values, weighted by the budget, are added to the embedding. <em>Slide 26.</em></p>
+            </div>
+          </div>
+          <div class="nota">Three steps on the same grid: the next three slides light up one row at a time, and the table never moves.</div>
+        </div>
+        <div class="footnote">23 / Section 3 · <span class="sid">#slide-23</span></div>
+      </section>
+
+      <section id="slide-24">
+        <p class="eyebrow">SECTION 3 · WHY IT WORKS</p>
+        <h2>Attention: queries and keys</h2>
+        <div class="content">
+          <div class="tv tv-35">
+            <div class="col-text">
+              <ul class="pts micro">
+                <li><strong>Every token emits a query (Q)</strong>"what am I looking for?" — and a key (K): "what do I offer to whoever is looking?"</li>
+                <li><strong>Affinity is still a dot product</strong>Q·K measures how well one token's key answers another token's query.</li>
+                <li><strong>Three learned semantic projections</strong>three matrices, applied to each token's embedding, project it into three guises. Q and K are optimized — head by head — to find the right token in the preceding context. What you match on is not what you receive.</li>
+              </ul>
+              <div class="youarehere yh-side">
+                <figure>
+                  <img src="svg/minimap-attn.svg" alt="Architecture mini-map: self-attention, inside the block">
+                  <figcaption>you are here</figcaption>
+                </figure>
+                <div class="story"><p>Like in a library: you bring a request to the desk (Q), the match is made on the labels on the spines (K). The content of the book (V) is something else — and it comes later.</p></div>
+              </div>
+</div>
+            <div class="visual"><img src="svg/slide18-griglia-qk.svg" alt="Attention grid: every token exposes a key, bank emits the query, q times k gives the affinity"></div>
+          </div>
+          <div class="nota small">Each head asks a different question — syntax, references, tone: several searches in parallel.</div>
+        </div>
+        <div class="footnote">24 / Section 3 · <span class="sid">#slide-24</span></div>
+      </section>
+
+      <section id="slide-25">
+        <p class="eyebrow">SECTION 3 · WHY IT WORKS</p>
+        <h2>Softmax: the listening budget</h2>
+        <div class="content">
+          <div class="tv tv-35">
+            <div class="col-text">
+              <ul class="pts">
+                <li><strong>From scores to percentages</strong>softmax turns the raw affinities into weights that sum to 1 — a listening budget to hand out.</li>
+                <li><strong>It exaggerates the differences</strong>whoever is most similar takes almost the whole budget: it's a "soft max".</li>
+              </ul>
+              <div class="youarehere">
+                <img src="svg/minimap-attn.svg" alt="Architecture mini-map: self-attention, inside the block">
+                <p><strong>you are here</strong>self-attention, inside the block</p>
+              </div>
+            </div>
+            <div class="visual"><img src="svg/slide19-griglia-softmax.svg" alt="Attention grid: softmax turns the raw affinities into the listening budget"></div>
+          </div>
+          <div class="nota">We will meet the same machine again at the model's output, when the scores become the distribution over the next token.</div>
+        </div>
+        <div class="footnote">25 / Section 3 · <span class="sid">#slide-25</span></div>
+      </section>
+
+      <section id="slide-26">
+        <p class="eyebrow">SECTION 3 · WHY IT WORKS</p>
+        <h2>V: the content of the book</h2>
+        <div class="content">
+          <div class="tv tv-30">
+            <div class="col-text">
+              <ul class="pts micro">
+                <li><strong>The token's third face: the value</strong>the V projection is optimized to extract the semantics of that token in that context — what it delivers, if listened to, to enrich the incoming token. The book, not the label.</li>
+                <li><strong>The weighted sum is the shift</strong>the values, weighted by the listening budget, are added to the embedding: the meaning moves towards the right interpretation.</li>
+              </ul>
+              <p class="caption fragment" data-fragment-index="1" style="font-size: 10.5pt; margin-top: 8px;">Many attention blocks are applied in parallel, to model different relations and extract different semantics from the preceding context.</p>
+              <div class="youarehere">
+                <img src="svg/minimap-attn.svg" alt="Architecture mini-map: self-attention, inside the block">
+                <p><strong>you are here</strong>self-attention, inside the block</p>
+              </div>
+            </div>
+            <div class="visual stack">
+              <img src="svg/slide20-griglia-v.svg" alt="Attention grid: the weighted values add up to the new embedding of bank">
+              <img class="fragment" data-fragment-index="1" src="svg/slide20-multihead.svg" alt="The same grid repeated in depth: many attention heads in parallel">
+            </div>
+          </div>
+          <div class="nota">It's the manipulation from Slide 22 — but here driven by the context: the other tokens decide the direction.</div>
+        </div>
+        <div class="footnote">26 / Section 3 · <span class="sid">#slide-26</span></div>
+      </section>
+
+      <section id="slide-27">
+        <p class="eyebrow">SECTION 3 · WHY IT WORKS</p>
+        <h2>The same token, two contexts</h2>
+        <div class="content">
+          <div class="tv tv-35">
+            <div class="col-text">
+              <ul class="pts">
+                <li><strong>Same machine, different sentence</strong>the three projection matrices don't change: only what goes in changes.</li>
+                <li><strong>The budget shifts by itself</strong>in the first sentence “bank” listens to “river” at 63%; in the second it listens to “cash” and “deposits” — 78% between them.</li>
+                <li><strong>And that is what decides the meaning</strong>the same token leaves attention at two different points in the space of ideas.</li>
+              </ul>
+              <div class="youarehere">
+                <img src="svg/minimap-attn.svg" alt="Architecture mini-map: self-attention, inside the block">
+                <p><strong>you are here</strong>self-attention, inside the block</p>
+              </div>
+            </div>
+            <div class="visual stack">
+              <img src="svg/slide20b-contesto-frase1.svg"
+                   alt="Full attention on “the river flooded the bank”: the budget goes to river, and bank ends up in the area of rivers">
+              <img class="fragment" src="svg/slide20b-contesto-frase2.svg"
+                   alt="Full attention on “cash deposits at the bank”: the budget goes to cash and deposits, and bank ends up in the area of finance">
+            </div>
+          </div>
+          <div class="nota">Nobody wrote anywhere that “bank” is ambiguous: the context resolves the ambiguity, and the weights are the tool.</div>
+        </div>
+        <div class="footnote">27 / Section 3 · <span class="sid">#slide-27</span></div>
+      </section>
+
+      <section id="slide-28">
+        <p class="eyebrow">SECTION 3 · WHY IT WORKS</p>
+        <h2>Positional encoding: order matters</h2>
+        <div class="content">
+          <div class="tv tv-35">
+            <div class="col-text">
+              <ul class="pts">
+                <li><strong>Attention is blind to order</strong>nothing in the Q·K match says who comes first: "the cat bites the dog" and "the dog bites the cat" would be the same bag of embeddings.</li>
+                <li><strong>The fix</strong>a vector encoding its position in the sequence is added to each embedding.</li>
+                <li><strong>Yet another shift</strong>position, too, is a direction in the space of ideas: "cat, second token of the sentence" is the point <code>cat</code>, moved a little.</li>
+              </ul>
+              <div class="youarehere">
+                <img src="svg/minimap-pos.svg" alt="Architecture mini-map: where position is added, at the input">
+                <p><strong>you are here</strong>where position is added, at the input</p>
+              </div>
+            </div>
+            <div class="visual"><img src="svg/slide21-positional-encoding.svg" alt="Without position the two sentences collapse into one; adding the position vectors makes them distinguishable again"></div>
+          </div>
+          <div class="nota">It's the "+ positional encoding" step already seen in the architecture map (Slide 19).</div>
+        </div>
+        <div class="footnote">28 / Section 3 · <span class="sid">#slide-28</span></div>
+      </section>
+
+      <section id="slide-29">
+        <p class="eyebrow">SECTION 3 · WHY IT WORKS</p>
+        <h2>Reverse embedding: back to tokens</h2>
+        <div class="content">
+          <div class="tv tv-35">
+            <div class="col-text">
+              <ul class="pts">
+                <li><strong>The inverse of the first operation</strong>at the input, from token to vector; at the output, from the final vector to a preference over every token in the vocabulary.</li>
+                <li><strong>Dot products again</strong>the final embedding is compared with the vector of every token in the vocabulary: ~100,000 affinities — the logits — which softmax turns into the distribution.</li>
+              </ul>
+              <div class="youarehere">
+                <img src="svg/minimap-testa.svg" alt="Architecture mini-map: the model's head, at the output">
+                <p><strong>you are here</strong>the model's head, at the output</p>
+              </div>
+            </div>
+            <div class="visual"><img src="svg/slide22-reverse-embedding.svg" alt="From the final embedding to the logits to the distribution"></div>
+          </div>
+          <div class="nota">It's the distribution we started from: the circle of the "manipulator of embeddings" closes.</div>
+        </div>
+        <div class="footnote">29 / Section 3 · <span class="sid">#slide-29</span></div>
+      </section>
+
+
+
+      <section id="slide-30">
+        <p class="eyebrow">SECTION 3 · WHY IT WORKS</p>
+        <h2>The LLM as a lossy compressor</h2>
+        <div class="content">
+          <div class="tv tv-45">
+            <div class="col-text">
+              <p class="defn" style="font-size: 15pt;">To fit trillions of tokens into billions of parameters, the model is forced to abstract: it doesn't memorize, it models.</p>
+              <ul class="pts micro">
+                <li><strong>No archive to look things up in</strong>no database row to go and read: knowledge is in the learned vectors, and has to be reconstructed every time. That's why retrieval can go wrong.</li>
+                <li><strong>The numbers don't add up</strong>there is no room to memorize the training set literally.</li>
+                <li><strong>What remains</strong>concepts, relations, regularities — the geometry of the space of ideas.</li>
+                <li><strong>The by-product</strong>emergent capabilities — reasoning, analogy, transfer across domains — are not programmed: they are a side effect of compression.</li>
+              </ul>
+            </div>
+            <div class="visual"><img src="svg/slide25-compressore-lossy.svg" alt="The compression funnel: from trillions of tokens to a network of concepts"></div>
+          </div>
+          <blockquote class="pull" style="font-size: 15pt; margin-top: 12px;">"ChatGPT is a blurry JPEG of the web"
+            <span class="src">Ted Chiang, The New Yorker — and to compress like that, it had to understand.</span>
+          </blockquote>
+        </div>
+        <div class="footnote">30 / Section 3 · <span class="sid">#slide-30</span></div>
+      </section>
+
+      <section id="slide-31">
+        <p class="eyebrow">SECTION 3 · WHY IT WORKS</p>
+        <h2>Consequences of compression</h2>
+        <div class="content">
+          <div class="cols cols-2">
+            <div>
+              <p class="col-head">Where it is strong</p>
+              <ul>
+                <li>Conceptual framing in any domain</li>
+                <li>Reasoning and analogy</li>
+                <li>Transforming text: translation, summarization, reformatting</li>
+              </ul>
+            </div>
+            <div>
+              <p class="col-head neutral">Where caution is needed</p>
+              <ul>
+                <li>Specific facts: dates, numbers, verbatim quotes</li>
+                <li>Knowledge after the cutoff</li>
+                <li>Niches poorly represented in training</li>
+                <li>Proprietary data never seen</li>
+                <li>Precise numerical calculations</li>
+              </ul>
+            </div>
+          </div>
+          <div class="nota dark">Trust the framing, verify the facts. Hallucinations are not a moral failing of the model: they are the structural behaviour of a lossy compressor asked to reconstruct what it did not memorize well.</div>
+        </div>
+        <div class="footnote">31 / Section 3 · <span class="sid">#slide-31</span></div>
+      </section>
+
+      <section id="slide-32">
+        <p class="eyebrow">SECTION 3 · WHY IT WORKS</p>
+        <h2>MoE: not all weights work all the time</h2>
+        <div class="content">
+          <div class="tv tv-35">
+            <div class="col-text">
+              <ul class="pts">
+                <li><strong>The why</strong>the fanout is the most expensive part — but for any given token most detectors stay silent. So the weights are split into experts, and only the few relevant ones are activated.</li>
+                <li><strong>The router</strong>in front of the experts, a small selector decides where to send each token.</li>
+              </ul>
+              <div class="youarehere">
+                <img src="svg/minimap-fc.svg" alt="Architecture mini-map: the fully connected layer, inside the block">
+                <p><strong>you are here</strong>the fully connected layer, inside the block</p>
+              </div>
+            </div>
+            <div class="visual"><img src="svg/slide27-moe.svg" alt="The router lights up only two experts out of eight"></div>
+          </div>
+          <div class="nota">The result: models that are huge in total parameters, but with the per-token cost of a small model. We'll come back to the economics.</div>
+        </div>
+        <div class="footnote">32 / Section 3 · <span class="sid">#slide-32</span></div>
+      </section>
+
+      <!-- ══════════ SEZIONE 4 ══════════ -->
+      <section id="div-sec4" class="section-divider dark" data-state="is-section-divider" data-transition="fade">
+        <p class="eyebrow">SECTION 04</p>
+        <h1>How it<br>is trained</h1>
+        <p>Three phases: from text completer, to conversationalist, to a model that knows how to want tools.</p>
+      </section>
+
+      <section id="slide-33">
+        <p class="eyebrow">SECTION 4 · HOW IT IS TRAINED</p>
+        <h2>The three phases</h2>
+        <div class="content">
+          <p class="caption" style="margin: 0 0 10px;">Each phase produces a different model — and each starts from the model produced by the one before.</p>
+          <div class="visual"><img src="svg/slide28-tre-fasi.svg" alt="Pipeline of the three training phases"></div>
+        </div>
+        <div class="footnote">33 / Section 4 · <span class="sid">#slide-33</span></div>
+        <aside class="notes">Map slide: it will be recalled at slides 34, 36 and 37, highlighting the current stage.</aside>
+      </section>
+
+      <section id="slide-34">
+        <p class="eyebrow">SECTION 4 · HOW IT IS TRAINED</p>
+        <h2>Pretraining: guess the next token</h2>
+        <div class="content">
+          <div class="tv tv-35" style="flex: 1.55; min-height: 0;">
+            <div class="col-text">
+              <ul class="pts micro">
+                <li><strong>The game</strong>take a real text, hide what follows, ask the model for the next token.</li>
+                <li><strong>The score (cross-entropy)</strong>how much probability did you give to the token that was really there? A lot: good score. Little: penalty.</li>
+                <li><strong>The correction (gradient descent)</strong>a systematic, iterative method that, at every error, slightly adjusts the values of all the matrices we have seen — embeddings, Q, K, V, detectors.</li>
+                <li><strong>What is really learned</strong>the judgement is on the single next token, but what ends up being estimated is the whole distribution.</li>
+              </ul>
+            </div>
+            <div class="visual"><img src="svg/slide29-pretraining.svg" alt="The pretraining cycle: text, prediction, comparison, correction"></div>
+          </div>
+          <div class="visual" style="flex: 0 0 96px; margin-top: 6px;"><img src="svg/slide29-scala-dati.svg" alt="The scale of pretraining data, on a logarithmic scale"></div>
+          <div class="nota small">Minimizing cross-entropy is literally compressing: it's front 1 of Slide 4. And all of this, repeated over 25–50 trillion tokens.</div>
+        </div>
+        <div class="footnote">34 / Section 4 · <span class="sid">#slide-34</span></div>
+      </section>
+
+      <section id="slide-35">
+        <p class="eyebrow">SECTION 4 · HOW IT IS TRAINED</p>
+        <h2>Gradient descent: miss, measure, correct</h2>
+        <div class="content">
+          <div class="tv tv-40">
+            <div class="col-text">
+              <ul class="pts">
+                <li><strong>Error is a landscape</strong>picture a valley: every point is a configuration of the weights, the altitude is how wrong the model is.</li>
+                <li><strong>The descent</strong>the gradient tells, for every single weight, which way to move it to be a little less wrong. One small step, and start again.</li>
+                <li><strong>Systematic, not intelligent</strong>no understanding: just the local slope, followed billions of times, over billions of weights at once.</li>
+              </ul>
+            </div>
+            <div class="visual"><img src="svg/slide30-gradient-descent.svg" alt="The valley of error and the descent in small steps"></div>
+          </div>
+          <div class="nota">It will be the same method for all three phases: only the score to improve changes.</div>
+        </div>
+        <div class="footnote">35 / Section 4 · <span class="sid">#slide-35</span></div>
+      </section>
+
+      <section id="slide-35b">
+        <p class="eyebrow">SECTION 4 · HOW IT IS TRAINED</p>
+        <h2>The 1st loop is born</h2>
+        <div class="content">
+          <div class="tv tv-35">
+            <div class="col-text">
+              <ul class="pts">
+                <li><strong>What pretraining leaves behind</strong>a single capability: given a context, what is the next token. Repeated, that capability <em>is</em> generation.</li>
+                <li><strong>The inner loop</strong>generate a token, append it to the context, generate again — until <code>STOP</code>. It's the loop from Slide 5.</li>
+                <li><strong>No goal, yet</strong>it optimizes the shot, not the path: it's the golfer without aim from Slide 6.</li>
+                <li><strong>With this alone</strong>the model <em>continues a text</em>. It doesn't answer a turn, and it doesn't execute anything.</li>
+              </ul>
+            </div>
+            <div class="visual"><img src="svg/slide33-primo-loop.svg" alt="The three nested loops, with the core lit: the 1st loop, generation until STOP"></div>
+          </div>
+          <div class="nota">Of the three rings, pretraining lights only one — the innermost. The other two come from the two phases that follow.</div>
+        </div>
+        <div class="footnote">35b / Section 4 · <span class="sid">#slide-35b</span></div>
+        <aside class="notes">First of the three ring slides: the same figure comes back at 36b and 38, each time with one more ring lit. Here the message is how poor pretraining alone is — it can continue, it can't do.</aside>
+      </section>
+
+      <section id="slide-36">
+        <p class="eyebrow">SECTION 4 · HOW IT IS TRAINED</p>
+        <h2>RLHF: aim arrives</h2>
+        <div class="content">
+          <div class="tv tv-30">
+            <div class="col-text">
+              <ul class="pts micro">
+                <li><strong>The same question as Slide 9</strong>there it was the before and after; here it's the how. Humans compare pairs of answers to the same question and say which one they prefer.</li>
+                <li><strong>The trick (reward model)</strong>those preferences train a second model, which learns to estimate human judgement: it is the one that gives the reward, millions of times, in our place.</li>
+              </ul>
+              <div class="nota small" style="margin-top: 10px;">November 2022, ChatGPT: not a new model — GPT-3 had existed since 2020. A new way of training it to converse.</div>
+            </div>
+            <div class="visual"><img src="svg/slide31-rlhf.svg" alt="Humans compare two answers to the same question and mark the preferred one; those comparisons train the reward model, which assigns the score the model uses to update its weights"></div>
+          </div>
+          <div class="nota">The model doesn't optimize towards human judgement — it optimizes towards the reward model's estimate of that judgement. The golfer from Slide 10 now aims at the hole: but the flag was planted by the reward model.</div>
+        </div>
+        <div class="footnote">36 / Section 4 · <span class="sid">#slide-36</span></div>
+      </section>
+
+      <section id="slide-36b">
+        <p class="eyebrow">SECTION 4 · HOW IT IS TRAINED</p>
+        <h2>The 2nd loop is born</h2>
+        <div class="content">
+          <div class="tv tv-35">
+            <div class="col-text">
+              <ul class="pts">
+                <li><strong>What RLHF adds</strong>not new words: the <em>shape</em> of the answer. The model stops continuing the text and starts answering a turn.</li>
+                <li><strong>The outer loop</strong>the user writes, the model works, the answer is appended to the history, and it starts again. It's the loop from Slide 7.</li>
+                <li><strong>Everything is sent again on every round</strong>the API remembers nothing: the caller puts the history back, in full, every time (Slide 39).</li>
+                <li><strong>The middle ring is missing</strong>the model can talk. It can't yet <em>act</em>: for that, the third phase is needed.</li>
+              </ul>
+            </div>
+            <div class="visual"><img src="svg/slide33-secondo-loop.svg" alt="The three nested loops, with the outer ring lit: the 2nd loop, the turn-based conversation"></div>
+          </div>
+          <div class="nota">The second ring, the outermost. A gap remains in the middle: between “the model works” and “the answer is appended” there is nothing yet.</div>
+        </div>
+        <div class="footnote">36b / Section 4 · <span class="sid">#slide-36b</span></div>
+        <aside class="notes">Second of the three ring slides. Point out the gap in the middle aloud: it's the space that slide 38 will fill with the task loop. The three training phases light the three rings, in this order: inner, outer, middle.</aside>
+      </section>
+
+      <section id="slide-37">
+        <p class="eyebrow">SECTION 4 · HOW IT IS TRAINED</p>
+        <h2>Agentic RL: trajectories</h2>
+        <div class="content">
+          <div class="tv tv-30">
+            <div class="col-text">
+              <ul class="pts tight">
+                <li><strong>The unit of judgement changes</strong>no longer the best sentence, but the trajectory that completes the task: n calls to external systems, one after the other.</li>
+                <li><strong>The score is not given by a human</strong>the task is <em>verifiable</em>: a deterministic check says whether it was completed. No reward model — this is the difference from the previous slide.</li>
+                <li><strong>GRPO</strong>the same task is attempted several times; the group's scores are compared with their mean, and that <em>advantage</em> is what updates the weights.</li>
+                <li><strong>What emerges</strong>the model learns that calling a tool at the right moment is what wins — the "will" to make a tool call is born. The trajectory, not the answer, becomes the unit of value.</li>
+              </ul>
+            </div>
+            <div class="visual"><img src="svg/slide32-rl-agentico.svg" alt="The same verifiable task attempted three times; each attempt is a trajectory of calls to external systems and gets 1 or 0 from a deterministic check; GRPO compares the scores with their mean and from that advantage derives the gradient that updates the model's matrices"></div>
+          </div>
+        </div>
+        <div class="footnote">37 / Section 4 · <span class="sid">#slide-37</span></div>
+      </section>
+
+      <section id="slide-38">
+        <p class="eyebrow">SECTION 4 · HOW IT IS TRAINED</p>
+        <h2>The 3rd loop is born</h2>
+        <div class="content">
+          <div class="tv tv-35">
+            <div class="col-text">
+              <ul class="pts">
+                <li><strong>What it really looks like</strong>a tool call is text: the model emits a structured request — tool name, parameters — and stops.</li>
+                <li><strong>Tools must be declared</strong>the model can only want the tools it knows: the list, with the name and description of each, is given to it at the start of the context.</li>
+                <li><strong>The round</strong>someone executes, the result comes back into the context, the model starts again: round after round, until the task is done.</li>
+                <li><strong>The missing loop</strong>it's the 3rd loop — and it slips in exactly there, between generation and conversation.</li>
+              </ul>
+            </div>
+            <div class="visual"><img src="svg/slide33-terzo-loop.svg" alt="Three nested loops: conversation, task, generation"></div>
+          </div>
+          <div class="nota dark">The model can only ask. Who really executes — who does the parsing, dispatch, sandboxing — is the topic of the next session: the harness.</div>
+        </div>
+        <div class="footnote">38 / Section 4 · <span class="sid">#slide-38</span></div>
+      </section>
+
+
+
+      <!-- ══════════ SEZIONE 5 ══════════ -->
+      <section id="div-sec5" class="section-divider" data-state="is-section-divider" data-transition="fade">
+        <p class="eyebrow">SECTION 05</p>
+        <h1>The landscape,<br>more or less complete</h1>
+        <p>The cost of context, context rot, multimodality, reasoning, economics and market.</p>
+      </section>
+
+      <section id="slide-39">
+        <p class="eyebrow">SECTION 5 · THE LANDSCAPE, MORE OR LESS COMPLETE</p>
+        <h2>The API: how you talk to the model</h2>
+        <div class="content">
+          <div class="visual"><img src="svg/slide23c-api-formato.svg" alt="Two successive calls to the OpenAI chat/completions API: the second sends again in full the messages of the first plus the new turn, and prompt_tokens goes from 24 to 71"></div>
+          <p class="caption" style="font-size: 11.5pt;">You don&rsquo;t &ldquo;use&rdquo; a model: you call it. An HTTP request with a JSON inside, and inside the JSON the whole conversation. This is OpenAI&rsquo;s API, in the format everyone then copied: <strong>stateless by design</strong> &mdash; the server keeps nothing between one call and the next, so you put the history back yourself, every time, in full. It&rsquo;s the mechanism behind the three panels of Slide 7, here in the real format.</p>
+        </div>
+        <div class="footnote">39 / Section 5 · <span class="sid">#slide-39</span></div>
+        <aside class="notes">A concept that comes back twice: right away, in the next two slides (the cost of context and what stateless really means), and in session 27, where the same request also carries the tools. OpenAI's very first API (2020) was even simpler: a single prompt field, a string of text; the format with messages and roles arrives in 2023. More recent APIs also offer server-side state, but it's optional: the mental model that matters stays this one. The model name in the example doesn't matter — the shape of the call does.</aside>
+      </section>
+
+      <section id="slide-40">
+        <p class="eyebrow">SECTION 5 · THE LANDSCAPE, MORE OR LESS COMPLETE</p>
+        <h2>Context has a cost</h2>
+        <div class="content">
+          <div class="tv tv-30">
+            <div class="col-text">
+              <ul class="pts micro">
+                <li><strong>The cost is quadratic</strong>every new token does Q·K with all the previous ones: double the context, quadruple the work.</li>
+                <li><strong>Prefill</strong>the initial cost of "reading" the prompt: computing K and V for every token, at every layer.</li>
+                <li><strong>KV cache</strong>for every token already seen, K and V are saved, <em>for every layer and every head</em>. Nothing is redone for the previous tokens: neither the W<sup>K</sup> and W<sup>V</sup> projections, nor — above all — the pass through the fully connected layers, the most expensive part. Each round of the 1st loop pays only for the new token.</li>
+              </ul>
+              <div class="youarehere yh-sm">
+                <img src="svg/minimap-corsie.svg" alt="Architecture mini-map: the lanes and the layers, across the whole tower">
+                <p><strong>you are here</strong>the lanes and the layers, across the whole tower</p>
+              </div>
+            </div>
+            <div class="visual"><img src="svg/slide23-costo-contesto.svg" alt="Without and with KV cache: what is recomputed and what is reused"></div>
+          </div>
+          <div class="nota small">It works because masked attention makes the past immutable: the K, V and fully connected outputs of previous tokens never change. The past Qs, on the other hand, aren't saved at all — they're no longer needed: they only served to produce that token's output, which can no longer change.</div>
+        </div>
+        <div class="footnote">40 / Section 5 · <span class="sid">#slide-40</span></div>
+      </section>
+
+      <section id="slide-41">
+        <p class="eyebrow">SECTION 5 · THE LANDSCAPE, MORE OR LESS COMPLETE</p>
+        <h2>The API is stateless: what it really means</h2>
+        <div class="content">
+          <div class="tv tv-40">
+            <div class="col-text">
+              <ul class="pts">
+                <li><strong>The API keeps no state between calls</strong>at every new turn the full context — system prompt, history, new input — is sent to the model from scratch.</li>
+                <li><strong>The context grows with the conversation</strong>and with it grows the cost of every single turn: you don't pay for the question, you pay for everything said so far.</li>
+              </ul>
+              <div class="nota">Without the KV cache the cost per turn would grow quadratically. It's the trick from the previous slide, seen from the billing side: the provider reuses work already done and processes only the new tokens.</div>
+            </div>
+            <div class="visual"><img src="svg/slide23b-curve-costo.svg" alt="Three cost-per-turn curves: quadratic without KV cache, linear with the cache, and the one billed to the user"></div>
+          </div>
+          <div class="nota dark">The cost of a turn and the quality of the answer depend on the cumulative size of the context, not on the single question.</div>
+        </div>
+        <div class="footnote">41 / Section 5 · <span class="sid">#slide-41</span></div>
+        <aside class="notes">Slide taken from the MBA deck (gsom-april-2026, “The API is stateless”). It sets up slide 42 of section 4, which takes up statelessness from the model's side.</aside>
+      </section>
+
+      <section id="slide-42">
+        <p class="eyebrow">SECTION 5 · THE LANDSCAPE, MORE OR LESS COMPLETE</p>
+        <h2>The model is stateless: context is everything</h2>
+        <div class="content">
+          <div class="tv tv-30">
+            <div class="col-text">
+              <ul class="pts tight">
+                <li><strong>No internal memory</strong>on every call the model rereads everything from scratch. Its only memory is the context you pass it — the KV cache is a saving in compute, not a memory.</li>
+                <li><strong>And the context accumulates</strong>conversation turns, tool declarations, tool calls, results: every round of the three loops appends something. It can grow enormously.</li>
+              </ul>
+            </div>
+            <div class="visual"><img src="svg/slide34-stateless.svg" alt="The context window captured at successive moments: the stack grows"></div>
+          </div>
+          <div class="nota small">And we've seen that context costs money — and we'll see shortly that, besides costing, at some point it starts to hurt.</div>
+        </div>
+        <div class="footnote">42 / Section 5 · <span class="sid">#slide-42</span></div>
+        <aside class="notes">To tell aloud, as the slide opens — it used to sit in a box here, but it's a story and it took height away from the figure: the protagonist of “Memento”, anterograde amnesia. He remembers his life before the accident, but every new memory fades within minutes. He survives by writing everything on Polaroids and tattoos: what he needs to know must be physically in front of his eyes, now. An LLM works like that — training is the "life before", enormous but frozen; everything else exists only if it's in the context, at this instant.</aside>
+      </section>
+
+      <section id="slide-43">
+        <p class="eyebrow">SECTION 5 · THE LANDSCAPE, MORE OR LESS COMPLETE</p>
+        <h2>The model is a child of its training sets</h2>
+        <div class="content">
+          <ul class="pts" style="font-size: 13pt;">
+            <li><strong>Everything comes from the data</strong>what the model knows, how it talks, what it takes for granted — it's the consequence of what it has read, with the biases of whoever wrote those texts.</li>
+            <li><strong>The cut-off</strong>the model's world stops at the date the data was collected: of what happens afterwards, there is nothing in the weights.</li>
+            <li><strong>Even its character</strong>what it is happy to answer, how it behaves — that too comes from a training set: human preferences, estimated by the reward model. Whoever provides the feedback shapes the AI: ethical, geopolitical and business implications.</li>
+          </ul>
+          <p class="hl-line">The model you use is not "the AI": it's a particular AI, trained with particular values by particular people.</p>
+          <div class="reflect" style="margin-top: 16px;">
+            <p>Knowledge about models is part of the training sets: an AI has read the papers describing its own inner workings. Humans can't design a brain — an AI has detailed knowledge of its own.</p>
+          </div>
+        </div>
+        <div class="footnote">43 / Section 5 · <span class="sid">#slide-43</span></div>
+      </section>
+
+      <section id="slide-44">
+        <p class="eyebrow">SECTION 5 · THE LANDSCAPE, MORE OR LESS COMPLETE</p>
+        <h2>Context rot</h2>
+        <div class="content">
+          <div class="tv tv-40">
+            <div class="col-text">
+              <ul class="pts tight">
+                <li><strong>The fact</strong>with long context, quality degrades: the model gets worse at finding what it needs, even when it's there.</li>
+                <li><strong>Why</strong>the attention budget (the softmax from Slide 25) is diluted over thousands of tokens: everything listens a little, nothing enough.</li>
+                <li><strong>The consequence</strong>context is a scarce resource to be managed, not a bottomless drawer.</li>
+              </ul>
+              <div class="nota small" style="margin-top: 10px;"><strong>Rules of thumb.</strong> New task, new chat: "continuing" a long conversation for convenience makes things worse, not better. Don't fill it up: select what goes in.</div>
+            </div>
+            <div class="visual"><img src="svg/slide36-context-rot.svg" alt="Quality as a function of context length: rise, plateau, decline"></div>
+          </div>
+          <div class="nota dark">Managing it — deciding what goes in, what goes out, what gets summarized — is not something the model does. It takes someone outside: the harness.</div>
+        </div>
+        <div class="footnote">44 / Section 5 · <span class="sid">#slide-44</span></div>
+        <aside class="notes">The visual is a stand-in: the spec calls here for the external chart already available on degradation with long context. Replace it before the lesson.</aside>
+      </section>
+
+      <section id="slide-45">
+        <p class="eyebrow">SECTION 5 · THE LANDSCAPE, MORE OR LESS COMPLETE</p>
+        <h2>Tools accelerate context rot</h2>
+        <div class="content">
+          <div class="tv tv-40">
+            <div class="col-text">
+              <ul class="pts tight">
+                <li><strong>Expose only the tools you need</strong>every definition pays a fixed cost in context, even if that tool is never called.</li>
+                <li><strong>Size the tool results</strong>a tool that returns 50k raw tokens is not a well-designed tool: it's a burden.</li>
+                <li><strong>Specific tools beat generic ones</strong>a tool that does one thing only also gets chosen more precisely.</li>
+              </ul>
+            </div>
+            <div class="visual"><img src="svg/slide36b-tool-context-rot.svg" alt="Two charts compared: plain conversation grows the context linearly, every tool call grows it in steps"></div>
+          </div>
+          <div class="nota">Tools are the answer to the most obvious limit of the model on its own: it doesn't know what it doesn't know, and it can't act in the world. But every tool call leaves its result in the context — and there it stays for the whole session.</div>
+        </div>
+        <div class="footnote">45 / Section 5 · <span class="sid">#slide-45</span></div>
+        <aside class="notes">Taken from the MBA deck (gsom-april-2026, “Tools accelerate context rot”). There the slide closed by pointing to sub-agents; here sub-agents are material for session 27.</aside>
+      </section>
+
+      <section id="slide-46">
+        <p class="eyebrow">SECTION 5 · THE LANDSCAPE, MORE OR LESS COMPLETE</p>
+        <h2>Multimodality</h2>
+        <div class="content">
+          <div class="tv tv-35">
+            <div class="col-text">
+              <ul class="pts">
+                <li><strong>Same machine, different inputs</strong>an image is broken into tiles (patches); each tile becomes an embedding, like a token.</li>
+                <li><strong>The same space of ideas</strong>a photo of a cat and the word "cat" end up close together: meaning is position, not medium.</li>
+                <li><strong>And beyond</strong>the same holds for audio and video.</li>
+              </ul>
+            </div>
+            <div class="visual"><img src="svg/slide37-multimodality.svg" alt="Text and image converge in the same space of ideas"></div>
+          </div>
+          <div class="nota">That's why the same model can read a contract and look at its scan.</div>
+        </div>
+        <div class="footnote">46 / Section 5 · <span class="sid">#slide-46</span></div>
+      </section>
+
+      <section id="slide-47">
+        <p class="eyebrow">SECTION 5 · THE LANDSCAPE, MORE OR LESS COMPLETE</p>
+        <h2>Reasoning</h2>
+        <div class="content">
+          <div class="tv tv-35">
+            <div class="col-text">
+              <ul class="pts">
+                <li><strong>Thinking is generating</strong>before answering, the model generates reasoning tokens: they stay in the context, but they are not the answer. In the example, that's what saves it — −25% and +25% don't cancel out.</li>
+                <li><strong>Where it comes from</strong>it's RL again: thinking trajectories that reach the right answer are rewarded (Slide 37).</li>
+                <li><strong>The price</strong>more quality = more compute per question — thinking tokens are paid for like any others.</li>
+              </ul>
+            </div>
+            <div class="visual"><img src="svg/slide38-reasoning.svg" alt="The same question put to a standard model and to a reasoning model: the first answers at once and gets it wrong, the second first generates the steps and then answers correctly"></div>
+          </div>
+          <div class="nota">It's still the 1st loop: the STOP simply arrives much later.</div>
+        </div>
+        <div class="footnote">47 / Section 5 · <span class="sid">#slide-47</span></div>
+      </section>
+
+      <section id="slide-48">
+        <p class="eyebrow">SECTION 5 · THE LANDSCAPE, MORE OR LESS COMPLETE</p>
+        <h2>Costs: training, inference, distillation</h2>
+        <div class="content">
+          <div class="tv tv-40">
+            <div class="col-text">
+              <ul class="pts tight">
+                <li><strong>Training</strong>a one-off, enormous investment: months of GPU clusters — in the tens of millions.</li>
+                <li><strong>One pretraining, many RLs</strong>from the same foundation model, several variants are then trained via RL — conversational, coding, agentic: the bulk of the investment is paid only once.</li>
+                <li><strong>Inference</strong>cents per call, multiplied by billions of calls: this is where the margin is won or lost.</li>
+                <li><strong>Distillation</strong>the bridge: the large, expensive model generates the examples on which a small, cheap model is trained — similar quality, much lower cost per token.</li>
+              </ul>
+            </div>
+            <div class="visual"><img src="svg/slide39-costi.svg" alt="The two economies of training and inference, and the bridge of distillation"></div>
+          </div>
+          <div class="nota">Everything is matrix multiplication (Slide 15): that's why the economics of models is, at bottom, the economics of GPUs.</div>
+        </div>
+        <div class="footnote">48 / Section 5 · <span class="sid">#slide-48</span></div>
+      </section>
+
+      <section id="slide-49">
+        <p class="eyebrow">SECTION 5 · THE LANDSCAPE, MORE OR LESS COMPLETE</p>
+        <h2>The price per token</h2>
+        <div class="content">
+          <div class="tv tv-40">
+            <div class="col-text">
+              <ul class="pts">
+                <li><strong>Input and output have different prices</strong>output tokens cost more (~3–5×): they are generated one at a time; input tokens are processed in parallel during prefill (Slide 40).</li>
+                <li><strong>Context is paid for again on every call</strong>the model is stateless (Slide 42): the whole stack goes back in — and is paid for again — on every round.</li>
+                <li><strong>The cache discounts what doesn't change</strong>the stable prefix (system prompt, tools) costs a fraction when reused: it's the KV cache turned into a price list.</li>
+              </ul>
+            </div>
+            <div class="visual"><img src="svg/slide40-prezzo-per-token.svg" alt="The bill for a single call to the model"></div>
+          </div>
+          <div class="nota">Order of magnitude today: from cents to a few dollars per million tokens, depending on the model. The figures age fast: the rules don't.</div>
+        </div>
+        <div class="footnote">49 / Section 5 · <span class="sid">#slide-49</span></div>
+      </section>
+
+      <section id="slide-50">
+        <p class="eyebrow">SECTION 5 · THE LANDSCAPE, MORE OR LESS COMPLETE</p>
+        <h2>The value of trajectories</h2>
+        <div class="content">
+          <p class="caption" style="margin: 0 0 14px;">Every conversation is a trajectory: prompts, answers, corrections, approvals and rejections — a trace rich in signals about what works.</p>
+          <div class="asym">
+            <div class="blk small">
+              <p class="b-tag">For the user</p>
+              <p>A means of solving a problem today; stateless, forgotten tomorrow.</p>
+            </div>
+            <div class="blk big">
+              <p class="b-tag">For the provider</p>
+              <p>Billions of real trajectories = the fuel for the next training run; usage patterns that no artificial test produces.</p>
+            </div>
+          </div>
+          <p class="hl-line">The moat is not the model — the model becomes a commodity. The moat is the trajectories of real use, which nobody can replicate.</p>
+          <div class="nota small"><strong>Three questions for an informed user.</strong> Under the contract, does my data go into the next training run? If I build an AI product, where do I accumulate my own flywheel of trajectories? When the model is a commodity, where will the value have moved?</div>
+        </div>
+        <div class="footnote">50 / Section 5 · <span class="sid">#slide-50</span></div>
+      </section>
+
+      <section id="slide-51">
+        <p class="eyebrow">SECTION 5 · THE LANDSCAPE, MORE OR LESS COMPLETE</p>
+        <h2>Closed, open weights, open source</h2>
+        <div class="content">
+          <div class="cols cols-3">
+            <div>
+              <p class="col-head">Closed (API)</p>
+              <ul>
+                <li>Pay per token, zero infrastructure</li>
+                <li>Frontier quality</li>
+                <li>Data goes through the provider</li>
+                <li>Vendor lock-in</li>
+              </ul>
+            </div>
+            <div>
+              <p class="col-head">Open weights</p>
+              <ul>
+                <li>Download the weights: run them wherever you want, on-premise too</li>
+                <li>Data stays in-house; customizable: fine-tuning, distillation</li>
+                <li>But the data and the training recipe stay private</li>
+                <li>Licences sometimes come with strings; infrastructure is on you</li>
+              </ul>
+            </div>
+            <div>
+              <p class="col-head neutral">Open source (truly)</p>
+              <ul>
+                <li>Weights + data + training code all public</li>
+                <li>Reproducible and inspectable all the way down</li>
+                <li>Rare, and typically far from the frontier</li>
+              </ul>
+            </div>
+          </div>
+          <div class="nota">Almost everything the market calls "open source" is actually open weights. The choice is made on the use case — data sensitivity, scale, skills — not on principle. And the frontier moves: let's look at it.</div>
+        </div>
+        <div class="footnote">51 / Section 5 · <span class="sid">#slide-51</span></div>
+      </section>
+
+      <section id="slide-52">
+        <p class="eyebrow">SECTION 5 · THE LANDSCAPE, MORE OR LESS COMPLETE</p>
+        <h2>When closed, when open</h2>
+        <div class="content">
+          <table>
+            <thead>
+              <tr><th>Dimension</th><th>Closed</th><th>Open</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Frontier quality</td><td>Ahead today</td><td>~6–12 months behind, but the gap is closing</td></tr>
+              <tr><td>Cost at scale</td><td>Pay-per-token, linear with usage</td><td>Fixed infrastructure, marginal cost near zero</td></tr>
+              <tr><td>Privacy / data residency</td><td>Data goes to the provider (except enterprise plans)</td><td>Entirely in-house</td></tr>
+              <tr><td>Customization</td><td>Limited fine-tuning, no weights</td><td>Full fine-tuning, distillation, LoRA</td></tr>
+              <tr><td>Adoption effort</td><td>Zero infrastructure</td><td>GPUs, MLOps, skills</td></tr>
+              <tr><td>Geopolitics / compliance</td><td>Dependence on US or Chinese vendors</td><td>Sovereignty, AI Act compatibility</td></tr>
+            </tbody>
+          </table>
+          <div class="nota">With closed you pay for the token AND give away your trajectories. With open you pay for the infrastructure, and the trajectories stay yours.</div>
+          <p class="hl-line" style="font-size: 13.5pt;">Closed to experiment fast, open to scale on volume, privacy, customization. The choice is per use case, not ideological.</p>
+        </div>
+        <div class="footnote">52 / Section 5 · <span class="sid">#slide-52</span></div>
+      </section>
+
+      <section id="slide-53">
+        <p class="eyebrow">SECTION 5 · THE LANDSCAPE, MORE OR LESS COMPLETE</p>
+        <h2>Fine-tuning: resuming the descent</h2>
+        <div class="content">
+          <div class="tv tv-40">
+            <div class="col-text">
+              <ul class="pts">
+                <li><strong>The idea</strong>resume training on your own data — the same method as always, gradient descent (Slide 35) — to specialize domain, tone, format.</li>
+                <li><strong>The cost</strong>updating all the weights takes GPUs and training time, not inference time.</li>
+                <li><strong>The risk</strong>by correcting everything, the model can unlearn the rest (catastrophic forgetting).</li>
+              </ul>
+            </div>
+            <div class="visual"><img src="svg/slide44-fine-tuning.svg" alt="The valley of error again: a short descent towards a small side valley"></div>
+          </div>
+          <div class="nota">We need an alternative that corrects without rewriting. That's the next slide.</div>
+        </div>
+        <div class="footnote">53 / Section 5 · <span class="sid">#slide-53</span></div>
+      </section>
+
+      <section id="slide-54">
+        <p class="eyebrow">SECTION 5 · THE LANDSCAPE, MORE OR LESS COMPLETE</p>
+        <h2>LoRA: the low-rank update</h2>
+        <div class="content">
+          <div class="tv tv-40">
+            <div class="col-text">
+              <ul class="pts tight">
+                <li><strong>Don't touch W</strong>the original matrix stays frozen; only a correction ΔW, to be added to it, is learned.</li>
+                <li><strong>The constraint (low-rank)</strong>ΔW is forced to be the product of two thin matrices, A and B: a few new directions, not a rewrite — specialization is a small set of shifts in the space of ideas.</li>
+                <li><strong>The numbers</strong>small r (8–64) against dimensions in the thousands: from d×d parameters to 2·d·r — less than 1%.</li>
+                <li><strong>In practice</strong>the adapter (A, B) is a file of a few MB: you mount it, unmount it, keep many of them — one per domain.</li>
+              </ul>
+            </div>
+            <div class="visual"><img src="svg/slide45-lora.svg" alt="The frozen matrix W and the LoRA branch with its bottleneck of r dimensions"></div>
+          </div>
+          <div class="nota">This is what makes open weights truly interesting (Slide 51): the model stays shared, the specialization becomes yours.</div>
+        </div>
+        <div class="footnote">54 / Section 5 · <span class="sid">#slide-54</span></div>
+      </section>
+
+      <section id="slide-55">
+        <p class="eyebrow">SECTION 5 · THE LANDSCAPE, MORE OR LESS COMPLETE</p>
+        <h2>A snapshot of the market</h2>
+        <div class="content">
+          <div class="visual"><img src="../presentation-26/assets/images/uploads/arena-pareto-2026-09-02.png" alt="Quality/price Pareto frontier of language models: Arena score on the vertical axis, price per million tokens on the horizontal one, with the optimal models highlighted on the frontier"></div>
+          <p class="caption" style="font-size: 11.5pt;">Quality (Arena score) against price: what counts are the models <strong>on the frontier</strong> — at equal quality the cheapest, at equal price the best. Everything else is dominated. <span style="color: var(--q-greydark);">Source: arena.ai/leaderboard/text/pareto, data as of 2 September 2026 (7,999,020 votes, 400 models). The snapshot ages in weeks: redo it close to the lesson.</span></p>
+        </div>
+        <div class="footnote">55 / Section 5 · <span class="sid">#slide-55</span></div>
+        <aside class="notes">Reading it in class: highlight the Pareto frontier and the concept of "dominated" (everything below/right of the frontier); point to a couple of leading closed models and at least one competitive open-weights model (link to Slide 51); the points below and right of the frontier are where distillation works (link to Slide 48).</aside>
+      </section>
+
+      <section id="slide-56">
+        <p class="eyebrow">SECTION 5 · THE LANDSCAPE, MORE OR LESS COMPLETE</p>
+        <h2>The formula, read again</h2>
+        <div class="content">
+          <div class="visual"><img src="svg/slide56-formula-avanzamento.svg" alt="The formula Agent = LLM + Harness + System Prompt + Tools + KB + Skills used as the course progress bar: only the LLM block lit, with the day's summary below it; the other five terms faded"></div>
+          <p class="caption">Of the six terms in the formula, today we opened <strong>one</strong>.</p>
+        </div>
+        <div class="footnote">56 / Section 5 · <span class="sid">#slide-56</span></div>
+        <aside class="notes">Closing slide. The same figure comes back at the opening of session 27 with Harness lit, and at the close of 27 with System Prompt, Tools and Skills lit; 28 completes it with KB. The handover to session 27 is done aloud, with no cliffhanger on the slide: just point out that the five unlit blocks are the programme of the next two sessions.</aside>
+      </section>
+
+      <section id="slide-57">
+        <p class="eyebrow">TOWARDS THE NEXT SESSION</p>
+        <h2>The role of the harness</h2>
+        <div class="content">
+          <div class="tv tv-40">
+            <div class="col-text">
+              <p style="font-size: 13.5pt; line-height: 1.5; margin: 0;">The Harness is "classic", deterministic software that orchestrates the activities the agent carries out under the direction of the LLM.</p>
+              <p style="font-size: 13.5pt; line-height: 1.5; margin: 14px 0 0;">If we think of the agent as a neuro-symbolic entity, the LLM is the <strong>neuro</strong> part, the Harness the <strong>symbolic</strong> one.</p>
+              <p style="font-size: 13.5pt; line-height: 1.5; margin: 14px 0 0;">It's like an operational exoskeleton, with a brain inside it: the LLM.</p>
+            </div>
+            <div class="visual"><img src="svg/slide4-ruolo-harness.svg" alt="The harness as an exoskeleton around the LLM"></div>
+          </div>
+        </div>
+        <div class="footnote">57 / Towards 27 · <span class="sid">#slide-57</span></div>
+        <aside class="notes">Close of the deck. The formula on the previous slide says that of the six terms, one has been opened; this one opens the second and stops there. The whole next session is inside this figure: the map comes back, extended, at the opening of 27, and it's the master figure of that lesson. Don't anticipate the content — just show how big the box is.</aside>
+      </section>
+
+
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0,
+      controls: true,
+      progress: true,
+      slideNumber: 'c/t',
+      hash: true,
+      transition: 'slide',
+      center: false,
+      plugins: [ RevealHighlight, RevealNotes ]
+    });
+  </script>
+</body>
+</html>

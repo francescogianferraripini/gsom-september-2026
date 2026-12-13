@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" width="1100" height="560" role="img">
+  <title>How RLHF works: humans compare two answers to the same question and mark the one they prefer; those comparisons train the reward model, which assigns the score the model uses to update its weights</title>
+
+  <!-- La vignetta del golfista con la mira NON sta piu' qui: e' la slide 11.
+       Teneva stretto il meccanismo a meno di un terzo della larghezza, e i testi
+       delle due risposte risultavano sotto il minimo leggibile del deck. -->
+
+  <defs><marker id="fg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#838383"/></marker><marker id="fb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#a1245a"/></marker></defs>
+  <text x="20" y="30" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="700" fill="#161719">HUMANS</text>
+  <text x="20" y="52" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="400" fill="#838383">compare two answers to the same question, and mark the one they prefer</text>
+  <text x="20" y="84" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#838383" letter-spacing="1.2">THE QUESTION</text>
+  <rect x="20" y="92" width="600" height="42" rx="8" fill="#f6f6f6" stroke="#dee2e6" stroke-width="1"/>
+  <text x="40" y="119" font-family="'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="19" font-weight="400" fill="#212529">How can I increase sales?</text>
+  <rect x="20" y="150" width="600" height="100" rx="8" fill="#ffffff" stroke="#a1245a" stroke-width="2"/>
+  <circle cx="52" cy="180" r="16" fill="#a1245a" stroke="#a1245a" stroke-width="2"/>
+  <text x="52" y="186" text-anchor="middle" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="700" fill="#ffffff">A</text>
+  <text x="80" y="178" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="400" fill="#212529">You can pull three levers: win new customers,</text>
+  <text x="80" y="202" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="400" fill="#212529">raise the average value per customer, improve</text>
+  <text x="80" y="226" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="400" fill="#212529">retention. Want to dig into one of them?</text>
+  <rect x="20" y="262" width="600" height="100" rx="8" fill="#f6f6f6" stroke="#dee2e6" stroke-width="1"/>
+  <circle cx="52" cy="292" r="16" fill="#ffffff" stroke="#dee2e6" stroke-width="2"/>
+  <text x="52" y="298" text-anchor="middle" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="700" fill="#838383">B</text>
+  <text x="80" y="290" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="400" fill="#838383">And how many people work at your company?</text>
+  <text x="80" y="314" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="400" fill="#838383">Is your business B2B or B2C? Which market</text>
+  <text x="80" y="338" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="400" fill="#838383">are you in?</text>
+  <path d="M24 392 L34 403 L52 380" fill="none" stroke="#a1245a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="66" y="400" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700" fill="#a1245a">A preferred</text>
+  <line x1="640" y1="60" x2="640" y2="410" stroke="#dee2e6" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="626" y1="230" x2="686" y2="230" stroke="#838383" stroke-width="2" marker-end="url(#fg)"/>
+  <text x="700" y="224" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="400" fill="#838383">the preferences</text>
+  <text x="700" y="242" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="400" fill="#838383">train…</text>
+  <rect x="700" y="60" width="380" height="130" rx="8" fill="#ffffff" stroke="#dee2e6" stroke-width="1"/>
+  <rect x="700" y="78" width="4" height="94" rx="0" fill="#a1245a"/>
+  <text x="726" y="104" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="700" fill="#a1245a">reward model</text>
+  <text x="726" y="132" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="400" fill="#838383">learns to predict which answer</text>
+  <text x="726" y="152" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="400" fill="#838383">humans would prefer</text>
+  <line x1="890" y1="190" x2="890" y2="266" stroke="#a1245a" stroke-width="3" marker-end="url(#fb)"/>
+  <text x="910" y="218" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="700" fill="#a1245a">reward</text>
+  <text x="910" y="234" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="400" fill="#838383">same method: gradient</text>
+  <text x="910" y="250" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="400" fill="#838383">descent — only the score</text>
+  <text x="910" y="266" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="400" fill="#838383">changes</text>
+  <!-- Il blocco "modello" e' ora nero e porta le tre matrici della TAPPA 4 della
+       slide 35 (embedding, Q K V, rilevatori), ricopiate: stesse etichette, stesso
+       schema di celle gialle. E' una citazione, non un disegno nuovo — chi guarda
+       deve riconoscere l'oggetto del pretraining e vedere che a cambiare e' solo
+       da dove arriva il punteggio. Se cambiano la' , vanno cambiate anche qui.
+       Niente linea gialla di distribuzione come nella 35: il blocco e' alto 130 e
+       non ce n'e' lo spazio; la freccia burgundy "reward" che arriva da sopra fa
+       gia' quel lavoro. -->
+  <rect x="700" y="276" width="380" height="130" rx="8" fill="#161719"/>
+  <text x="726" y="304" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="700" fill="#ffffff">model</text>
+  <text x="726" y="325" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="400" fill="#9aa0a6">updates the weights, one step at a time</text>
+  <path d="M1060 306 A 14 14 0 1 1 1053 294" fill="none" stroke="#838383" stroke-width="2" stroke-linecap="round" marker-end="url(#fg)"/>
+  <g id="matrici-del-modello">
+    <text x="790" y="346" text-anchor="middle" font-family="'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="11" fill="#dee2e6">embedding</text>
+    <text x="893" y="346" text-anchor="middle" font-family="'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="11" fill="#dee2e6">Q K V</text>
+    <text x="996" y="346" text-anchor="middle" font-family="'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="11" fill="#dee2e6">detectors</text>
+    <rect x="770" y="352" width="12" height="12" rx="2" fill="#f6f6f6"/>
+    <rect x="784" y="352" width="12" height="12" rx="2" fill="#ffbe0b"/>
+    <rect x="798" y="352" width="12" height="12" rx="2" fill="#f6f6f6"/>
+    <rect x="770" y="366" width="12" height="12" rx="2" fill="#f6f6f6"/>
+    <rect x="784" y="366" width="12" height="12" rx="2" fill="#f6f6f6"/>
+    <rect x="798" y="366" width="12" height="12" rx="2" fill="#ffbe0b"/>
+    <rect x="770" y="380" width="12" height="12" rx="2" fill="#ffbe0b"/>
+    <rect x="784" y="380" width="12" height="12" rx="2" fill="#f6f6f6"/>
+    <rect x="798" y="380" width="12" height="12" rx="2" fill="#f6f6f6"/>
+    <rect x="873" y="352" width="12" height="12" rx="2" fill="#ffbe0b"/>
+    <rect x="887" y="352" width="12" height="12" rx="2" fill="#f6f6f6"/>
+    <rect x="901" y="352" width="12" height="12" rx="2" fill="#f6f6f6"/>
+    <rect x="873" y="366" width="12" height="12" rx="2" fill="#f6f6f6"/>
+    <rect x="887" y="366" width="12" height="12" rx="2" fill="#ffbe0b"/>
+    <rect x="901" y="366" width="12" height="12" rx="2" fill="#f6f6f6"/>
+    <rect x="873" y="380" width="12" height="12" rx="2" fill="#f6f6f6"/>
+    <rect x="887" y="380" width="12" height="12" rx="2" fill="#f6f6f6"/>
+    <rect x="901" y="380" width="12" height="12" rx="2" fill="#ffbe0b"/>
+    <rect x="976" y="352" width="12" height="12" rx="2" fill="#f6f6f6"/>
+    <rect x="990" y="352" width="12" height="12" rx="2" fill="#f6f6f6"/>
+    <rect x="1004" y="352" width="12" height="12" rx="2" fill="#ffbe0b"/>
+    <rect x="976" y="366" width="12" height="12" rx="2" fill="#ffbe0b"/>
+    <rect x="990" y="366" width="12" height="12" rx="2" fill="#f6f6f6"/>
+    <rect x="1004" y="366" width="12" height="12" rx="2" fill="#f6f6f6"/>
+    <rect x="976" y="380" width="12" height="12" rx="2" fill="#f6f6f6"/>
+    <rect x="990" y="380" width="12" height="12" rx="2" fill="#ffbe0b"/>
+    <rect x="1004" y="380" width="12" height="12" rx="2" fill="#f6f6f6"/>
+  </g>
+  <rect x="20" y="430" width="1060" height="106" rx="8" fill="#161719"/>
+  <rect x="21" y="448" width="4" height="70" rx="0" fill="#ffbe0b"/>
+  <text x="48" y="476" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="600" fill="#ffffff">the score does not come from humans: it comes from the reward model.</text>
+  <text x="48" y="508" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="400" fill="#dee2e6">humans are two steps upstream — they compare answers, and those comparisons train the model that assigns the reward.</text>
+</svg>

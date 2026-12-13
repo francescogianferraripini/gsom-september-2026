@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1302 334" width="1302" height="334" role="img">
+  <title>The agent formula: LLM plus Harness plus System Prompt plus Tools plus KB plus Skills, read as CPU, operating system and installed software</title>
+
+  <g id="formula" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+
+    <!-- Soggetto: Agent -->
+    <g id="agent">
+      <rect x="12" y="57" width="130" height="130" rx="8" fill="#161719"/>
+      <text x="77" y="134" text-anchor="middle" font-size="30" font-weight="700" fill="#ffffff">Agent</text>
+    </g>
+
+    <!-- Segno uguale -->
+    <text x="176" y="134" text-anchor="middle" font-size="36" font-weight="500" fill="#838383">=</text>
+
+    <!-- Segni piu -->
+    <g id="operatori" font-size="28" font-weight="500" fill="#838383" text-anchor="middle">
+      <text x="378" y="132">+</text>
+      <text x="564" y="132">+</text>
+      <text x="750" y="132">+</text>
+      <text x="936" y="132">+</text>
+      <text x="1122" y="132">+</text>
+    </g>
+
+    <!-- I sei blocchi -->
+    <g id="blocchi">
+      <g id="blocco-llm">
+        <rect x="210" y="12" width="150" height="220" rx="8" fill="#f6f6f6" stroke="#dee2e6" stroke-width="1"/>
+        <text x="285" y="100" text-anchor="middle" font-size="30" font-weight="700" fill="#161719">LLM</text>
+        <text x="285" y="151" text-anchor="middle" font-size="15" font-weight="400" fill="#838383">the engine</text>
+        <text x="285" y="173" text-anchor="middle" font-size="15" font-weight="400" fill="#838383">that generates</text>
+      </g>
+
+      <g id="blocco-harness">
+        <rect x="396" y="12" width="150" height="220" rx="8" fill="#f6f6f6" stroke="#dee2e6" stroke-width="1"/>
+        <text x="471" y="100" text-anchor="middle" font-size="30" font-weight="700" fill="#161719">Harness</text>
+        <text x="471" y="140" text-anchor="middle" font-size="15" font-weight="400" fill="#838383">the scaffolding</text>
+        <text x="471" y="162" text-anchor="middle" font-size="15" font-weight="400" fill="#838383">that puts it</text>
+        <text x="471" y="184" text-anchor="middle" font-size="15" font-weight="400" fill="#838383">to work</text>
+      </g>
+
+      <g id="blocco-system-prompt">
+        <rect x="582" y="12" width="150" height="220" rx="8" fill="#f6f6f6" stroke="#dee2e6" stroke-width="1"/>
+        <text x="657" y="88" text-anchor="middle" font-size="26" font-weight="700" fill="#161719">System</text>
+        <text x="657" y="118" text-anchor="middle" font-size="26" font-weight="700" fill="#161719">Prompt</text>
+        <text x="657" y="162" text-anchor="middle" font-size="15" font-weight="400" fill="#838383">role and rules</text>
+      </g>
+
+      <g id="blocco-tools">
+        <rect x="768" y="12" width="150" height="220" rx="8" fill="#f6f6f6" stroke="#dee2e6" stroke-width="1"/>
+        <text x="843" y="100" text-anchor="middle" font-size="30" font-weight="700" fill="#161719">Tools</text>
+        <text x="843" y="151" text-anchor="middle" font-size="15" font-weight="400" fill="#838383">interacting with</text>
+        <text x="843" y="173" text-anchor="middle" font-size="15" font-weight="400" fill="#838383">the IT ecosystem</text>
+      </g>
+
+      <g id="blocco-kb">
+        <rect x="954" y="12" width="150" height="220" rx="8" fill="#f6f6f6" stroke="#dee2e6" stroke-width="1"/>
+        <text x="1029" y="100" text-anchor="middle" font-size="30" font-weight="700" fill="#161719">KB</text>
+        <text x="1029" y="140" text-anchor="middle" font-size="15" font-weight="400" fill="#838383">what the</text>
+        <text x="1029" y="162" text-anchor="middle" font-size="15" font-weight="400" fill="#838383">organization</text>
+        <text x="1029" y="184" text-anchor="middle" font-size="15" font-weight="400" fill="#838383">knows: know-what</text>
+      </g>
+
+      <g id="blocco-skills">
+        <rect x="1140" y="12" width="150" height="220" rx="8" fill="#f6f6f6" stroke="#dee2e6" stroke-width="1"/>
+        <text x="1215" y="100" text-anchor="middle" font-size="30" font-weight="700" fill="#161719">Skills</text>
+        <text x="1215" y="151" text-anchor="middle" font-size="15" font-weight="400" fill="#838383">procedural</text>
+        <text x="1215" y="173" text-anchor="middle" font-size="15" font-weight="400" fill="#838383">know-how</text>
+      </g>
+    </g>
+
+    <!-- Graffe di raggruppamento: elemento focale. TRE livelli, non due:
+         LLM = la CPU (calcola, non decide cosa gira) · Harness = il sistema
+         operativo (loop, contesto, tool) · gli altri quattro = il software.
+         I sei blocchi non si spostano mai: la stessa geometria e' riusata da
+         slide56-formula-avanzamento.svg (e dagli incontri 27 e 28), dove
+         l'unica cosa che cambia e' l'opacita' dei blocchi. -->
+    <g id="raggruppamenti" fill="none" stroke="#a1245a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M210 252 q0 12 12 12 H273 q12 0 12 12 q0 -12 12 -12 H348 q12 0 12 -12"/>
+      <path d="M396 252 q0 12 12 12 H459 q12 0 12 12 q0 -12 12 -12 H534 q12 0 12 -12"/>
+      <path d="M582 252 q0 12 12 12 H924 q12 0 12 12 q0 -12 12 -12 H1278 q12 0 12 -12"/>
+    </g>
+    <g id="etichette-gruppi" text-anchor="middle" font-size="21" font-weight="600" fill="#a1245a">
+      <text x="285" y="312">the CPU</text>
+      <text x="471" y="312">the operating system</text>
+      <text x="936" y="312">the installed software</text>
+    </g>
+
+  </g>
+</svg>

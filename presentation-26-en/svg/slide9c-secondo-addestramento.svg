@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 380" width="1140" height="380" role="img">
+  <title>The same prompt given to two models: the one fresh out of pretraining continues the text with more questions; the one after the second training stage answers</title>
+
+  <!-- Adattata da slide14-rlhf-comparison.svg del deck gsom-april-2026, riportata alla
+       palette e ai font di questo deck (quella di aprile era in Arial su fondi grigi). -->
+
+  <text x="570" y="22" text-anchor="middle" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#838383" letter-spacing="1.4">THE SAME PROMPT</text>
+  <rect x="350" y="32" width="440" height="42" rx="7" fill="#f6f6f6" stroke="#dee2e6" stroke-width="1"/>
+  <text x="570" y="59" text-anchor="middle" font-family="'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="400" fill="#212529">How can I increase sales?</text>
+  <path d="M 480 74 L 480 90 Q 480 100 470 100 L 290 100 L 290 118" fill="none" stroke="#dee2e6" stroke-width="1.5" stroke-linecap="round"/>
+  <polygon points="285,116 290,126 295,116" fill="#dee2e6"/>
+  <path d="M 660 74 L 660 90 Q 660 100 670 100 L 850 100 L 850 118" fill="none" stroke="#a1245a" stroke-width="1.5" stroke-linecap="round"/>
+  <polygon points="845,116 850,126 855,116" fill="#a1245a"/>
+  <line x1="570" y1="118" x2="570" y2="368" stroke="#dee2e6" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="40" y="138" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#838383" letter-spacing="1.2">BASE MODEL</text>
+  <text x="40" y="156" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="400" fill="#838383">pretraining only</text>
+  <rect x="40" y="168" width="490" height="146" rx="7" fill="#f6f6f6" stroke="#dee2e6" stroke-width="1"/>
+  <text x="58" y="194" font-family="'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="400" fill="#9aa0a6">How can I increase sales?</text>
+  <text x="58" y="217" font-family="'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="400" fill="#9aa0a6">And how many people work at your company?</text>
+  <text x="58" y="240" font-family="'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="400" fill="#9aa0a6">Is the business B2B or B2C? Which market</text>
+  <text x="58" y="263" font-family="'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="400" fill="#9aa0a6">do you operate in? In recent years, has</text>
+  <text x="58" y="286" font-family="'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="400" fill="#9aa0a6">demand grown or stayed flat?</text>
+  <text x="40" y="336" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="400" fill="#838383">It continues the text the way a web page would:</text>
+  <text x="40" y="352" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="400" fill="#838383">more questions, not an answer.</text>
+  <text x="610" y="138" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#a1245a" letter-spacing="1.2">AFTER THE SECOND TRAINING STAGE</text>
+  <text x="610" y="156" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="400" fill="#838383">same model, one more round of training</text>
+  <rect x="610" y="168" width="490" height="146" rx="7" fill="#ffffff" stroke="#a1245a" stroke-width="1.4"/>
+  <text x="628" y="194" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="400" fill="#212529">To increase sales you can pull three levers:</text>
+  <text x="628" y="217" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="400" fill="#212529">1) win new customers (marketing, partnerships);</text>
+  <text x="628" y="240" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="400" fill="#212529">2) raise the average value per customer (upselling);</text>
+  <text x="628" y="263" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="400" fill="#212529">3) improve retention (CRM, customer success).</text>
+  <text x="628" y="286" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="400" fill="#212529">Would you like to dig into one of these?</text>
+  <text x="610" y="336" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="400" fill="#838383">It recognizes a question and answers: useful,</text>
+  <text x="610" y="352" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="400" fill="#838383">structured, action-oriented.</text>
+</svg>
