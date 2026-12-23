@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 432" width="700" height="432" role="img" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title>The layered window in three frames. Round 0: the prefix with the index of the two skills and, in the messages, the customer's request. Round 1: the model calls the skill tool with the name of the skill and the body of acme-complaint-reply enters the messages as a tool_result. Round 2: the model's answer to the customer, no tool call. Below: index about 80 tokens, plus body about 300, plus answer about 120; the other skill never went in</title>
+
+  <!-- ===== giro 0 ===== -->
+  <g id="giro-0">
+    <text x="12" y="22" font-size="12" font-weight="700" fill="#161719">round 0</text>
+    <rect x="12" y="32" width="214" height="350" rx="6" fill="#ffffff" stroke="#161719" stroke-width="1.2"/>
+    <rect x="20" y="40" width="198" height="22" rx="3" fill="#f6f6f6" stroke="#dee2e6"/>
+    <text x="28" y="55" font-size="10.5" font-weight="600" fill="#838383">system prompt</text>
+    <rect x="20" y="68" width="198" height="22" rx="3" fill="#f6f6f6" stroke="#dee2e6"/>
+    <text x="28" y="83" font-size="10.5" font-weight="600" fill="#838383">tool declarations <tspan fill="#a1245a">· skill(name)</tspan></text>
+    <rect x="20" y="96" width="198" height="54" rx="3" fill="#d1efea" stroke="#1ab197"/>
+    <text x="28" y="110" font-size="10.5" font-weight="600" fill="#0e7c6a">skill index</text>
+    <g font-family="'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#212529">
+      <text x="28" y="126">- acme-refunds — …</text>
+      <text x="28" y="140">- acme-complaint-reply — …</text>
+    </g>
+    <rect x="20" y="158" width="198" height="216" rx="3" fill="none" stroke="#838383" stroke-dasharray="4 3"/>
+    <text x="28" y="172" font-size="10.5" font-weight="600" fill="#838383">messages</text>
+    <rect x="26" y="180" width="186" height="56" rx="3" fill="#ffffff" stroke="#dee2e6"/>
+    <g font-family="'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#212529">
+      <text x="32" y="194"><tspan font-weight="600">[user]</tspan> The customer writes:</text>
+      <text x="32" y="207">"Third late delivery,</text>
+      <text x="32" y="220">I'm furious". Reply to them.</text>
+    </g>
+  </g>
+
+  <!-- ===== giro 1 ===== -->
+  <g id="giro-1">
+    <text x="243" y="22" font-size="12" font-weight="700" fill="#161719">round 1</text>
+    <rect x="243" y="32" width="214" height="350" rx="6" fill="#ffffff" stroke="#161719" stroke-width="1.2"/>
+    <rect x="251" y="40" width="198" height="22" rx="3" fill="#f6f6f6" stroke="#dee2e6"/>
+    <text x="259" y="55" font-size="10.5" font-weight="600" fill="#838383">system prompt</text>
+    <rect x="251" y="68" width="198" height="22" rx="3" fill="#f6f6f6" stroke="#dee2e6"/>
+    <text x="259" y="83" font-size="10.5" font-weight="600" fill="#838383">tool declarations <tspan fill="#a1245a">· skill(name)</tspan></text>
+    <rect x="251" y="96" width="198" height="54" rx="3" fill="#d1efea" stroke="#1ab197"/>
+    <text x="259" y="110" font-size="10.5" font-weight="600" fill="#0e7c6a">skill index</text>
+    <g font-family="'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#212529">
+      <text x="259" y="126">- acme-refunds — …</text>
+      <text x="259" y="140">- acme-complaint-reply — …</text>
+    </g>
+    <rect x="251" y="158" width="198" height="216" rx="3" fill="none" stroke="#838383" stroke-dasharray="4 3"/>
+    <text x="259" y="172" font-size="10.5" font-weight="600" fill="#838383">messages</text>
+    <rect x="257" y="178" width="186" height="50" rx="3" fill="#ffffff" stroke="#dee2e6"/>
+    <g font-family="'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#9aa0a6">
+      <text x="263" y="191"><tspan font-weight="600">[user]</tspan> The customer writes:</text>
+      <text x="263" y="203">"Third late delivery,</text>
+      <text x="263" y="215">I'm furious". Reply to them.</text>
+    </g>
+    <!-- il modello chiede la skill: una tool call -->
+    <rect x="257" y="234" width="186" height="28" rx="4" fill="#a1245a"/>
+    <g font-family="'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#ffffff">
+      <text x="263" y="245" fill="#ecd3de">[assistant]</text>
+      <text x="263" y="257">→ skill("acme-complaint-reply")</text>
+    </g>
+    <!-- il corpo della skill, come tool_result: elemento focale -->
+    <rect x="257" y="268" width="186" height="76" rx="3" fill="#d1efea" stroke="#1ab197" stroke-width="1.5"/>
+    <text x="263" y="281" font-family="'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0e7c6a">[tool] <tspan font-family="Poppins, system-ui, sans-serif" fill="#161719">the body of the skill</tspan></text>
+    <g font-size="9" fill="#212529">
+      <text x="263" y="295">· open by acknowledging the fact,</text>
+      <text x="263" y="306">  without making excuses</text>
+      <text x="263" y="317">· one concrete action only</text>
+      <text x="263" y="328">· close with a direct contact</text>
+      <text x="263" y="339">· never "sorry for the inconvenience"</text>
+    </g>
+    <text x="350" y="357" text-anchor="middle" font-size="9.5" font-weight="600" fill="#a1245a">the model asks for it, with a tool;</text>
+    <text x="350" y="369" text-anchor="middle" font-size="9.5" font-weight="600" fill="#a1245a">the body comes back as a tool_result</text>
+  </g>
+
+  <!-- ===== giro 2 ===== -->
+  <g id="giro-2">
+    <text x="474" y="22" font-size="12" font-weight="700" fill="#161719">round 2</text>
+    <rect x="474" y="32" width="214" height="350" rx="6" fill="#ffffff" stroke="#161719" stroke-width="1.2"/>
+    <rect x="482" y="40" width="198" height="22" rx="3" fill="#f6f6f6" stroke="#dee2e6"/>
+    <text x="490" y="55" font-size="10.5" font-weight="600" fill="#838383">system prompt</text>
+    <rect x="482" y="68" width="198" height="22" rx="3" fill="#f6f6f6" stroke="#dee2e6"/>
+    <text x="490" y="83" font-size="10.5" font-weight="600" fill="#838383">tool declarations <tspan fill="#a1245a">· skill(name)</tspan></text>
+    <rect x="482" y="96" width="198" height="54" rx="3" fill="#d1efea" stroke="#1ab197"/>
+    <text x="490" y="110" font-size="10.5" font-weight="600" fill="#0e7c6a">skill index</text>
+    <g font-family="'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#212529">
+      <text x="490" y="126">- acme-refunds — …</text>
+      <text x="490" y="140">- acme-complaint-reply — …</text>
+    </g>
+    <rect x="482" y="158" width="198" height="216" rx="3" fill="none" stroke="#838383" stroke-dasharray="4 3"/>
+    <text x="490" y="172" font-size="10.5" font-weight="600" fill="#838383">messages</text>
+    <rect x="488" y="178" width="186" height="50" rx="3" fill="#ffffff" stroke="#dee2e6"/>
+    <g font-family="'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#9aa0a6">
+      <text x="494" y="191"><tspan font-weight="600">[user]</tspan> The customer writes:</text>
+      <text x="494" y="203">"Third late delivery,</text>
+      <text x="494" y="215">I'm furious". Reply to them.</text>
+    </g>
+    <g font-family="'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#9aa0a6">
+      <text x="494" y="245" font-weight="600">[assistant]</text>
+      <text x="494" y="257">→ skill("acme-complaint-reply")</text>
+    </g>
+    <rect x="488" y="266" width="186" height="32" rx="3" fill="#f6f6f6" stroke="#dee2e6"/>
+    <text x="494" y="279" font-family="'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#9aa0a6">[tool] the body of the skill</text>
+    <text x="494" y="292" font-size="9.5" fill="#9aa0a6">· four points, already read</text>
+    <!-- la risposta del modello -->
+    <rect x="488" y="304" width="186" height="44" rx="4" fill="#a1245a"/>
+    <g font-family="'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#ffffff">
+      <text x="494" y="317"><tspan fill="#ecd3de">[assistant]</tspan> You're right: three</text>
+      <text x="494" y="329">delays are unacceptable.</text>
+      <text x="494" y="341">I will call you today at …</text>
+    </g>
+    <text x="581" y="359" text-anchor="middle" font-size="9.5" font-weight="600" fill="#a1245a">no other tool: the skill</text>
+    <text x="581" y="371" text-anchor="middle" font-size="9.5" font-weight="600" fill="#a1245a">was only instructions</text>
+  </g>
+
+  <!-- ===== i token ===== -->
+  <g font-size="11.5" font-weight="700" fill="#161719" text-anchor="middle">
+    <text x="119" y="404">index: ~80</text>
+    <text x="350" y="404">+ body: ~300</text>
+    <text x="581" y="404">+ answer: ~120</text>
+  </g>
+  <text x="581" y="422" text-anchor="middle" font-size="10.5" font-style="italic" fill="#838383">the other skill never went in</text>
+  <text x="119" y="422" text-anchor="middle" font-size="10.5" font-style="italic" fill="#838383">the index stays identical and small</text>
+</svg>

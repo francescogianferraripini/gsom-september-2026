@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 196" width="1140" height="196" role="img" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title>Round 1 of slide 9 of session 26: at the top the three prefix layers in compact form, then the user's question and the model's request find_order(4471) with stop_reason tool_use; on the right, where round 2 used to be, an empty box with a question mark</title>
+  <!-- Ripresa del riquadro «giro 1» di slide9b-tool-call.svg del 26, alla stessa scala (righe da 16px, mono 11.5-12.5). -->
+
+  <!-- giro 1 -->
+  <text x="68" y="28" font-size="12.5" font-weight="600" fill="#838383">round 1</text>
+  <rect x="68" y="36" width="560" height="140" rx="7" fill="#f6f6f6" stroke="#dee2e6"/>
+  <rect x="74" y="47" width="3" height="52" fill="#1ab197"/>
+  <g font-family="'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="12.5">
+    <text x="84" y="58" fill="#6c757d" font-weight="600">[system]</text><text x="170" y="58" fill="#6c757d">You are the assistant of Acme… (role and rules)</text>
+    <text x="84" y="76" fill="#6c757d" font-weight="600">[tools]</text><text x="170" y="76" fill="#6c757d">find_order(order_id) — status of an order</text>
+    <text x="84" y="94" fill="#6c757d" font-weight="600">[skills]</text><text x="170" y="94" fill="#6c757d">acme-refunds · acme-complaint-reply</text>
+    <text x="84" y="112" fill="#161719" font-weight="600">[user]</text><text x="170" y="112" fill="#212529">Where is my order 4471?</text>
+  </g>
+  <text x="628" y="28" text-anchor="end" font-size="11.5" font-weight="600" fill="#0e7c6a">at the top, compact: the prefix of slide 13</text>
+
+  <rect x="76" y="120" width="544" height="18" rx="5" fill="#a1245a"/>
+  <g font-family="'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="12.5">
+    <text x="84" y="133" fill="#ecd3de">[assistant]</text><text x="170" y="133" fill="#ffffff">→ find_order("4471")</text>
+  </g>
+  <rect x="170" y="146" width="176" height="20" rx="4" fill="#ffffff" stroke="#a1245a" stroke-width="1.5"/>
+  <text x="178" y="160" font-family="'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#a1245a">stop_reason: tool_use</text>
+  <text x="358" y="160" font-size="12" font-weight="500" fill="#838383">the model stops here, and waits</text>
+
+  <!-- giro 2: ancora vuoto -->
+  <text x="680" y="28" font-size="12.5" font-weight="600" fill="#838383">round 2</text>
+  <rect x="680" y="36" width="392" height="140" rx="7" fill="none" stroke="#838383" stroke-width="1.5" stroke-dasharray="8 6"/>
+  <text x="876" y="128" text-anchor="middle" font-size="64" font-weight="700" fill="#838383">?</text>
+
+  <!-- un solo turno dell'utente -->
+  <path d="M 1084 36 C 1090 36 1088 42 1088 42 L 1088 100 C 1088 106 1090 104 1094 106 C 1090 108 1088 106 1088 112 L 1088 170 C 1088 170 1090 176 1084 176" fill="none" stroke="#838383" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text transform="rotate(90 1118 106)" x="1118" y="106" text-anchor="middle" font-size="12.5" font-weight="500" fill="#212529">a single user turn</text>
+</svg>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 440" width="700" height="440" role="img" font-family="Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title>On the left a grid of three dimensions: type of request, order status, customer tone; coming in from the trial traces, an arrow: they inspire the cases. From one cell per row three lines converge on a generated case, in the centre: card number 037, refund, lost order, angry customer, with the request and, separately, the right outcome according to the expert. On the right the stack of a hundred cases: all readable by hand. Below: 4 by 4 by 3 equals 48 combinations, you pick the roughly 100 that matter</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#161719"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a1245a"/></marker>
+  </defs>
+
+  <!-- tracce di prova -->
+  <g transform="translate(14,14)">
+    <rect x="0" y="0" width="34" height="42" rx="3" fill="#ffffff" stroke="#161719" stroke-width="1.2"/>
+    <rect x="6" y="6" width="34" height="42" rx="3" fill="#ffffff" stroke="#161719" stroke-width="1.2"/>
+    <g stroke="#adb5bd" stroke-width="1.2"><line x1="12" y1="16" x2="34" y2="16"/><line x1="12" y1="24" x2="34" y2="24"/><line x1="12" y1="32" x2="30" y2="32"/><line x1="12" y1="40" x2="34" y2="40"/></g>
+  </g>
+  <text x="62" y="30" font-size="10" font-weight="700" fill="#161719">trial traces</text>
+  <text x="62" y="43" font-size="8.5" fill="#838383">(Slide 44)</text>
+  <path d="M62 56 C 80 80, 60 92, 40 100" fill="none" stroke="#161719" stroke-width="1.2" marker-end="url(#a)"/>
+  <text x="84" y="80" font-size="9" font-style="italic" fill="#161719">inspire the cases</text>
+
+  <!-- ===== la griglia delle dimensioni ===== -->
+  <text x="14" y="118" font-size="10.5" font-weight="700" fill="#161719">the dimensions</text>
+  <g font-size="9" font-weight="600" fill="#838383">
+    <text x="14" y="146">type of request</text>
+    <text x="14" y="206">order status</text>
+    <text x="14" y="266">customer tone</text>
+  </g>
+  <!-- riga 1 -->
+  <g font-size="8.5" fill="#212529" text-anchor="middle">
+    <rect x="14" y="154" width="60" height="18" rx="3" fill="#f6f6f6" stroke="#dee2e6"/><text x="44" y="166">order status</text>
+    <rect x="80" y="154" width="60" height="18" rx="3" fill="#fbe3ec" stroke="#a1245a" stroke-width="1.5"/><text x="110" y="166" font-weight="700" fill="#a1245a">refund</text>
+    <rect x="146" y="154" width="60" height="18" rx="3" fill="#f6f6f6" stroke="#dee2e6"/><text x="176" y="166">complaint</text>
+    <rect x="212" y="154" width="60" height="18" rx="3" fill="#f6f6f6" stroke="#dee2e6"/><text x="242" y="166">other</text>
+  </g>
+  <!-- riga 2 -->
+  <g font-size="8.5" fill="#212529" text-anchor="middle">
+    <rect x="14" y="214" width="60" height="18" rx="3" fill="#f6f6f6" stroke="#dee2e6"/><text x="44" y="226">in transit</text>
+    <rect x="80" y="214" width="60" height="18" rx="3" fill="#f6f6f6" stroke="#dee2e6"/><text x="110" y="226">delivered</text>
+    <rect x="146" y="214" width="60" height="18" rx="3" fill="#fbe3ec" stroke="#a1245a" stroke-width="1.5"/><text x="176" y="226" font-weight="700" fill="#a1245a">lost</text>
+    <rect x="212" y="214" width="60" height="18" rx="3" fill="#f6f6f6" stroke="#dee2e6"/><text x="242" y="226">not found</text>
+  </g>
+  <!-- riga 3 -->
+  <g font-size="8.5" fill="#212529" text-anchor="middle">
+    <rect x="14" y="274" width="60" height="18" rx="3" fill="#f6f6f6" stroke="#dee2e6"/><text x="44" y="286">neutral</text>
+    <rect x="80" y="274" width="60" height="18" rx="3" fill="#f6f6f6" stroke="#dee2e6"/><text x="110" y="286">urgent</text>
+    <rect x="146" y="274" width="60" height="18" rx="3" fill="#fbe3ec" stroke="#a1245a" stroke-width="1.5"/><text x="176" y="286" font-weight="700" fill="#a1245a">angry</text>
+  </g>
+  <!-- le tre linee che convergono -->
+  <g fill="none" stroke="#a1245a" stroke-width="1.2">
+    <path d="M140 163 C 220 163, 250 120, 318 120"/>
+    <path d="M206 223 C 250 223, 270 140, 318 132"/>
+    <path d="M206 283 C 260 283, 280 160, 318 144"/>
+  </g>
+
+  <!-- ===== il caso ===== -->
+  <rect x="318" y="96" width="232" height="230" rx="6" fill="#ffffff" stroke="#161719" stroke-width="1.3"/>
+  <rect x="318" y="96" width="232" height="22" rx="6" fill="#161719"/>
+  <text x="326" y="111" font-family="'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="9" fill="#ffffff">#037 · refund · lost · angry</text>
+  <text x="330" y="140" font-size="9" font-weight="700" fill="#838383">the request</text>
+  <rect x="330" y="146" width="208" height="48" rx="4" fill="#f6f6f6" stroke="#dee2e6"/>
+  <text x="340" y="165" font-size="9.5" font-style="italic" fill="#212529">"Third late delivery,</text>
+  <text x="340" y="180" font-size="9.5" font-style="italic" fill="#212529">I want my money back"</text>
+  <text x="330" y="216" font-size="9" font-weight="700" fill="#0e7c6a">right outcome (the expert)</text>
+  <rect x="330" y="222" width="208" height="92" rx="4" fill="#d1efea" stroke="#1ab197"/>
+  <g font-size="9.5" fill="#0e7c6a">
+    <text x="340" y="240">checks the order,</text>
+    <text x="340" y="256">opens a ticket,</text>
+    <text x="340" y="272">promises no refunds,</text>
+    <text x="340" y="288">replies with a direct</text>
+    <text x="340" y="304">contact</text>
+  </g>
+
+  <!-- ===== la pila dei cento casi ===== -->
+  <g fill="#ffffff" stroke="#161719" stroke-width="1">
+    <rect x="600" y="156" width="80" height="100" rx="4"/>
+    <rect x="594" y="150" width="80" height="100" rx="4"/>
+    <rect x="588" y="144" width="80" height="100" rx="4"/>
+    <rect x="582" y="138" width="80" height="100" rx="4"/>
+    <rect x="576" y="132" width="80" height="100" rx="4"/>
+  </g>
+  <text x="616" y="152" text-anchor="middle" font-family="'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="9" fill="#161719">#001</text>
+  <text x="616" y="186" text-anchor="middle" font-size="9" fill="#838383">…</text>
+  <text x="616" y="222" text-anchor="middle" font-family="'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="9" fill="#161719">#100</text>
+  <line x1="550" y1="200" x2="572" y2="200" stroke="#161719" stroke-width="1.2" marker-end="url(#a)"/>
+  <text x="628" y="284" text-anchor="middle" font-size="10" font-weight="700" fill="#161719">~100</text>
+  <text x="628" y="298" text-anchor="middle" font-size="9" fill="#838383">all readable</text>
+  <text x="628" y="310" text-anchor="middle" font-size="9" fill="#838383">by hand</text>
+
+  <!-- ===== il conto ===== -->
+  <line x1="14" y1="352" x2="686" y2="352" stroke="#dee2e6"/>
+  <text x="14" y="378" font-family="'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#161719">4 × 4 × 3 = 48 combinations</text>
+  <text x="240" y="378" font-size="10" fill="#161719">→ you pick the ~100 that matter: some written by hand, others generated</text>
+  <text x="14" y="398" font-size="9" font-style="italic" fill="#838383">the dimensions give coverage, the real traces give realism</text>
+  <text x="14" y="414" font-size="9" font-style="italic" fill="#838383">it works in simple contexts: in medicine or law an invented case is a false case</text>
+</svg>
