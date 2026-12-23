@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Genera i tre tempi della slide 20 (la torre) con geometria condivisa."""
+"""Genera i quattro tempi della slide 19 (la torre) con geometria condivisa."""
 import os
+import re
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, "svg")
 
@@ -142,10 +143,10 @@ def lanes(y_top, faint=False):
                       op=0.35 if faint else (0.5 if i == 0 else None)))
     return "".join(o)
 
-def emb_rows():
+def emb_rows(train=False):
     o = [txt(GUT_R, EMB_Y + 15, "embedding", 11, TEAL_D, "end", "600"),
          txt(GUT_R, POS_Y + 15, "+ posizione", 11, YEL_D, "end", "600"),
-         txt(GUT_R, POS_Y + 28, "l'ordine entra nel vettore", 8.5, GREYD, "end")]
+         txt(GUT_R, POS_Y + 28, "in genere una formula fissa" if train else "l'ordine entra nel vettore", 8.5, GREYD, "end")]
     for i, cx in enumerate(LANES):
         op = 0.4 if i == 0 else None
         o.append(vector(cx, EMB_Y, TEAL, TEAL_F, op=op))
@@ -153,7 +154,7 @@ def emb_rows():
         o.append(plus(cx, PLUS_Y, 7, YEL if i else GHOST))
     return "".join(o)
 
-def head(full=True):
+def head(full=True, train=False):
     x0, y0, x1, y1 = RE_BOX
     o = []
     if full:
@@ -164,7 +165,8 @@ def head(full=True):
         o.append(line(VF_X + VEC_W / 2.0, VF_Y + CELL, VF_X + VEC_W / 2.0, y0 - 4, GREYD, 1.4, marker=True))
         # reverse embedding
         o.append(rect(x0, y0, x1 - x0, y1 - y0, fill=SOFT, stroke=LINE, sw=1.2, rx=6))
-        o.append(txt(x0 + 12, y0 + 17, "matrice di reverse embedding", 10, BODY, "start", "600"))
+        if not train:   # nel tempo 4 il titolo lo scrive train_layer(), in burgundy
+            o.append(txt(x0 + 12, y0 + 17, "matrice di reverse embedding", 10, BODY, "start", "600"))
         gx, gy = x0 + 12, y0 + 26
         for r in range(4):
             for c in range(9):
@@ -232,8 +234,71 @@ def tempo1():
     o.append(head(full=False))
     return wrap("".join(o), "L'LLM come scatola nera: dal testo alla distribuzione sul prossimo token")
 
-# ---------- torre (tempi 2 e 3) ----------
-def tower(open_block):
+# ---------- TEMPO 4: che cosa si allena ----------
+# Tutto cio' che non ha pesi diventa grigio; il burgundy resta solo alle matrici di pesi.
+MUTE = {BUR: "#adb5bd", BUR_F: "#e9ecef", TEAL: "#c4c9ce", TEAL_F: SOFT, TEAL_D: GREYD,
+        YEL: "#c4c9ce", YEL_F: SOFT, YEL_D: GREYD, BLACK: "#adb5bd"}
+
+def mute(s):
+    # i testi burgundy restano leggibili: grigio scuro, non grigio chiaro
+    s = re.sub(r'(<text [^>]*fill=")%s"' % BUR, r'\g<1>%s"' % GREYD, s)
+    for a, b in MUTE.items():
+        s = s.replace(a, b)
+    return s
+
+def weights(cx, cy, rows, cols, cell, op=None):
+    """Matrice di pesi: griglia burgundy centrata su (cx, cy)."""
+    x0, y0 = cx - cols * cell / 2.0, cy - rows * cell / 2.0
+    return "".join(rect(x0 + c * cell, y0 + r * cell, cell, cell, fill=BUR_F, stroke=BUR,
+                        sw=0.8, rx=0.6, op=op) for r in range(rows) for c in range(cols))
+
+def fc_pair(cx, cy, cell, op=None):
+    """Fanout (4 -> tante) e compressione (tante -> 4)."""
+    return (weights(cx - 3.1 * cell, cy, 4, 5, cell, op) +
+            weights(cx + 3.1 * cell, cy, 5, 4, cell, op))
+
+def train_layer():
+    gaps = [(a + b) / 2.0 for a, b in zip(LANES, LANES[1:])]
+    o = []
+    # matrice di embedding: una sola, serve tutte le corsie
+    ey = EMB_Y + CELL / 2.0
+    o.append(line(646, ey, LANES[ACTIVE] + VEC_W / 2.0 + 5, ey, GREYD, 1.4, marker=True))
+    o.append(weights(662, ey, 6, 4, 6.5))
+    o.append(txt(682, ey - 7, "matrice di", 10, BUR, "start", "600"))
+    o.append(txt(682, ey + 5, "embedding", 10, BUR, "start", "600"))
+    o.append(txt(682, ey + 17, "una riga per token", 8.5, GREYD))
+    # blocco 1: Q, K, V nell'attention; due matrici in ogni FC
+    for cx, lab in zip(gaps, "QKV"):
+        o.append(weights(cx - 20, MSA_Y + 13, 4, 3, 5.2))
+        o.append(txt(cx - 9, MSA_Y + 15, lab, 11, BUR, "start", "700"))
+    for i, cx in enumerate(LANES):
+        o.append(fc_pair(cx, FC_Y + FC_H / 2.0, 4.6, op=0.5 if i == 0 else None))
+    # blocchi 2 e N: stesso corredo, pesi propri
+    for ya, yb in (B2, BN):
+        ym = (ya + yb) / 2.0
+        for k in (-1, 0, 1):
+            o.append(weights(gaps[0] + k * 20, ym, 4, 3, 4))
+        o.append(fc_pair(gaps[2], ym, 4))
+    o.append(txt(BLK[1] - 6, ELL_Y + 3, "ogni blocco ha i suoi pesi", 9.5, BUR, "end", "600"))
+    # reverse embedding: la griglia gia' disegnata, accesa
+    gx, gy = RE_BOX[0] + 12, RE_BOX[1] + 26
+    for r in range(4):
+        for c in range(9):
+            o.append(rect(gx + c * 14, gy + r * 7, 12, 5.5, fill=BUR_F, stroke=BUR, sw=0.8, rx=1))
+    o.append(txt(gx, RE_BOX[1] + 17, "matrice di reverse embedding", 10, BUR, "start", "600"))
+    # legenda
+    lx, ly = HEAD_X, 336
+    o.append(txt(lx, ly, "CHE COSA SI ALLENA", 9, BUR, "start", "700", ls="0.14em"))
+    o.append(weights(lx + 34, ly + 20, 4, 6, 5.2))
+    o.append(txt(lx + 82, ly + 23, "matrice di pesi: il training la modifica", 9.5, BUR, "start", "600"))
+    o.append(vector(lx + 34, ly + 36, MUTE[TEAL], SOFT, n=4, cell=17))
+    o.append(txt(lx + 82, ly + 48, "vettore: ricalcolato a ogni passaggio", 9.5, BODY))
+    o.append(plus(lx + 34, ly + 68, 7, MUTE[BUR]))
+    o.append(txt(lx + 82, ly + 72, "somme, ReLU, softmax: operazioni fisse, senza pesi", 9.5, BODY))
+    return "".join(o)
+
+# ---------- torre (tempi 2, 3 e 4) ----------
+def tower(open_block, train=False):
     o = []
     x0, y0, x1, y1 = CONT
     b1a, b1b = B1
@@ -242,7 +307,7 @@ def tower(open_block):
 
     o.append(lanes(y0 - 30))
     o.append(token_row())
-    o.append(emb_rows())
+    o.append(emb_rows(train))
 
     # contenitore
     o.append(txt(x0, 44, "IL BLOCCO, RIPETUTO ×N", 10, BUR, "start", "700", ls="0.12em"))
@@ -282,17 +347,21 @@ def tower(open_block):
                 mx = (cx + LANES[i + 1]) / 2.0
                 o.append(path("M %s %s L %s %s" % (mx - 7, ymid, mx + 3, ymid), BUR, 1.8, marker=True))
         o.append(txt(GUT_R, MSA_Y + 14, "masked self-attention", 10.5, BODY, "end", "600"))
-        o.append(txt(GUT_R, MSA_Y + 27, "qui le corsie si parlano", 8.5, BUR, "end"))
-        o.append(txt(GUT_R, MSA_Y + 38, "e solo verso destra", 8.5, GREYD, "end"))
+        o.append(txt(GUT_R, MSA_Y + 27, "tre matrici: Q, K, V" if train else "qui le corsie si parlano", 8.5, BUR, "end"))
+        o.append(txt(GUT_R, MSA_Y + 38, "le stesse per ogni corsia" if train else "e solo verso destra", 8.5, GREYD, "end"))
 
         # --- fully connected: una cella per corsia, separate
         for i, cx in enumerate(LANES):
             o.append(rect(cx - FC_W / 2.0, FC_Y, FC_W, FC_H, fill=SOFT, stroke=LINE, sw=1.2, rx=5,
                           op=0.5 if i == 0 else None))
-            o.append(txt(cx, FC_Y + 20, "FC", 11, GREYD, "middle", "600",
-                         op=0.5 if i == 0 else None))
+            if not train:
+                o.append(txt(cx, FC_Y + 20, "FC", 11, GREYD, "middle", "600",
+                             op=0.5 if i == 0 else None))
         o.append(txt(GUT_R, FC_Y + 14, "fully connected", 10.5, BODY, "end", "600"))
-        o.append(txt(GUT_R, FC_Y + 27, "ogni corsia per conto suo", 8.5, GREYD, "end"))
+        o.append(txt(GUT_R, FC_Y + 27, "fanout e compressione:" if train else "ogni corsia per conto suo",
+                     8.5, GREYD, "end"))
+        if train:
+            o.append(txt(GUT_R, FC_Y + 38, "le stesse in ogni corsia", 8.5, GREYD, "end"))
 
         # --- nodi + e skip connection (sulla corsia attiva)
         for cx in LANES:
@@ -310,7 +379,9 @@ def tower(open_block):
     ax = LANES[ACTIVE]
     o.append(path("M %s %s V 24 H %s V %s" % (ax, y0, VF_X + VEC_W / 2.0, VF_Y - 4),
                   BUR, 1.6, marker=True))
-    o.append(head(full=True))
+    o.append(head(full=True, train=train))
+    if train:
+        return mute("".join(o)) + train_layer()
     o.append(legend())
     return "".join(o)
 
@@ -320,6 +391,8 @@ files = {
         "La torre: il blocco transformer ripetuto N volte, dalle corsie dei token alla distribuzione"),
     "slide15c-torre-aperta.svg": wrap(tower(True),
         "Dentro il blocco: masked self-attention collega le corsie, il fully connected lavora su ognuna separatamente"),
+    "slide15d-pesi-allenabili.svg": wrap(tower(True, train=True),
+        "Che cosa si allena: le matrici di embedding, Q K V, fully connected e reverse embedding; tutto il resto non ha pesi"),
 }
 for name, svg in files.items():
     with open(os.path.join(OUT, name), "w") as f:

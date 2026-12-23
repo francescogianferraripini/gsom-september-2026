@@ -29,7 +29,7 @@ direttamente nell'SVG: quelle si modificano nel file, non qui.
 |------|---------|
 | `alfa.py` | **le primitive dell'alfabeto visivo** — non genera nulla da solo |
 | `gen_a.py` | slide 10, 12, 14 — le tre che l'alfabeto lo *insegnano* |
-| `gen15.py` | slide 15 — la torre, nei tre tempi |
+| `gen15.py` | slide 15 — la torre, nei quattro tempi (il quarto: le matrici di pesi) |
 | `gen_b.py` | slide 16, 17, 21, 22 — gli zoom |
 | `gen_griglia.py` | slide 18, 19, 20 e 20b — la griglia dell'attention |
 | `gen_c.py` | slide 23, 24, 27 — le slide che chiudono la sezione |

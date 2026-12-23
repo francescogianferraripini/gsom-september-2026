@@ -311,7 +311,7 @@
 
 ## Slide 19 — L'architettura, in un colpo d'occhio
 
-**Layout**: titolo in alto; il diagramma occupa quasi tutta la slide (~80%), **sviluppo verticale dal basso verso l'alto**; didascalia e note in basso. La slide si apre in **tre tempi** (fragment reveal.js: tre SVG sovrapposti con lo stesso viewBox e lo stesso contorno, così nulla si sposta fra un tempo e l'altro).
+**Layout**: titolo in alto; il diagramma occupa quasi tutta la slide (~80%), **sviluppo verticale dal basso verso l'alto**; didascalia e note in basso. La slide si apre in **quattro tempi** (fragment reveal.js: quattro SVG sovrapposti con lo stesso viewBox e lo stesso contorno, così nulla si sposta fra un tempo e l'altro).
 
 **Testo**:
 - Titolo: *L'architettura, in un colpo d'occhio*
@@ -323,11 +323,11 @@
 
 **Visual**: la torre — il transformer decoder-only disegnato in verticale, con una corsia per token che sale attraverso i blocchi.
 
-**File**: `slide15a-scatola-nera.svg`, `slide15b-torre.svg`, `slide15c-torre-aperta.svg` (viewBox condiviso 1160×420).
+**File**: `slide15a-scatola-nera.svg`, `slide15b-torre.svg`, `slide15c-torre-aperta.svg`, `slide15d-pesi-allenabili.svg` (viewBox condiviso 1240×420).
 
-**Prompt per schema SVG** — tre tempi, stessa inquadratura:
+**Prompt per schema SVG** — quattro tempi, stessa inquadratura:
 
-> **Impianto comune a tutti e tre**: colonna di etichette a sinistra (~140px, stile "label gutter"); al centro la torre, larga a bande; a destra la testa del modello (vettore finale → matrice di reverse embedding → softmax → distribuzione a barre) e, sotto, una legenda compatta dell'alfabeto visivo. In basso la frase in tessere-token: una corsia fantasma `⋯` (*il contesto precedente*) e poi `Il`, `gatto`, `è`; la corsia di `è` è burgundy — è l'ultimo token, l'unico che produce il prossimo.
+> **Impianto comune a tutti e quattro**: colonna di etichette a sinistra (~140px, stile "label gutter"); al centro la torre, larga a bande; a destra la testa del modello (vettore finale → matrice di reverse embedding → softmax → distribuzione a barre) e, sotto, una legenda compatta dell'alfabeto visivo. In basso la frase in tessere-token: una corsia fantasma `⋯` (*il contesto precedente*) e poi `Il`, `gatto`, `è`; la corsia di `è` è burgundy — è l'ultimo token, l'unico che produce il prossimo.
 >
 > **Tempo 1 — la scatola nera**: al posto della torre, un unico blocco nero etichettato `LLM`, con sottotitolo *una funzione: testo → distribuzione sul prossimo token* e il richiamo *è quello che abbiamo definito finora*. Dalle tessere-token salgono frecce nel blocco; dal blocco esce la distribuzione, nella stessa posizione che avrà nei tempi successivi.
 >
@@ -337,6 +337,8 @@
 >   - `masked self-attention`: una banda che **attraversa e collega** le corsie, con una linea orizzontale e frecce che vanno **solo verso destra** (etichetta nel gutter: *qui le corsie si parlano — e solo verso destra*);
 >   - `fully connected`: **quattro riquadri separati**, uno per corsia, che non si toccano (etichetta: *ogni corsia per conto suo*);
 >   - un nodo `+` su ogni corsia dopo ciascun sottoblocco, e due skip connection tratteggiate sulla corsia attiva che aggirano i sottoblocchi sulla destra.
+>
+> **Tempo 4 — che cosa si allena**: stessa torre del tempo 3, tutta in grigio; in burgundy restano **solo le matrici di pesi**, piccole griglie dentro l'architettura: la matrice di embedding (accanto alla riga degli embedding), `Q`, `K`, `V` nell'attention, fanout e compressione in ogni `FC` (le stesse in ogni corsia), lo stesso corredo nei blocchi 2 e N (*ogni blocco ha i suoi pesi*), la matrice di reverse embedding. La legenda diventa *che cosa si allena*: matrice di pesi / vettore ricalcolato a ogni passaggio / operazioni fisse senza pesi. La posizione resta grigia (*in genere una formula fissa*).
 >
 > **Elementi focali**: (1) il contrasto attention-vs-fully-connected — è l'unica figura del deck che lo mostra, e risolve metà delle domande in aula; (2) la profondità, che si **vede** invece di essere scritta; (3) la mascheratura, gratis, dalle frecce che vanno in una direzione sola; (4) il fatto che solo l'ultima corsia esce in cima verso la testa.
 
